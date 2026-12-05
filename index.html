@@ -1122,6 +1122,10 @@ function loginError(msg){
   el.textContent = msg; el.classList.remove("hidden");
 }
 function validEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e || ""); }
+function emailTakenByOther(email, who){
+  var o = who === "mohamed" ? "hager" : "mohamed";
+  return !!(state.users[o] && state.users[o].email && state.users[o].email.toLowerCase() === email);
+}
 async function doLogin(ev){
   ev.preventDefault();
   $("loginError").classList.add("hidden");
@@ -1133,6 +1137,11 @@ async function doLogin(ev){
   var hashOnly = !!acct.passHash && !acct.email;
   if (!email || !validEmail(email)){ loginError("اكتب إيميل صحيح الأول (مثال: name@mail.com)."); return; }
   if (!pass || pass.length < 4){ loginError("كلمة السر لازم تكون ٤ حروف أو أكتر."); return; }
+  if (emailTakenByOther(email, picked)){
+    var otherPicked = picked === "mohamed" ? "hager" : "mohamed";
+    loginError("الإيميل ده محجوز لحساب " + NAMES[otherPicked] + " على السيرفر، وكل حساب لازم يكون له إيميله المختلف. " + gv(picked, "اكتب إيميلك انت.", "اكتبي إيميلك انتي."));
+    return;
+  }
   var btnLabel = $("loginBtn").textContent;
   $("loginBtn").textContent = "لحظة...";
   try {
@@ -1231,6 +1240,7 @@ async function doChangeEmail(ev){
   try {
     var hash = await sha256(pass);
     if (hash !== state.users[me].passHash){ settingsError("emailError", "كلمة السر مش صح."); return; }
+    if (emailTakenByOther(email, me)){ settingsError("emailError", "الإيميل ده محجوز لحساب " + NAMES[other] + " على السيرفر، ولازم إيميلك يكون مختلف."); return; }
     state.users[me].email = email;
     dirty = true;
     await persist();

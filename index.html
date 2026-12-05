@@ -30,7 +30,7 @@
 html{scroll-behavior:smooth}
 body{margin:0; background:var(--ivory); color:var(--ink);
   font-family:"IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, sans-serif;
-  min-height:100vh; padding-bottom:96px;}
+  min-height:100vh; padding-bottom:112px;}
 button{font-family:inherit; cursor:pointer}
 input{font-family:inherit}
 .hidden{display:none !important}
@@ -144,6 +144,7 @@ header.top::after{content:""; position:absolute; inset-inline-end:-70px; top:-70
 .section.deen .task.done .txt{color:#a9bda2}
 .section.deen .check{border-color:rgba(255,255,255,.45); background:rgba(255,255,255,.08)}
 .section.deen .check svg{stroke:#fff}
+.section.deen .check svg path{stroke:#fff}
 .section.deen .addrow input{background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.22); color:#fff}
 .section.deen .addrow input::placeholder{color:rgba(255,255,255,.55)}
 .section.deen .empty{color:#c3d2ba}
@@ -156,6 +157,34 @@ header.top::after{content:""; position:absolute; inset-inline-end:-70px; top:-70
 .sec-study .addbtn{background:var(--brass)}
 .section.deen .ic{background:rgba(255,255,255,.13); color:#efe7c8}
 .section.deen .addbtn{background:var(--brass); color:#fff}
+
+/* dhikr challenge */
+.challenge{margin:2px 14px 14px; padding:15px 16px 13px; border-radius:16px; background:rgba(255,255,255,.07); border:1px solid rgba(217,185,106,.45)}
+.challenge .ch-head{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.challenge .ch-title{font-weight:700; font-size:1rem; color:#efe7c8; margin:0}
+.challenge .ch-edit{border:1px solid rgba(255,255,255,.35); background:transparent; color:#e8e2c8; border-radius:999px; padding:5px 13px; font-size:.8rem; font-weight:600; flex:none}
+.challenge .ch-dhikr{font-family:"Amiri",serif; font-size:1.7rem; line-height:1.9; text-align:center; color:#fff; margin:8px 0 2px}
+.challenge .ch-meta{text-align:center; font-size:.85rem; color:#cfdcc9; margin:0 0 6px}
+.challenge .ch-person{padding:11px 0 5px; border-top:1px dashed rgba(255,255,255,.18)}
+.challenge .ch-row{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.challenge .ch-name{font-weight:700; font-size:.98rem}
+.challenge .ch-count{font-size:.9rem; color:#e8e2c8; font-weight:600}
+.challenge .ch-count b{display:inline-block; animation:pop .3s ease}
+.challenge .ch-bar{height:8px; background:rgba(255,255,255,.14); border-radius:99px; overflow:hidden; margin:8px 0 2px}
+.challenge .ch-bar i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#d9b96a,var(--brass)); transition:width .45s cubic-bezier(.22,.8,.32,1)}
+.challenge .ch-chip{font-size:.75rem; font-weight:700; padding:4px 11px; border-radius:999px; background:rgba(255,255,255,.12); color:#dfe8d8; white-space:nowrap}
+.challenge .ch-chip.done{background:var(--brass); color:#fff}
+.challenge .ch-chip.missed{background:rgba(0,0,0,.28); color:#d8c9ae}
+.challenge .ch-tap{display:block; margin:13px auto 5px; width:104px; height:104px; border-radius:50%; border:2px solid rgba(217,185,106,.7); background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.20), rgba(255,255,255,.05)); color:#fff; font-family:"Amiri",serif; font-size:1.35rem; font-weight:700; transition:transform .12s ease}
+.challenge .ch-tap:active{transform:scale(.92)}
+.challenge .ch-declare{display:flex; gap:9px; margin-top:10px}
+.challenge .ch-declare button{flex:1; padding:10px 6px; border-radius:12px; border:1.5px solid rgba(255,255,255,.35); background:transparent; color:#f2efe2; font-weight:700; font-size:.9rem}
+.challenge .ch-declare button.on{background:var(--brass); border-color:var(--brass); color:#fff}
+.challenge .ch-form{display:flex; flex-direction:column; gap:9px; margin-top:10px}
+.challenge .ch-form input{padding:12px 14px; border:1.5px solid rgba(255,255,255,.22); border-radius:13px; font-size:.98rem; background:rgba(255,255,255,.10); color:#fff; outline:none}
+.challenge .ch-form input::placeholder{color:rgba(255,255,255,.55)}
+.challenge .ch-form .addbtn{padding:12px; background:var(--brass); color:#fff}
+.challenge .ch-hint{font-size:.85rem; color:#c3d2ba; line-height:1.9; margin:8px 0 2px; text-align:center}
 
 /* ---------- Other person card ---------- */
 .other-card{margin-top:20px; width:100%; text-align:start; border:none; border-radius:var(--radius); padding:20px;
@@ -187,6 +216,23 @@ header.top::after{content:""; position:absolute; inset-inline-end:-70px; top:-70
 .chat-form input{flex:1; padding:13px 15px; border:1.5px solid var(--line); border-radius:14px; font-size:1rem; background:#fff; outline:none; min-width:0}
 .chat-form input:focus{border-color:var(--petrol)}
 .chat-form button{border:none; background:var(--petrol); color:#fff; border-radius:14px; padding:0 20px; font-weight:700}
+.chat-form .mic-btn{flex:none; width:48px; height:48px; padding:0; border-radius:14px; background:var(--petrol-soft); color:var(--petrol); display:flex; align-items:center; justify-content:center; cursor:pointer}
+.chat-form .mic-btn svg{width:22px; height:22px}
+.rec-bar{display:flex; align-items:center; gap:10px; position:sticky; bottom:92px; background:var(--ivory); padding:10px 0}
+.rec-dot{flex:none; width:12px; height:12px; border-radius:50%; background:var(--brass); animation:recPulse 1s ease-in-out infinite}
+@keyframes recPulse{0%,100%{opacity:1; transform:scale(1)} 50%{opacity:.35; transform:scale(.78)}}
+.rec-time{font-weight:700; color:var(--petrol-deep); min-width:46px; font-size:1rem}
+.rec-bar .rec-hint{flex:1; color:var(--muted); font-size:.85rem}
+.rec-bar button{border:none; border-radius:14px; padding:11px 18px; font-weight:700; cursor:pointer; font-size:.95rem}
+.rec-bar .rec-send{background:var(--brass); color:#fff}
+.rec-bar .rec-cancel{background:#fff; color:var(--petrol); border:1.5px solid var(--line)}
+.voice-row{display:flex; align-items:center; gap:10px; min-width:168px}
+.vplay{flex:none; width:38px; height:38px; border-radius:50%; border:none; display:flex; align-items:center; justify-content:center; background:var(--brass); color:#fff; cursor:pointer; padding:0}
+.msg.theirs .vplay{background:var(--petrol)}
+.vplay svg{width:17px; height:17px}
+.vmeta-txt{display:flex; flex-direction:column; line-height:1.5}
+.vlabel{font-size:.82rem; opacity:.85}
+.vdur{font-size:.88rem; font-weight:700}
 .chat-empty{text-align:center; color:var(--muted); line-height:2; padding:34px 10px}
 
 /* ---------- Activity ---------- */
@@ -196,11 +242,82 @@ header.top::after{content:""; position:absolute; inset-inline-end:-70px; top:-70
 .act-item p{margin:0; line-height:1.8; font-size:.95rem}
 .act-item time{font-size:.75rem; color:var(--muted)}
 .act-item.unread{border-color:var(--brass); background:#fffaf0}
+.act-item .dotic.gold{background:var(--brass-soft); color:var(--brass-deep)}
+
+/* ---------- Achievements ---------- */
+.ach-strip{margin-top:14px; display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:11px 15px; box-shadow:var(--shadow); font-size:.92rem}
+.ach-strip .ic{width:32px;height:32px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--brass-soft);color:var(--brass-deep)}
+.ach-strip .ic svg{width:18px;height:18px}
+.ach-strip b{color:var(--brass-deep)}
+.ach-strip .sep{width:1px; height:20px; background:var(--line); flex:none}
+.ach-card{margin-top:18px; background:linear-gradient(160deg,#fffdf6,var(--brass-soft)); border:1.5px solid var(--brass); border-radius:var(--radius); padding:22px 20px 18px; text-align:center; animation:achGlow 2.8s ease-in-out infinite}
+@keyframes achGlow{0%,100%{box-shadow:0 10px 30px rgba(8,48,56,.10)}50%{box-shadow:0 10px 38px rgba(184,137,59,.45)}}
+.ach-card .medal{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(145deg,#d9b96a,var(--brass)); display:flex;align-items:center;justify-content:center;color:#fff; box-shadow:0 8px 20px rgba(184,137,59,.35)}
+.ach-card .medal svg{width:36px;height:36px}
+.ach-card h3{margin:0 0 6px; font-size:1.25rem; color:var(--brass-deep)}
+.ach-card p{margin:0 0 14px; color:var(--muted); line-height:1.9; font-size:.95rem}
+.ach-note{margin-top:18px; border-radius:var(--radius); padding:16px 18px; display:flex; align-items:center; gap:13px; box-shadow:var(--shadow)}
+.ach-note .ic{width:42px;height:42px;flex:none;border-radius:13px;display:flex;align-items:center;justify-content:center}
+.ach-note .ic svg{width:23px;height:23px}
+.ach-note p{margin:0; flex:1; line-height:1.8; font-size:.97rem}
+.ach-note .btn{flex:none; padding:10px 16px; font-size:.9rem}
+.ach-note.partner{background:var(--card); border:1px solid var(--brass)}
+.ach-note.partner .ic{background:var(--brass-soft); color:var(--brass-deep)}
+.ach-note.received{background:linear-gradient(150deg,#fdf6e0,var(--brass-soft)); border:1px solid var(--brass)}
+.ach-note.received .ic{background:#fff; color:var(--brass-deep)}
+
+/* ---------- Fixed religion items: prayers + wirds ---------- */
+.fixblock{margin:0 18px 12px}
+.fix-title{font-size:.88rem; font-weight:700; color:#efe7c8; margin:0 0 8px}
+.fixrow{display:flex; flex-wrap:wrap; gap:8px}
+.fixchip{display:inline-flex; align-items:center; gap:6px; padding:8px 13px; border-radius:999px; border:1.5px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.06); color:#f2efe2; font-weight:600; font-size:.88rem; transition:all .2s ease}
+.fixchip svg{width:13px; height:13px; flex:none}
+button.fixchip:active{transform:scale(.95)}
+.fixchip.on{background:var(--brass); border-color:var(--brass); color:#fff}
+.fixchip.ro{cursor:default}
+.deen-open{display:block; width:calc(100% - 28px); margin:2px 14px 14px; padding:11px; border-radius:13px;
+  border:1.5px solid rgba(217,185,106,.55); background:rgba(255,255,255,.08); color:#efe7c8; font-weight:700; font-size:.95rem; transition:transform .15s}
+.deen-open:active{transform:scale(.98)}
+
+/* ---------- Deen page ---------- */
+.times-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px; margin-top:14px}
+.times-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:9px}
+.time-item{background:var(--ivory); border:1px solid var(--line); border-radius:13px; padding:9px 6px; text-align:center}
+.time-item .t-name{display:block; font-size:.82rem; color:var(--muted); font-weight:600}
+.time-item .t-val{display:block; font-size:1rem; font-weight:700; color:var(--petrol-deep); margin-top:2px}
+.time-item.next{background:var(--green-soft); border-color:var(--green)}
+.time-item.next .t-val{color:var(--green-deep)}
+.next-line{margin:12px 0 0; text-align:center; font-weight:700; color:var(--green-deep); font-size:.97rem; line-height:1.9}
+.times-note{margin:0; text-align:center; color:var(--muted); line-height:1.9; font-size:.93rem}
+.fixcard{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px; margin-top:14px}
+.fixcard-title{margin:0 0 12px; font-size:1.05rem; color:var(--petrol-deep)}
+.bigcheck{display:flex; align-items:center; gap:12px; width:100%; padding:13px 12px; border:1.5px solid var(--line); border-radius:15px;
+  background:#fff; margin-bottom:9px; font-size:1.02rem; font-weight:600; color:var(--ink); text-align:start; transition:all .2s ease}
+.bigcheck:last-child{margin-bottom:0}
+.bigcheck:active{transform:scale(.99)}
+.bigcheck .bc-name{flex:1}
+.bigcheck .bc-time{font-size:.88rem; color:var(--muted); font-weight:600}
+.bigcheck.done{border-color:var(--green); background:var(--green-soft)}
+.bigcheck.done .check{background:var(--green); border-color:var(--green); color:#fff}
+.bigcheck.done .check svg{opacity:1; transform:scale(1)}
+#viewDeen .challenge{margin:14px 0 0; background:linear-gradient(165deg,var(--green) 0%,var(--green-deep) 85%); box-shadow:var(--shadow)}
+#viewDeen .tasks{padding:0}
+#viewDeen .empty{padding:4px 0 8px}
+#viewDeen .addrow{padding:10px 0 0}
+#viewDeen .addbtn{background:var(--green); color:#fff}
+.deen-summary{margin:18px 4px 8px; font-weight:700; color:var(--green-deep); text-align:center; font-size:1rem}
+#viewDeen .pbar{margin:0 4px 4px}
+#viewDeen .pbar i{background:linear-gradient(90deg,var(--green),var(--brass))}
 
 /* ---------- Settings ---------- */
 .set-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; margin-top:18px}
 .set-card h3{margin:0 0 6px; font-size:1.05rem}
 .set-card p{margin:0 0 14px; color:var(--muted); line-height:1.9; font-size:.92rem}
+.notif-help{background:rgba(14,85,97,.06); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-top:12px; font-size:.9rem; line-height:1.9; color:var(--muted)}
+.notif-help strong{color:var(--petrol)}
+.notif-help ol{margin:6px 0 0; padding-inline-start:20px}
+.notif-help p{margin:6px 0 0}
 .view-title{font-size:1.3rem; font-weight:700; margin:22px 0 4px; color:var(--petrol-deep)}
 .view-sub{color:var(--muted); margin:0 0 8px; line-height:1.9}
 .backbtn{margin-top:18px; display:inline-flex; align-items:center; gap:7px; border:none; background:var(--petrol-soft); color:var(--petrol-deep);
@@ -209,14 +326,14 @@ header.top::after{content:""; position:absolute; inset-inline-end:-70px; top:-70
 /* ---------- Bottom nav ---------- */
 nav.bottom{position:fixed; bottom:0; inset-inline:0; z-index:50; background:rgba(255,253,248,.94); backdrop-filter:blur(12px);
   border-top:1px solid var(--line); padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
-nav.bottom .row{max-width:560px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:4px}
+nav.bottom .row{max-width:560px; margin:0 auto; display:grid; grid-template-columns:repeat(5,1fr); gap:4px}
 .navbtn{border:none; background:transparent; display:flex; flex-direction:column; align-items:center; gap:3px; padding:8px 2px;
   border-radius:14px; color:var(--muted); font-size:.74rem; font-weight:600; position:relative; transition:all .2s}
 .navbtn svg{width:23px;height:23px}
 .navbtn.active{color:var(--petrol-deep); background:var(--petrol-soft)}
 .badge{position:absolute; top:2px; inset-inline-start:calc(50% - 24px); background:var(--brass); color:#fff; font-size:.66rem; font-weight:700;
   min-width:19px; height:19px; border-radius:99px; display:flex; align-items:center; justify-content:center; padding:0 5px; border:2px solid #fff}
-.toast{position:fixed; bottom:104px; inset-inline:0; display:flex; justify-content:center; z-index:80; pointer-events:none}
+.toast{position:fixed; bottom:116px; inset-inline:0; display:flex; justify-content:center; z-index:80; pointer-events:none}
 .toast span{background:var(--petrol-deep); color:#fff; padding:11px 20px; border-radius:999px; font-size:.92rem; box-shadow:var(--shadow); animation:fadeUp .3s ease both}
 footer.note{text-align:center; color:var(--muted); font-size:.78rem; margin-top:26px; line-height:1.9}
 </style>
@@ -238,7 +355,7 @@ footer.note{text-align:center; color:var(--muted); font-size:.78rem; margin-top:
     <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="17" stroke="#d9b96a" stroke-width="2.5"/><circle cx="24" cy="24" r="6.5" fill="#d9b96a"/><path d="M24 4v7M24 37v7M4 24h7M37 24h7" stroke="#d9b96a" stroke-width="2.5" stroke-linecap="round"/></svg>
   </div>
   <h1 class="rise rise-1">يوم محمد وهاجر</h1>
-  <p class="login-sub rise rise-2">مساحتكم المشتركة لمتابعة اليوم، مهمة بمهمة.<br>اختار حسابك واكتب كلمة السر.</p>
+  <p class="login-sub rise rise-2">مساحتكم المشتركة لمتابعة اليوم، مهمة بمهمة.<br>الدخول باختيار الحساب وكتابة الإيميل وكلمة السر.</p>
   <div class="pick-row rise rise-2" role="radiogroup" aria-label="اختيار الحساب">
     <button type="button" class="pick" id="pickMohamed">محمد<small>حساب محمد</small></button>
     <button type="button" class="pick" id="pickHager">هاجر<small>حساب هاجر</small></button>
@@ -246,11 +363,15 @@ footer.note{text-align:center; color:var(--muted); font-size:.78rem; margin-top:
   <div id="loginError" class="login-error hidden"></div>
   <form id="loginForm" class="rise rise-3">
     <div class="field">
+      <label for="emailInput" id="emailLabel">الإيميل</label>
+      <input id="emailInput" type="email" autocomplete="email" placeholder="اكتب إيميلك هنا">
+    </div>
+    <div class="field">
       <label for="passInput">كلمة السر</label>
       <input id="passInput" type="password" autocomplete="current-password" placeholder="اكتب كلمة السر هنا">
     </div>
     <button class="btn btn-petrol btn-block" type="submit" id="loginBtn">دخول</button>
-    <p class="login-hint" id="loginHint">لو دي أول مرة تدخل بحسابك، كلمة السر اللي هتكتبها هتبقى هي كلمة سر الحساب من هنا ورايح، فاختارها كويس وافتكرها.</p>
+    <p class="login-hint" id="loginHint">لو دي أول مرة تدخل بحسابك، الإيميل وكلمة السر اللي هتكتبهم هيبقوا بيانات حسابك من هنا ورايح، فاختارهم كويس وافتكرهم. بعد كده الدخول لازم يكون بنفس الإيميل وكلمة السر الاتنين.</p>
   </form>
 </div>
 
@@ -277,10 +398,12 @@ footer.note{text-align:center; color:var(--muted); font-size:.78rem; margin-top:
     <!-- Home view -->
     <section id="viewHome" class="view">
       <div class="dhikr rise" id="dhikrCard">
-        <p class="label">ذكر وآية</p>
+        <p class="label">ذكر اليوم</p>
         <p class="text" id="dhikrText">سبحان الله وبحمده</p>
         <p class="src" id="dhikrSrc"></p>
       </div>
+      <div id="homeCards"></div>
+      <div id="myStrip"></div>
       <div id="mySections"></div>
       <button type="button" class="other-card" id="otherCard">
         <p class="who">يوم الطرف التاني النهاردة</p>
@@ -302,8 +425,17 @@ footer.note{text-align:center; color:var(--muted); font-size:.78rem; margin-top:
         رجوع ليومي
       </button>
       <h2 class="view-title" id="otherTitle">يوم هاجر</h2>
-      <p class="view-sub">بتشوف اليوم من بره للاطمئنان بس، التعديل لصاحب اليوم نفسه.</p>
+      <p class="view-sub" id="otherSub">اليوم ده للاطلاع والاطمئنان بس، والتعديل لصاحب اليوم نفسه.</p>
+      <div id="otherStrip"></div>
       <div id="otherSections"></div>
+    </section>
+
+    <!-- Deen view (my religion page) -->
+    <section id="viewDeen" class="view hidden">
+      <h2 class="view-title">الدين</h2>
+      <p class="view-sub" id="deenDate"></p>
+      <div id="deenTimes"></div>
+      <div id="deenSections"></div>
     </section>
 
     <!-- Chat view -->
@@ -313,8 +445,16 @@ footer.note{text-align:center; color:var(--muted); font-size:.78rem; margin-top:
       <div class="chat-list" id="chatList"></div>
       <form class="chat-form" id="chatForm">
         <input id="chatInput" type="text" placeholder="اكتب رسالة..." autocomplete="off" maxlength="600">
+        <button type="button" class="mic-btn" id="micBtn" aria-label="تسجيل رسالة صوتية"><svg viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.9"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3M9 21h6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
         <button type="submit">إرسال</button>
       </form>
+      <div class="rec-bar hidden" id="recBar">
+        <span class="rec-dot"></span>
+        <span class="rec-time" id="recTime">٠:٠٠</span>
+        <span class="rec-hint">بيسجل دلوقتي...</span>
+        <button type="button" class="rec-cancel" id="recCancel">إلغاء</button>
+        <button type="button" class="rec-send" id="recSend">إرسال</button>
+      </div>
     </section>
 
     <!-- Activity view -->
@@ -332,7 +472,21 @@ footer.note{text-align:center; color:var(--muted); font-size:.78rem; margin-top:
         <h3>تنبيهات المتصفح</h3>
         <p>فعّل التنبيهات عشان توصلك رسالة فورية على الشاشة لما الطرف التاني يبعت رسالة أو ينبّهك، طول ما الموقع مفتوح أو مثبت.</p>
         <button type="button" class="btn btn-petrol" id="notifBtn">تفعيل التنبيهات</button>
+        <button type="button" class="btn btn-brass hidden" id="notifTestBtn" style="margin-inline-start:8px">جرّب تنبيه</button>
         <p id="notifState" style="margin:10px 0 0"></p>
+        <div id="notifDeniedHelp" class="notif-help hidden">
+          <strong>تفعيل التنبيهات يدوي من كروم:</strong>
+          <ol>
+            <li>افتح قايمة كروم (التلات نقط اللي فوق).</li>
+            <li>اختار «الإعدادات» وبعدين «إعدادات الموقع».</li>
+            <li>ادخل على «الإشعارات» ودور على موقعنا في القايمة.</li>
+            <li>اختار «سماح»، وبعدين ارجع هنا وحدّث الصفحة ودوس «جرّب تنبيه».</li>
+          </ol>
+        </div>
+        <div id="notifInappHelp" class="notif-help hidden">
+          <strong>ليه نافذة الإذن مظهرتش؟</strong>
+          <p>ده بيحصل غالبا لما اللينك يتفتح من المتصفح اللي جوه تطبيق تاني زي واتساب أو فيسبوك، والمتصفحات الداخلية دي بتمنع نوافذ الإذن. الحل: افتح اللينك في متصفح جوجل كروم نفسه (من قايمة التطبيق اللي فاتح منه اختار «فتح في كروم»)، وثبّت التطبيق على الشاشة الرئيسية، وبعدين فعّل التنبيهات من هنا. ومركز الإشعارات اللي جوه الموقع شغال دايما في كل الحالات.</p>
+        </div>
       </div>
       <div class="set-card">
         <h3>تثبيت التطبيق</h3>
@@ -342,7 +496,32 @@ footer.note{text-align:center; color:var(--muted); font-size:.78rem; margin-top:
       </div>
       <div class="set-card">
         <h3>الحساب</h3>
-        <p>تسجيل الخروج بيقفل الجلسة على الموبايل ده بس، وبياناتكم ومهامكم محفوظة على السيرفر زي ما هي.</p>
+        <p>إيميل حسابك: <strong id="myEmail">لسه مش متربط بإيميل</strong></p>
+        <form id="changePassForm">
+          <div class="field">
+            <label for="curPassInput">كلمة السر الحالية</label>
+            <input id="curPassInput" type="password" autocomplete="current-password" placeholder="اكتب كلمة السر الحالية">
+          </div>
+          <div class="field">
+            <label for="newPassInput">كلمة السر الجديدة</label>
+            <input id="newPassInput" type="password" autocomplete="new-password" placeholder="اكتب كلمة السر الجديدة (٤ حروف أو أكتر)">
+          </div>
+          <div id="passError" class="login-error hidden"></div>
+          <button type="submit" class="btn btn-petrol">تغيير كلمة السر</button>
+        </form>
+        <form id="changeEmailForm" style="margin-top:20px">
+          <div class="field">
+            <label for="newEmailInput">إيميل جديد</label>
+            <input id="newEmailInput" type="email" autocomplete="email" placeholder="اكتب الإيميل الجديد">
+          </div>
+          <div class="field">
+            <label for="emailPassInput">كلمة السر الحالية للتأكيد</label>
+            <input id="emailPassInput" type="password" autocomplete="current-password" placeholder="اكتب كلمة السر الحالية">
+          </div>
+          <div id="emailError" class="login-error hidden"></div>
+          <button type="submit" class="btn btn-petrol">تغيير الإيميل</button>
+        </form>
+        <p style="margin-top:16px">تسجيل الخروج بيقفل الجلسة على الموبايل ده بس، وبياناتكم ومهامكم محفوظة على السيرفر زي ما هي.</p>
         <button type="button" class="btn btn-ghost" id="logoutBtn">تسجيل الخروج</button>
       </div>
     </section>
@@ -353,6 +532,10 @@ footer.note{text-align:center; color:var(--muted); font-size:.78rem; margin-top:
       <button type="button" class="navbtn active" data-nav="home">
         <svg viewBox="0 0 24 24" fill="none"><path d="M4 11.5L12 4l8 7.5V20a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 20V11.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 21v-6h5v6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
         يومي
+      </button>
+      <button type="button" class="navbtn" data-nav="deen">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M20 13.2A8.5 8.5 0 1110.8 4 6.8 6.8 0 0020 13.2z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M18.5 3.5l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6.6-1.7z" fill="currentColor"/></svg>
+        الدين
       </button>
       <button type="button" class="navbtn" data-nav="chat">
         <svg viewBox="0 0 24 24" fill="none"><path d="M4 6.5A2.5 2.5 0 016.5 4h11A2.5 2.5 0 0120 6.5v7a2.5 2.5 0 01-2.5 2.5H12l-4.6 3.8c-.5.4-1.4.1-1.4-.6V6.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
@@ -381,37 +564,62 @@ var SUPABASE_URL = "https://cnykjtaorisytjbvquuv.supabase.co";
 var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNueWtqdGFvcmlzeXRqYnZxdXV2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMDY2MTQsImV4cCI6MjExMTg4MjYxNH0.tSEYz0kmYZk66UfrkYAia2k2P2LuR3Cxui1FwrVW9h0";
 var TABLE_NAME = "mohamed_hager_day";
 var TABLE_URL = SUPABASE_URL + "/rest/v1/" + TABLE_NAME;
+var VOICE_TABLE = "mohamed_hager_voice";
+var VOICE_URL = SUPABASE_URL + "/rest/v1/" + VOICE_TABLE;
 var POLL_MS = 15000;
 
 var NAMES = { mohamed: "محمد", hager: "هاجر" };
+var PERFECT_PHRASE = { mohamed: "أنجز يومه بالكامل", hager: "أنجزت يومها بالكامل" };
+var DAY_POSS = { mohamed: "يومه", hager: "يومها" };
+var JOY_POSS = { mohamed: "فرحته", hager: "فرحتها" };
 var CATS = [
   { key: "deen",  title: "الدين",    cls: "deen" },
   { key: "work",  title: "الشغل",    cls: "sec-work" },
   { key: "study", title: "المذاكرة", cls: "sec-study" }
 ];
+var PRAYERS = [
+  { key: "fajr",    name: "الفجر",   api: "Fajr" },
+  { key: "dhuhr",   name: "الظهر",   api: "Dhuhr" },
+  { key: "asr",     name: "العصر",   api: "Asr" },
+  { key: "maghrib", name: "المغرب",  api: "Maghrib" },
+  { key: "isha",    name: "العشاء",  api: "Isha" }
+];
+var WIRDS = [
+  { key: "quran", name: "ورد القرآن" },
+  { key: "dhikr", name: "ورد الذكر" },
+  { key: "dua",   name: "ورد الدعاء" }
+];
 var DEEN_VERSE = "﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾";
 var DEEN_VERSE_SRC = "سورة الرعد، الآية ٢٨";
 var DHIKR = [
   { t: "سبحان الله وبحمده", s: "" },
-  { t: "أستغفر الله العظيم", s: "" },
-  { t: "لا إله إلا الله", s: "" },
-  { t: "الحمد لله", s: "" },
-  { t: "سبحان الله", s: "" },
-  { t: "الله أكبر", s: "" },
+  { t: "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير", s: "" },
+  { t: "اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت", s: "سيد الاستغفار" },
+  { t: "أستغفر الله العظيم وأتوب إليه", s: "" },
+  { t: "سبحان الله والحمد لله ولا إله إلا الله والله أكبر", s: "" },
+  { t: "اللهم صل وسلم وبارك على نبينا محمد", s: "" },
   { t: "لا حول ولا قوة إلا بالله", s: "" },
-  { t: "اللهم صل وسلم على نبينا محمد", s: "" },
-  { t: "﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾", s: "سورة الرعد، الآية ٢٨" },
-  { t: "﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾", s: "سورة طه، الآية ١١٤" },
-  { t: "﴿إِنَّ اللَّهَ مَعَ الصَّابِرِينَ﴾", s: "سورة البقرة، الآية ١٥٣" },
-  { t: "﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا﴾", s: "سورة الشرح، الآية ٥" }
+  { t: "حسبنا الله ونعم الوكيل", s: "" },
+  { t: "رضيت بالله ربا وبالإسلام دينا وبمحمد صلى الله عليه وسلم نبيا ورسولا", s: "" },
+  { t: "يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين", s: "" },
+  { t: "﴿ألا بذكر الله تطمئن القلوب﴾", s: "سورة الرعد، الآية ٢٨" },
+  { t: "﴿فإن مع العسر يسرا﴾", s: "سورة الشرح، الآية ٥" },
+  { t: "﴿وقل رب زدني علما﴾", s: "سورة طه، الآية ١١٤" },
+  { t: "﴿إن الله مع الصابرين﴾", s: "سورة البقرة، الآية ١٥٣" }
 ];
 var ICONS = {
   deen: '<svg viewBox="0 0 24 24" fill="none"><path d="M20 13.2A8.5 8.5 0 1110.8 4 6.8 6.8 0 0020 13.2z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M18.5 3.5l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6.6-1.7z" fill="currentColor"/></svg>',
   work: '<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="M9 7.5V6a3 3 0 013-3v0a3 3 0 013 3v1.5M3.5 12.5h17" stroke="currentColor" stroke-width="1.9"/></svg>',
   study: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 6c-1.8-1.5-4-2-7.5-2v14c3.5 0 5.7.5 7.5 2 1.8-1.5 4-2 7.5-2V4c-3.5 0-5.7.5-7.5 2z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 6v14" stroke="currentColor" stroke-width="1.9"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none"><path d="M5 12.8l4.4 4.4L19 7.5" stroke="#0e5561" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  checkSm: '<svg viewBox="0 0 24 24" fill="none"><path d="M5 12.8l4.4 4.4L19 7.5" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   trash: '<svg viewBox="0 0 24 24" fill="none"><path d="M4.5 6.5h15M9.5 6V4.8A.8.8 0 0110.3 4h3.4a.8.8 0 01.8.8V6M6.5 6.5l.8 12A1.6 1.6 0 008.9 20h6.2a1.6 1.6 0 001.6-1.5l.8-12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  bell: '<svg viewBox="0 0 24 24" fill="none"><path d="M6 16v-5a6 6 0 1112 0v5l1.4 2.8a.6.6 0 01-.5.9H5.1a.6.6 0 01-.5-.9L6 16z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 20a2.2 2.2 0 004 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+  bell: '<svg viewBox="0 0 24 24" fill="none"><path d="M6 16v-5a6 6 0 1112 0v5l1.4 2.8a.6.6 0 01-.5.9H5.1a.6.6 0 01-.5-.9L6 16z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 20a2.2 2.2 0 004 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  medal: '<svg viewBox="0 0 24 24" fill="none"><path d="M8.6 10.2L6.2 3.8h3.9l1.9 3.4 1.9-3.4h3.9l-2.4 6.4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="15" r="5.4" stroke="currentColor" stroke-width="1.8"/><path d="M12 12.4l.8 1.7 1.9.3-1.4 1.3.35 1.9L12 16.7l-1.65.9.35-1.9-1.4-1.3 1.9-.3.8-1.7z" fill="currentColor"/></svg>',
+  star: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l2.55 5.3 5.85.75-4.3 4.05 1.1 5.75L12 16.55l-5.2 2.8 1.1-5.75-4.3-4.05 5.85-.75L12 3.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
+  mic: '<svg viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.9"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3M9 21h6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="none"><path d="M8.5 5.8v12.4c0 .9 1 1.5 1.8 1L19 13a1.15 1.15 0 000-1.9L10.3 4.9c-.8-.5-1.8 0-1.8.9z" fill="currentColor"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" fill="none"><rect x="6.5" y="5" width="3.8" height="14" rx="1.4" fill="currentColor"/><rect x="13.7" y="5" width="3.8" height="14" rx="1.4" fill="currentColor"/></svg>'
 };
 
 /* ============ Helpers ============ */
@@ -420,6 +628,9 @@ function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
 function todayKey(d){ d = d || new Date(); var m = String(d.getMonth()+1).padStart(2,"0"); var day = String(d.getDate()).padStart(2,"0"); return d.getFullYear() + "-" + m + "-" + day; }
 function arNum(n){ return String(n).replace(/[0-9]/g, function(c){ return "٠١٢٣٤٥٦٧٨٩"[+c]; }); }
+/* Gender agreement helper: gv(user, masculineForm, feminineForm). Arabic
+   verbs about Hager must use the feminine form, about Mohamed the masculine. */
+function gv(user, m, f){ return user === "hager" ? f : m; }
 function fmtTime(ts){ try { return new Intl.DateTimeFormat("ar-EG", { hour:"numeric", minute:"2-digit" }).format(new Date(ts)); } catch(e){ return ""; } }
 function fmtWhen(ts){
   var d = new Date(ts), now = new Date();
@@ -441,38 +652,163 @@ async function sha256(text){
 }
 
 /* ============ State ============ */
-function emptyDay(){ return { deen: [], work: [], study: [] }; }
+function emptyDay(){
+  return {
+    deen: [], work: [], study: [],
+    prayers: { fajr: false, dhuhr: false, asr: false, maghrib: false, isha: false },
+    wirds: { quran: false, dhikr: false, dua: false }
+  };
+}
+function emptyAch(){ return { perfectDays: {}, congrats: [] }; }
 function defaultState(){
   return {
-    users: { mohamed: { passHash: null }, hager: { passHash: null } },
+    users: { mohamed: { email: null, passHash: null }, hager: { email: null, passHash: null } },
     days: {},
     messages: [],
     activity: [],
-    nudges: []
+    nudges: [],
+    achievements: { mohamed: emptyAch(), hager: emptyAch() }
   };
 }
 function normalizeState(s){
   var d = defaultState();
   if (!s || typeof s !== "object") return d;
-  if (s.users) { for (var u in d.users) { if (s.users[u] && typeof s.users[u].passHash !== "undefined") d.users[u].passHash = s.users[u].passHash; } }
-  if (s.days && typeof s.days === "object") d.days = s.days;
-  if (Array.isArray(s.messages)) d.messages = s.messages;
-  if (Array.isArray(s.activity)) d.activity = s.activity;
-  if (Array.isArray(s.nudges)) d.nudges = s.nudges;
+  if (s.users) { for (var u in d.users) { if (s.users[u]) {
+    if (typeof s.users[u].passHash !== "undefined") d.users[u].passHash = s.users[u].passHash;
+    if (typeof s.users[u].email === "string" && s.users[u].email.trim()) d.users[u].email = s.users[u].email.trim().toLowerCase();
+  } } }
+  if (s.days && typeof s.days === "object"){
+    /* Sanitize every day: drop malformed task entries so a bad remote row
+       can never crash rendering or progress math. */
+    for (var dk in s.days){
+      var dayObj = s.days[dk];
+      if (!dayObj || typeof dayObj !== "object") continue;
+      ["mohamed", "hager"].forEach(function(u){
+        var pd = dayObj[u];
+        if (!pd || typeof pd !== "object") return;
+        CATS.forEach(function(c){
+          if (!Array.isArray(pd[c.key])) return;
+          pd[c.key] = pd[c.key].filter(function(t){ return t && typeof t === "object" && typeof t.text === "string"; })
+            .map(function(t){ return { id: typeof t.id === "string" && t.id ? t.id : uid(), text: t.text, done: t.done === true, ts: isFinite(+t.ts) ? +t.ts : 0 }; });
+        });
+      });
+      d.days[dk] = dayObj;
+    }
+  }
+  if (Array.isArray(s.messages)) d.messages = s.messages.filter(function(m){
+    return m && typeof m === "object" && typeof m.id === "string" && !!NAMES[m.from] && typeof m.text === "string" && isFinite(+m.ts);
+  }).map(function(m){ return { id: m.id, from: m.from, text: m.text, ts: +m.ts, seenByOther: m.seenByOther === true }; }).slice(-300);
+  if (Array.isArray(s.activity)) d.activity = s.activity.filter(function(a){
+    return a && typeof a === "object" && typeof a.text === "string" && isFinite(+a.ts);
+  }).slice(-300);
+  if (Array.isArray(s.nudges)) d.nudges = s.nudges.filter(function(n){
+    return n && typeof n === "object" && typeof n.id === "string" && !!NAMES[n.from] && isFinite(+n.ts);
+  }).map(function(n){ return { id: n.id, from: n.from, ts: +n.ts, seen: n.seen === true }; }).slice(-50);
+  if (s.achievements && typeof s.achievements === "object"){
+    ["mohamed", "hager"].forEach(function(u){
+      var a = s.achievements[u];
+      if (!a || typeof a !== "object") return;
+      if (a.perfectDays && typeof a.perfectDays === "object" && !Array.isArray(a.perfectDays)){
+        for (var k in a.perfectDays){
+          if (/^\d{4}-\d{2}-\d{2}$/.test(k) && a.perfectDays[k] === true) d.achievements[u].perfectDays[k] = true;
+        }
+      }
+      if (Array.isArray(a.congrats)){
+        a.congrats.forEach(function(c){
+          if (c && typeof c === "object" && typeof c.id === "string" && (c.from === "mohamed" || c.from === "hager") && typeof c.date === "string" && isFinite(+c.ts)){
+            d.achievements[u].congrats.push({ id: c.id, from: c.from, date: c.date, ts: +c.ts, seen: c.seen === true });
+          }
+        });
+      }
+    });
+  }
   return d;
 }
 function dayOf(state, key, user){
   if (!state.days[key]) state.days[key] = {};
   if (!state.days[key][user]) state.days[key][user] = emptyDay();
   for (var i = 0; i < CATS.length; i++) if (!Array.isArray(state.days[key][user][CATS[i].key])) state.days[key][user][CATS[i].key] = [];
-  return state.days ? state.days[key][user] : state.days[key][user];
+  return state.days[key][user];
+}
+/* Fixed religion items inside each person's day: the five prayers and the
+   three daily wirds. These helpers guarantee valid boolean records even on
+   states saved before they existed. */
+function prayersOf(key, user){
+  var day = dayOf(state, key, user);
+  if (!day.prayers || typeof day.prayers !== "object" || Array.isArray(day.prayers)) day.prayers = {};
+  PRAYERS.forEach(function(p){ if (day.prayers[p.key] !== true) day.prayers[p.key] = false; });
+  return day.prayers;
+}
+function wirdsOf(key, user){
+  var day = dayOf(state, key, user);
+  if (!day.wirds || typeof day.wirds !== "object" || Array.isArray(day.wirds)) day.wirds = {};
+  WIRDS.forEach(function(w){ if (day.wirds[w.key] !== true) day.wirds[w.key] = false; });
+  return day.wirds;
+}
+/* Shared daily dhikr challenge: sibling of the two people inside days[key].
+   Returns a validated challenge object, or null when none is set. Tolerates
+   old saved states that have no challenge field at all. */
+function challengeOf(key){
+  if (!state.days[key]) state.days[key] = {};
+  var c = state.days[key].challenge;
+  if (!c || typeof c !== "object" || typeof c.text !== "string" || !c.text || !isFinite(+c.target) || +c.target <= 0){
+    state.days[key].challenge = null;
+    return null;
+  }
+  c.target = Math.floor(+c.target);
+  if (!c.counts || typeof c.counts !== "object") c.counts = {};
+  c.counts.mohamed = Math.max(0, Math.floor(+c.counts.mohamed) || 0);
+  c.counts.hager = Math.max(0, Math.floor(+c.counts.hager) || 0);
+  if (!c.status || typeof c.status !== "object") c.status = {};
+  if (c.status.mohamed !== true && c.status.mohamed !== false) c.status.mohamed = null;
+  if (c.status.hager !== true && c.status.hager !== false) c.status.hager = null;
+  if (c.setBy !== "mohamed" && c.setBy !== "hager") c.setBy = null;
+  return c;
+}
+
+/* ============ Achievements: records, day flags, stats ============ */
+/* Guarantees a valid achievements record for a user, even on states saved
+   before achievements existed. */
+function achOf(user){
+  if (!state.achievements || typeof state.achievements !== "object") state.achievements = { mohamed: emptyAch(), hager: emptyAch() };
+  if (!state.achievements[user] || typeof state.achievements[user] !== "object") state.achievements[user] = emptyAch();
+  var a = state.achievements[user];
+  if (!a.perfectDays || typeof a.perfectDays !== "object" || Array.isArray(a.perfectDays)) a.perfectDays = {};
+  if (!Array.isArray(a.congrats)) a.congrats = [];
+  return a;
+}
+/* Per-person flags inside the day object: which celebrations already fired
+   today and whether the achievement card was dismissed, so reloads and sync
+   never re-fire or re-show them. */
+function flagsOf(key, user){
+  var day = dayOf(state, key, user);
+  if (!day.flags || typeof day.flags !== "object") day.flags = {};
+  var f = day.flags;
+  if (!f.catDone || typeof f.catDone !== "object" || Array.isArray(f.catDone)) f.catDone = {};
+  if (f.dayDone !== true) f.dayDone = false;
+  if (f.perfectSeen !== true) f.perfectSeen = false;
+  if (f.prayersDone !== true) f.prayersDone = false;
+  if (f.wirdsDone !== true) f.wirdsDone = false;
+  return f;
+}
+function perfectStats(user){
+  var rec = achOf(user);
+  var total = 0, k;
+  for (k in rec.perfectDays) if (rec.perfectDays[k] === true) total++;
+  var streak = 0;
+  var d = new Date();
+  if (rec.perfectDays[todayKey(d)] !== true) d.setDate(d.getDate() - 1);
+  while (rec.perfectDays[todayKey(d)] === true){ streak++; d.setDate(d.getDate() - 1); }
+  return { total: total, streak: streak };
 }
 
 var state = defaultState();
+var timersStarted = false;  /* boot() can be retried; intervals must start once */
 var me = null;              /* 'mohamed' | 'hager' */
 var other = null;
 var serverReady = false;
 var dirty = false;          /* local changes not yet saved */
+var saveGen = 0;            /* bumped on every local change; a save only clears dirty when no newer change arrived while it was in flight */
 var saveTimer = null;
 var lastServerJSON = "";
 var currentView = "home";
@@ -521,15 +857,92 @@ async function saveRemote(){
   lastServerJSON = payload;
 }
 function scheduleSave(){
-  dirty = true; setConn(false, "بيحفظ...");
+  dirty = true; saveGen++; setConn(false, "بيحفظ...");
   if (saveTimer) clearTimeout(saveTimer);
   saveTimer = setTimeout(function(){ persist(); }, 600);
 }
+/* Merge a newer server state into my local state before I overwrite the
+   shared row. Ownership rule: everything that belongs to ME (my account
+   record, my day, my challenge count and status) is authoritative from my
+   local copy; everything that belongs to the OTHER person is authoritative
+   from the server copy; shared lists (messages, nudges, activity, congrats)
+   are unioned by id so a partner save can never wipe something I just sent,
+   and my save can never resurrect something they deleted. */
+function mergeStates(local, remote, owner){
+  if (!owner) return local;
+  var otherU = owner === "mohamed" ? "hager" : "mohamed";
+  var out = remote;
+  out.users[owner] = local.users[owner];
+  for (var key in local.days){
+    if (!out.days[key]) out.days[key] = {};
+    var ld = local.days[key], rd = out.days[key];
+    if (ld[owner]) rd[owner] = ld[owner];
+    var lc = ld.challenge, rc = rd.challenge;
+    if (lc && rc){
+      var base = (lc.setBy === owner) ? lc : rc;
+      var merged = { text: base.text, target: base.target, setBy: base.setBy,
+        counts: { mohamed: 0, hager: 0 }, status: { mohamed: null, hager: null } };
+      merged.counts[owner] = lc.counts ? lc.counts[owner] : 0;
+      merged.counts[otherU] = rc.counts ? rc.counts[otherU] : 0;
+      merged.status[owner] = lc.status ? lc.status[owner] : null;
+      merged.status[otherU] = rc.status ? rc.status[otherU] : null;
+      rd.challenge = merged;
+    } else if (lc){
+      rd.challenge = lc;
+    }
+  }
+  function unionById(lArr, rArr, seenKey){
+    var seen = {}, out2 = [];
+    (rArr || []).forEach(function(x){ if (x && x.id && !seen[x.id]){ seen[x.id] = 1; out2.push(x); } });
+    (lArr || []).forEach(function(x){
+      if (!x || !x.id) return;
+      if (!seen[x.id]){ seen[x.id] = 1; out2.push(x); }
+      else if (seenKey){
+        for (var i = 0; i < out2.length; i++) if (out2[i].id === x.id && x[seenKey]) out2[i][seenKey] = true;
+      }
+    });
+    return out2;
+  }
+  out.messages = unionById(local.messages, remote.messages, "seenByOther");
+  out.messages.sort(function(a, b){ return (+a.ts || 0) - (+b.ts || 0); });
+  if (out.messages.length > 300) out.messages = out.messages.slice(out.messages.length - 300);
+  out.nudges = unionById(local.nudges, remote.nudges, "seen");
+  if (out.nudges.length > 50) out.nudges = out.nudges.slice(out.nudges.length - 50);
+  out.activity = unionById(local.activity, remote.activity, null);
+  out.activity.sort(function(a, b){ return (+a.ts || 0) - (+b.ts || 0); });
+  if (out.activity.length > 300) out.activity = out.activity.slice(out.activity.length - 300);
+  ["mohamed", "hager"].forEach(function(u){
+    var la = local.achievements && local.achievements[u], ra = out.achievements[u];
+    if (!la) return;
+    for (var dk in la.perfectDays) if (la.perfectDays[dk] === true) ra.perfectDays[dk] = true;
+    ra.congrats = unionById(la.congrats, ra.congrats, "seen");
+  });
+  return out;
+}
 async function persist(){
   if (!dirty) return;
+  var gen = saveGen;
   try {
+    /* If the partner saved since my last snapshot, merge their state in
+       first so this whole-row write cannot clobber their changes. */
+    var mergedIn = false;
+    try {
+      var remote = await fetchRemote();
+      if (remote && JSON.stringify(remote) !== lastServerJSON){
+        state = mergeStates(state, remote, me || picked);
+        mergedIn = true;
+      }
+    } catch(e){ /* read failed: fall through and try the write anyway */ }
     await saveRemote();
-    dirty = false; setConn(true, "متصل ومزامن");
+    if (mergedIn && me) renderAllPreservingInput();
+    if (gen === saveGen){
+      dirty = false; setConn(true, "متصل ومزامن");
+    } else {
+      /* A newer change arrived while this save was in flight: save again. */
+      setConn(false, "بيحفظ...");
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(function(){ persist(); }, 300);
+    }
   } catch(e){
     setConn(false, "الاتصال ضعيف، هنحاول تاني");
     if (saveTimer) clearTimeout(saveTimer);
@@ -559,6 +972,7 @@ function detectNews(remote){
   var i, m, n;
   for (i = 0; i < remote.messages.length; i++){
     m = remote.messages[i];
+    if (!m || !m.id) continue;
     if (!knownMsgIds[m.id]){
       knownMsgIds[m.id] = 1;
       if (m.from !== me && currentView !== "chat") fireNotification("رسالة جديدة من " + NAMES[m.from], m.text.slice(0, 90));
@@ -566,10 +980,31 @@ function detectNews(remote){
   }
   for (i = 0; i < remote.nudges.length; i++){
     n = remote.nudges[i];
+    if (!n || !n.id) continue;
     if (!knownNudgeIds[n.id]){
       knownNudgeIds[n.id] = 1;
-      if (n.from !== me && !n.seen) fireNotification("تنبيه من " + NAMES[n.from], NAMES[n.from] + " بينبّهك تفتح يومك وتشوف الجديد.");
+      if (n.from !== me && !n.seen) fireNotification("تنبيه من " + NAMES[n.from], NAMES[n.from] + " بينبّهك " + gv(me, "تفتح يومك وتشوف الجديد.", "تفتحي يومك وتشوفي الجديد."));
     }
+  }
+}
+/* renderAll rebuilds the section inputs; if the user is mid-typing in a
+   task or challenge input, preserve its text and focus across the render. */
+function renderAllPreservingInput(){
+  var ae = document.activeElement, saved = null;
+  try {
+    if (ae && ae.tagName === "INPUT" && ae.form){
+      if (ae.form.getAttribute("data-add")) saved = { sel: 'form[data-add="' + ae.form.getAttribute("data-add") + '"] input', val: ae.value };
+      else if (ae.form.hasAttribute("data-ch-set")) saved = { sel: 'form[data-ch-set] input[name="' + ae.getAttribute("name") + '"]', val: ae.value };
+    }
+  } catch(e){}
+  renderAll();
+  if (saved){
+    try {
+      var els = document.querySelectorAll(saved.sel), pick = null;
+      for (var i = 0; i < els.length; i++){ if (els[i].offsetParent !== null){ pick = els[i]; break; } }
+      if (!pick && els.length) pick = els[0];
+      if (pick){ pick.value = saved.val; pick.focus(); }
+    } catch(e){}
   }
 }
 function adoptRemote(remote){
@@ -579,7 +1014,8 @@ function adoptRemote(remote){
   lastServerJSON = j;
   state = remote;
   firstLoad = false;
-  if (me) renderAll();
+  fetchVoiceList();
+  if (me) renderAllPreservingInput();
 }
 async function pollOnce(){
   if (!serverReady || dirty) return;
@@ -632,8 +1068,13 @@ async function boot(){
     state.nudges.forEach(function(n){ knownNudgeIds[n.id] = 1; });
     firstLoad = false;
     initRealtime();
-    setInterval(function(){ if (!rtChannel) initRealtime(); }, 5000);
-    setInterval(pollOnce, POLL_MS);
+    fetchVoiceList();
+    if (!timersStarted){
+      timersStarted = true;
+      setInterval(function(){ if (!rtChannel) initRealtime(); }, 5000);
+      setInterval(pollOnce, POLL_MS);
+      setInterval(fetchVoiceList, POLL_MS);
+    }
     var saved = null;
     try { saved = localStorage.getItem("mhd_session"); } catch(e){}
     if (saved === "mohamed" || saved === "hager"){ enterApp(saved); }
@@ -658,42 +1099,71 @@ function refreshPick(){
   $("pickMohamed").className = "pick" + (picked === "mohamed" ? " sel-m" : "");
   $("pickHager").className = "pick" + (picked === "hager" ? " sel-h" : "");
   if (picked){
-    var has = state.users[picked].passHash;
-    $("loginHint").textContent = has
-      ? "أهلا بيك يا " + NAMES[picked] + ". اكتب كلمة السر بتاعتك وكمل."
-      : "دي أول مرة لحساب " + NAMES[picked] + ". كلمة السر اللي هتكتبها هتبقى هي كلمة سر الحساب من هنا ورايح، فاختارها كويس وافتكرها.";
-    $("loginBtn").textContent = has ? "دخول" : "تعيين كلمة السر والدخول";
+    var acct = state.users[picked];
+    var fresh = !acct.passHash && !acct.email;
+    var hashOnly = !!acct.passHash && !acct.email;
+    if (fresh){
+      $("emailLabel").textContent = "إيميلك";
+      $("loginHint").textContent = "دي أول مرة لحساب " + NAMES[picked] + "، والدخول ده هيعمل الحساب: " + gv(picked, "اكتب إيميلك انت وكلمة سر من اختيارك، وهيبقوا بيانات حسابك من هنا ورايح، فاختارهم كويس وافتكرهم.", "اكتبي إيميلك انتي وكلمة سر من اختيارك، وهيبقوا بيانات حسابك من هنا ورايح، فاختاريهم كويس وافتكريهم.");
+      $("loginBtn").textContent = "إنشاء حسابك والدخول";
+    } else if (hashOnly){
+      $("emailLabel").textContent = "إيميلك (هيتربط بحسابك المرة دي)";
+      $("loginHint").textContent = "أهلا " + gv(picked, "بيك", "بيكي") + " يا " + NAMES[picked] + ". " + gv(picked, "اكتب كلمة السر بتاعتك، واكتب إيميلك عشان يتربط بحسابك من المرة دي.", "اكتبي كلمة السر بتاعتك، واكتبي إيميلك عشان يتربط بحسابك من المرة دي.") + " بعد كده الدخول هيبقى بالإيميل وكلمة السر مع بعض.";
+      $("loginBtn").textContent = "دخول";
+    } else {
+      $("emailLabel").textContent = "الإيميل";
+      $("loginHint").textContent = "أهلا " + gv(picked, "بيك", "بيكي") + " يا " + NAMES[picked] + ". " + gv(picked, "اكتب إيميلك وكلمة السر بتوع حسابك، ولازم الاتنين يطابقوا بيانات الحساب.", "اكتبي إيميلك وكلمة السر بتوع حسابك، ولازم الاتنين يطابقوا بيانات الحساب.");
+      $("loginBtn").textContent = "دخول";
+    }
   }
 }
 function loginError(msg){
   var el = $("loginError");
   el.textContent = msg; el.classList.remove("hidden");
 }
+function validEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e || ""); }
 async function doLogin(ev){
   ev.preventDefault();
   $("loginError").classList.add("hidden");
-  if (!picked){ loginError("اختار حسابك الأول: محمد ولا هاجر."); return; }
+  if (!picked){ loginError("لازم اختيار الحساب الأول: محمد ولا هاجر."); return; }
+  var email = $("emailInput").value.trim().toLowerCase();
   var pass = $("passInput").value;
+  var acct = state.users[picked];
+  var fresh = !acct.passHash && !acct.email;
+  var hashOnly = !!acct.passHash && !acct.email;
+  if (!email || !validEmail(email)){ loginError("اكتب إيميل صحيح الأول (مثال: name@mail.com)."); return; }
   if (!pass || pass.length < 4){ loginError("كلمة السر لازم تكون ٤ حروف أو أكتر."); return; }
+  var btnLabel = $("loginBtn").textContent;
   $("loginBtn").textContent = "لحظة...";
   try {
     var hash = await sha256(pass);
-    var current = state.users[picked].passHash;
-    if (!current){
-      state.users[picked].passHash = hash;
+    if (fresh){
+      acct.email = email;
+      acct.passHash = hash;
       dirty = true;
       await persist();
       if (dirty) throw new Error("save failed");
-      toast("اتعينت كلمة السر، أهلا بيك يا " + NAMES[picked]);
-    } else if (current !== hash){
-      $("loginBtn").textContent = "دخول";
-      loginError("كلمة السر مش صح. راجعها وحاول تاني.");
+      toast("تم إنشاء حسابك، أهلا " + gv(picked, "بيك", "بيكي") + " يا " + NAMES[picked]);
+    } else if (hashOnly){
+      if (acct.passHash !== hash){
+        $("loginBtn").textContent = btnLabel;
+        loginError("كلمة السر مش صح. راجعها وحاول تاني.");
+        return;
+      }
+      acct.email = email;
+      dirty = true;
+      await persist();
+      if (dirty) throw new Error("save failed");
+      toast("اتربط الإيميل بحسابك، أهلا " + gv(picked, "بيك", "بيكي") + " يا " + NAMES[picked]);
+    } else if (acct.email !== email || acct.passHash !== hash){
+      $("loginBtn").textContent = btnLabel;
+      loginError("الإيميل أو كلمة السر مش مطابقين لحساب " + NAMES[picked] + ". راجعهم وحاول تاني.");
       return;
     }
     try { localStorage.setItem("mhd_session", picked); } catch(e){}
     enterApp(picked);
   } catch(e){
-    $("loginBtn").textContent = "دخول";
+    $("loginBtn").textContent = btnLabel;
     loginError("حصلت مشكلة في الاتصال. حاول تاني.");
   }
 }
@@ -702,7 +1172,9 @@ function enterApp(user){
   $("loadingView").classList.add("hidden");
   $("loginView").classList.add("hidden");
   $("appView").classList.remove("hidden");
-  $("whoamiLine").textContent = "مسجل دخول بحساب " + NAMES[me] + ". يومك انت اللي بيتعدل، ويوم " + NAMES[other] + " للاطلاع بس.";
+  $("whoamiLine").textContent = gv(me, "مسجل", "مسجلة") + " دخول بحساب " + NAMES[me] + ". يومك انت اللي بيتعدل، ويوم " + NAMES[other] + " للاطلاع بس.";
+  $("otherSub").textContent = gv(me, "بتشوف", "بتشوفي") + " يوم " + NAMES[other] + " من بره للاطمئنان بس، والتعديل " + gv(other, "لصاحب", "لصاحبة") + " اليوم نفسه.";
+  $("myEmail").textContent = state.users[user].email || "لسه مش متربط بإيميل";
   $("otherName").textContent = NAMES[other];
   $("nudgeBtn").textContent = "نبّه " + NAMES[other];
   $("otherTitle").textContent = "يوم " + NAMES[other];
@@ -711,12 +1183,63 @@ function enterApp(user){
   startDhikr();
   renderAll();
   loadWeather();
+  loadPrayerTimes();
+  startTimesTimer();
 }
 function logout(){
   try { localStorage.removeItem("mhd_session"); } catch(e){}
+  try { stopVoicePlayback(); } catch(e){}
+  try { if (recRecorder){ recDiscard = true; finishRecording(); } } catch(e){}
   me = null; other = null; picked = null;
   $("passInput").value = "";
+  $("emailInput").value = "";
   showLogin();
+}
+
+/* ============ Settings: account ============ */
+function settingsError(id, msg){
+  var el = $(id);
+  if (!msg){ el.textContent = ""; el.classList.add("hidden"); return; }
+  el.textContent = msg; el.classList.remove("hidden");
+}
+async function doChangePassword(ev){
+  ev.preventDefault();
+  settingsError("passError", null);
+  var cur = $("curPassInput").value;
+  var nw = $("newPassInput").value;
+  if (!cur){ settingsError("passError", "اكتب كلمة السر الحالية الأول."); return; }
+  if (!nw || nw.length < 4){ settingsError("passError", "كلمة السر الجديدة لازم تكون ٤ حروف أو أكتر."); return; }
+  try {
+    var curHash = await sha256(cur);
+    if (curHash !== state.users[me].passHash){ settingsError("passError", "كلمة السر الحالية مش صح."); return; }
+    state.users[me].passHash = await sha256(nw);
+    dirty = true;
+    await persist();
+    if (dirty) throw new Error("save failed");
+    $("curPassInput").value = "";
+    $("newPassInput").value = "";
+    toast("اتغيرت كلمة السر بنجاح");
+  } catch(e){ settingsError("passError", "حصلت مشكلة في الحفظ. حاول تاني."); }
+}
+async function doChangeEmail(ev){
+  ev.preventDefault();
+  settingsError("emailError", null);
+  var email = $("newEmailInput").value.trim().toLowerCase();
+  var pass = $("emailPassInput").value;
+  if (!email || !validEmail(email)){ settingsError("emailError", "اكتب إيميل صحيح الأول (مثال: name@mail.com)."); return; }
+  if (!pass){ settingsError("emailError", "اكتب كلمة السر الحالية للتأكيد."); return; }
+  try {
+    var hash = await sha256(pass);
+    if (hash !== state.users[me].passHash){ settingsError("emailError", "كلمة السر مش صح."); return; }
+    state.users[me].email = email;
+    dirty = true;
+    await persist();
+    if (dirty) throw new Error("save failed");
+    $("newEmailInput").value = "";
+    $("emailPassInput").value = "";
+    $("myEmail").textContent = email;
+    toast("اتغير الإيميل بنجاح");
+  } catch(e){ settingsError("emailError", "حصلت مشكلة في الحفظ. حاول تاني."); }
 }
 
 /* ============ Header, weather, dhikr ============ */
@@ -741,55 +1264,114 @@ async function loadWeather(){
     }
   } catch(e){ $("wxCond").textContent = "الإسماعيلية"; }
 }
-var dhikrIdx = 0, dhikrStarted = false;
+/* ذكر اليوم: اختيار ثابت طول اليوم، بيتحدد من تاريخ اليوم نفسه
+   (عدد الأيام من بداية التوقيت لتاريخ النهاردة المحلي) وبيتغير لوحده مع اليوم الجديد. */
+function dhikrIndexForToday(d){
+  d = d || new Date();
+  var days = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+  return ((days % DHIKR.length) + DHIKR.length) % DHIKR.length;
+}
+function renderDhikrToday(){
+  var item = DHIKR[dhikrIndexForToday()];
+  var textEl = $("dhikrText"), srcEl = $("dhikrSrc");
+  if (!textEl || !srcEl) return;
+  if (textEl.textContent === item.t){ srcEl.textContent = item.s || ""; return; }
+  var card = $("dhikrCard");
+  card.classList.add("fading");
+  setTimeout(function(){
+    textEl.textContent = item.t;
+    srcEl.textContent = item.s || "";
+    card.classList.remove("fading");
+  }, 620);
+}
 function startDhikr(){
-  if (dhikrStarted) return; dhikrStarted = true;
-  setInterval(function(){
-    var card = $("dhikrCard");
-    card.classList.add("fading");
-    setTimeout(function(){
-      dhikrIdx = (dhikrIdx + 1) % DHIKR.length;
-      $("dhikrText").textContent = DHIKR[dhikrIdx].t;
-      $("dhikrSrc").textContent = DHIKR[dhikrIdx].s || "";
-      card.classList.remove("fading");
-    }, 620);
-  }, 20000);
+  renderDhikrToday();
 }
 
 /* ============ Rendering: sections ============ */
 function catProgress(tasks){ var total = tasks.length, done = 0; tasks.forEach(function(t){ if (t.done) done++; }); return { total: total, done: done, pct: total ? Math.round(done * 100 / total) : 0 }; }
-function dayProgress(day){ var t = 0, d = 0; CATS.forEach(function(c){ var p = catProgress(day[c.key]); t += p.total; d += p.done; }); return { total: t, done: d, pct: t ? Math.round(d * 100 / t) : 0 }; }
+/* Religion progress combines the fixed items with the deen tasks:
+   total = 5 prayers + 3 wirds + deen tasks, done likewise. */
+function deenProgress(day, user, key){
+  var tp = catProgress(day.deen);
+  var pr = prayersOf(key, user), wd = wirdsOf(key, user);
+  var total = tp.total + PRAYERS.length + WIRDS.length, done = tp.done;
+  PRAYERS.forEach(function(p){ if (pr[p.key]) done++; });
+  WIRDS.forEach(function(w){ if (wd[w.key]) done++; });
+  return { total: total, done: done, pct: total ? Math.round(done * 100 / total) : 0 };
+}
+function progressFor(day, user, key, catKey){
+  return catKey === "deen" ? deenProgress(day, user, key) : catProgress(day[catKey]);
+}
+/* Tasks-only totals across the three categories (the perfect-day rule in
+   checkCompletions is defined on tasks, exactly as before). */
+function taskDayProgress(day){ var t = 0, d = 0; CATS.forEach(function(c){ var p = catProgress(day[c.key]); t += p.total; d += p.done; }); return { total: t, done: d, pct: t ? Math.round(d * 100 / t) : 0 }; }
+/* Overall day progress for display: tasks plus the fixed religion items. */
+function dayProgress(user, key){
+  var day = dayOf(state, key, user);
+  var t = 0, d = 0, p;
+  p = catProgress(day.work); t += p.total; d += p.done;
+  p = catProgress(day.study); t += p.total; d += p.done;
+  p = deenProgress(day, user, key); t += p.total; d += p.done;
+  return { total: t, done: d, pct: t ? Math.round(d * 100 / t) : 0 };
+}
+function taskItemsHTML(cat, tasks, editable){
+  if (!tasks.length){
+    return '<p class="empty">' + (editable ? "لسه مفيش مهام هنا. ضيف أول مهمة وابدأ يومك." : "لسه مفيش مهام مكتوبة هنا النهاردة.") + '</p>';
+  }
+  var h = '<ul class="tasks">';
+  tasks.forEach(function(t){
+    h += '<li class="task' + (t.done ? " done" : "") + '">';
+    if (editable){
+      h += '<button type="button" class="check" data-act="toggle" data-cat="' + cat.key + '" data-id="' + t.id + '" aria-label="إنجاز">' + ICONS.check + '</button>';
+    } else {
+      h += '<span class="check" style="pointer-events:none">' + ICONS.check + '</span>';
+    }
+    h += '<span class="txt">' + esc(t.text) + '</span>';
+    if (editable) h += '<button type="button" class="del" data-act="del" data-cat="' + cat.key + '" data-id="' + t.id + '" aria-label="حذف">' + ICONS.trash + '</button>';
+    h += '</li>';
+  });
+  h += '</ul>';
+  return h;
+}
+function addFormHTML(cat){
+  return '<form class="addrow" data-add="' + cat.key + '"><input type="text" placeholder="مهمة جديدة في ' + cat.title + '..." maxlength="140" autocomplete="off"><button class="addbtn" type="submit">ضيف</button></form>';
+}
+/* Compact fixed-item blocks inside the home deen section: the five prayers
+   and the three wirds as toggle chips (buttons in my view, read-only spans
+   in the partner view). Classes and data attributes only, no element IDs,
+   because the same controls exist again on the dedicated deen page. */
+function fixedBlocksHTML(user, editable){
+  var key = todayKey();
+  var pr = prayersOf(key, user), wd = wirdsOf(key, user);
+  function chip(on, attr, name){
+    if (editable) return '<button type="button" class="fixchip' + (on ? " on" : "") + '" ' + attr + '>' + (on ? ICONS.checkSm : "") + name + '</button>';
+    return '<span class="fixchip ro' + (on ? " on" : "") + '">' + (on ? ICONS.checkSm : "") + name + '</span>';
+  }
+  var h = '<div class="fixblock"><p class="fix-title">الصلوات الخمس</p><div class="fixrow">';
+  PRAYERS.forEach(function(p){ h += chip(!!pr[p.key], 'data-prayer="' + p.key + '"', p.name); });
+  h += '</div></div>';
+  h += '<div class="fixblock"><p class="fix-title">الورد اليومي</p><div class="fixrow">';
+  WIRDS.forEach(function(w){ h += chip(!!wd[w.key], 'data-wird="' + w.key + '"', w.name); });
+  h += '</div></div>';
+  return h;
+}
 function sectionHTML(user, cat, editable){
   var day = dayOf(state, todayKey(), user);
   var tasks = day[cat.key];
-  var p = catProgress(tasks);
+  var p = progressFor(day, user, todayKey(), cat.key);
   var h = '<div class="section ' + cat.cls + ' rise">';
   h += '<div class="head"><h3 class="title"><span class="ic">' + ICONS[cat.key] + '</span>' + cat.title + '</h3>';
   h += '<span class="count">' + arNum(p.done) + " من " + arNum(p.total) + " · " + arNum(p.pct) + "٪</span></div>";
   if (cat.key === "deen"){
     h += '<p class="verse">' + DEEN_VERSE + '</p><p class="verse-src">' + DEEN_VERSE_SRC + '</p>';
+    h += challengeHTML(user, editable);
+    h += fixedBlocksHTML(user, editable);
   }
   h += '<div class="pbar"><i style="width:' + p.pct + '%"></i></div>';
-  if (tasks.length){
-    h += '<ul class="tasks">';
-    tasks.forEach(function(t){
-      h += '<li class="task' + (t.done ? " done" : "") + '">';
-      if (editable){
-        h += '<button type="button" class="check" data-act="toggle" data-cat="' + cat.key + '" data-id="' + t.id + '" aria-label="إنجاز">' + ICONS.check + '</button>';
-      } else {
-        h += '<span class="check" style="pointer-events:none">' + ICONS.check + '</span>';
-      }
-      h += '<span class="txt">' + esc(t.text) + '</span>';
-      if (editable) h += '<button type="button" class="del" data-act="del" data-cat="' + cat.key + '" data-id="' + t.id + '" aria-label="حذف">' + ICONS.trash + '</button>';
-      h += '</li>';
-    });
-    h += '</ul>';
-  } else {
-    h += '<p class="empty">' + (editable ? "لسه مفيش مهام هنا. ضيف أول مهمة وابدأ يومك." : "لسه مفيش مهام مكتوبة هنا النهاردة.") + '</p>';
-  }
-  if (editable){
-    h += '<form class="addrow" data-add="' + cat.key + '"><input type="text" placeholder="مهمة جديدة في ' + cat.title + '..." maxlength="140" autocomplete="off"><button class="addbtn" type="submit">ضيف</button></form>';
-  }
+  h += taskItemsHTML(cat, tasks, editable);
+  if (editable) h += addFormHTML(cat);
+  if (cat.key === "deen" && editable) h += '<button type="button" class="deen-open" data-open-deen>افتح صفحة الدين</button>';
   h += '</div>';
   return h;
 }
@@ -798,47 +1380,145 @@ function renderAll(){
   renderHeader();
   var myDay = dayOf(state, todayKey(), me);
   $("mySections").innerHTML = CATS.map(function(c){ return sectionHTML(me, c, true); }).join("");
-  var op = dayProgress(dayOf(state, todayKey(), other));
+  $("homeCards").innerHTML = homeCardsHTML();
+  $("myStrip").innerHTML = stripHTML(me);
+  var op = dayProgress(other, todayKey());
   $("otherBar").style.width = op.pct + "%";
   $("otherCount").textContent = arNum(op.done) + " من " + arNum(op.total) + " مهام";
   $("otherPct").textContent = arNum(op.pct) + "٪";
   $("otherSections").innerHTML = CATS.map(function(c){ return sectionHTML(other, c, false); }).join("");
+  $("otherStrip").innerHTML = stripHTML(other);
+  renderDeenPage();
   renderChat();
   renderActivity();
   updateBadges();
 }
 function updateBadges(){
   if (!me) return;
-  var unreadChat = state.messages.filter(function(m){ return m.from === other && !m.seenByOther; }).length;
+  var unreadChat = (Array.isArray(state.messages) ? state.messages : []).filter(function(m){ return m && m.from === other && !m.seenByOther; }).length
+    + voiceItems.filter(function(v){ return v && v.from_person === other && !v.seen; }).length;
   var cb = $("chatBadge");
   cb.textContent = arNum(unreadChat); cb.classList.toggle("hidden", unreadChat === 0 || currentView === "chat");
   var seenTs = 0;
   try { seenTs = +(localStorage.getItem("mhd_act_seen_" + me) || 0); } catch(e){}
-  var unreadAct = state.activity.filter(function(a){ return a.by === other && a.ts > seenTs; }).length
-    + state.nudges.filter(function(n){ return n.from === other && !n.seen; }).length;
+  var unreadAct = (Array.isArray(state.activity) ? state.activity : []).filter(function(a){ return a && a.by === other && isFinite(+a.ts) && (+a.ts) > seenTs; }).length
+    + (Array.isArray(state.nudges) ? state.nudges : []).filter(function(n){ return n && n.from === other && !n.seen; }).length;
+  unreadAct += achOf(me).congrats.filter(function(c){ return c.from === other && !c.seen; }).length;
   var ab = $("actBadge");
   ab.textContent = arNum(unreadAct); ab.classList.toggle("hidden", unreadAct === 0 || currentView === "activity");
+}
+
+/* ============ Achievements: rendering + actions ============ */
+function stripHTML(user){
+  var st = perfectStats(user);
+  return '<div class="ach-strip rise"><span class="ic">' + ICONS.star + '</span>'
+    + '<span>أيام كاملة: <b>' + arNum(st.total) + '</b></span><span class="sep"></span>'
+    + '<span>سلسلة أيام كاملة: <b>' + arNum(st.streak) + '</b></span></div>';
+}
+function homeCardsHTML(){
+  var key = todayKey();
+  var h = "";
+  var flags = flagsOf(key, me);
+  if (flags.dayDone && !flags.perfectSeen){
+    var dateStr = "";
+    try { dateStr = new Intl.DateTimeFormat("ar-EG", { weekday: "long", day: "numeric", month: "long" }).format(new Date()); } catch(e){}
+    h += '<div class="ach-card rise"><div class="medal">' + ICONS.medal + '</div>'
+      + '<h3>أنجزت يومك بالكامل</h3>'
+      + '<p>خلصت كل مهامك النهاردة، ' + esc(dateStr) + '. الإنجاز ده اتسجل في أيامك الكاملة، ويستاهل تفرح بيه.</p>'
+      + '<button type="button" class="btn btn-brass" data-ach-ok>تمام</button></div>';
+  }
+  var unseen = achOf(me).congrats.filter(function(c){ return c.from === other && c.date === key && !c.seen; });
+  if (unseen.length){
+    h += '<div class="ach-note received rise"><span class="ic">' + ICONS.medal + '</span>'
+      + '<p><strong>وصلك مبروك من ' + NAMES[other] + '</strong> على إنجاز يومك بالكامل.</p>'
+      + '<button type="button" class="btn btn-ghost" data-congrats-dismiss>تمام</button></div>';
+  }
+  if (achOf(other).perfectDays[key] === true){
+    var sent = achOf(other).congrats.some(function(c){ return c.from === me && c.date === key; });
+    h += '<div class="ach-note partner rise"><span class="ic">' + ICONS.medal + '</span>'
+      + '<p><strong>' + NAMES[other] + ' ' + PERFECT_PHRASE[other] + '</strong> النهاردة. كلمة حلوة منك هتكمل ' + JOY_POSS[other] + '.</p>';
+    if (sent) h += '<button type="button" class="btn btn-ghost" disabled>اتبعتت المباركة</button>';
+    else h += '<button type="button" class="btn btn-brass" data-congrats-send>ابعت مبروك</button>';
+    h += '</div>';
+  }
+  return h;
+}
+function onHomeCardsClick(ev){
+  var okBtn = ev.target.closest("[data-ach-ok]");
+  var sendBtn = ev.target.closest("[data-congrats-send]");
+  var disBtn = ev.target.closest("[data-congrats-dismiss]");
+  if (!okBtn && !sendBtn && !disBtn) return;
+  var key = todayKey();
+  if (okBtn){
+    flagsOf(key, me).perfectSeen = true;
+    scheduleSave();
+    renderAll();
+    return;
+  }
+  if (sendBtn){
+    var rec = achOf(other);
+    var already = rec.congrats.some(function(c){ return c.from === me && c.date === key; });
+    if (!already){
+      rec.congrats.push({ id: uid(), from: me, date: key, ts: Date.now(), seen: false });
+      if (rec.congrats.length > 200) rec.congrats = rec.congrats.slice(rec.congrats.length - 200);
+      addActivity(me, "congrats", NAMES[me] + " " + gv(me, "بارك", "باركت") + " لـ" + NAMES[other] + " على إنجاز " + DAY_POSS[other] + " بالكامل.");
+      toast("اتبعتت المباركة لـ" + NAMES[other]);
+    }
+    scheduleSave();
+    renderAll();
+    return;
+  }
+  if (disBtn){
+    var changed = false;
+    achOf(me).congrats.forEach(function(c){ if (c.from === other && c.date === key && !c.seen){ c.seen = true; changed = true; } });
+    if (changed) scheduleSave();
+    renderAll();
+  }
 }
 
 /* ============ Chat ============ */
 function renderChat(){
   var box = $("chatList");
-  if (!state.messages.length){
+  /* Only auto-scroll when the reader is already near the bottom, so a new
+     message never yanks someone who scrolled up to read history. */
+  var nearBottom = (box.scrollHeight - box.scrollTop - box.clientHeight) < 140;
+  var items = [];
+  (Array.isArray(state.messages) ? state.messages : []).forEach(function(m){ if (m) items.push({ kind: "text", ts: +m.ts || 0, m: m }); });
+  voiceItems.forEach(function(v){ items.push({ kind: "voice", ts: +v.ts || 0, v: v }); });
+  items.sort(function(a, b){ return a.ts - b.ts; });
+  if (!items.length){
     box.innerHTML = '<div class="chat-empty">لسه مفيش رسايل بينكم.<br>اكتب أول رسالة وابدأ الكلام.</div>';
     return;
   }
-  box.innerHTML = state.messages.map(function(m){
-    var mine = m.from === me;
-    var meta = '<span>' + NAMES[m.from] + " · " + fmtWhen(m.ts) + '</span>';
-    if (mine) meta += '<span class="seen">' + (m.seenByOther ? "اتقرت" : "اتبعتت") + '</span>';
-    return '<div class="msg ' + (mine ? "mine" : "theirs") + '"><div>' + esc(m.text) + '</div><div class="meta">' + meta + '</div></div>';
+  box.innerHTML = items.map(function(it){
+    if (it.kind === "text"){
+      var m = it.m;
+      var mine = m.from === me;
+      var meta = '<span>' + NAMES[m.from] + " · " + fmtWhen(m.ts) + '</span>';
+      if (mine) meta += '<span class="seen">' + (m.seenByOther ? "اتقرت" : "اتبعتت") + '</span>';
+      return '<div class="msg ' + (mine ? "mine" : "theirs") + '"><div>' + esc(m.text) + '</div><div class="meta">' + meta + '</div></div>';
+    }
+    var v = it.v;
+    var vmine = v.from_person === me;
+    var vmeta = '<span>' + NAMES[v.from_person] + " · " + fmtWhen(v.ts) + '</span>';
+    if (vmine) vmeta += '<span class="seen">' + (v.seen ? "اتسمعت" : "اتبعتت") + '</span>';
+    var playing = voicePlayingId === v.id && voiceAudio && !voiceAudio.paused;
+    var dur = voiceDurations[v.id];
+    var durTxt = isFinite(dur) ? fmtDur(dur) : "";
+    return '<div class="msg ' + (vmine ? "mine" : "theirs") + '"><div class="voice-row">'
+      + '<button type="button" class="vplay" data-voice-play="' + esc(v.id) + '" aria-label="تشغيل الرسالة الصوتية">' + (playing ? ICONS.pause : ICONS.play) + '</button>'
+      + '<span class="vmeta-txt"><span class="vlabel">رسالة صوتية</span>'
+      + '<span class="vdur" data-voice-dur="' + esc(v.id) + '">' + durTxt + '</span></span>'
+      + '<span style="display:inline-flex;width:19px;height:19px;opacity:.8">' + ICONS.mic + '</span>'
+      + '</div><div class="meta">' + vmeta + '</div></div>';
   }).join("");
-  box.scrollTop = box.scrollHeight;
+  if (nearBottom) box.scrollTop = box.scrollHeight;
 }
 function markChatSeen(){
   var changed = false;
   state.messages.forEach(function(m){ if (m.from === other && !m.seenByOther){ m.seenByOther = true; changed = true; } });
   if (changed) scheduleSave();
+  markVoiceSeen();
 }
 function sendChat(ev){
   ev.preventDefault();
@@ -846,28 +1526,246 @@ function sendChat(ev){
   var text = input.value.trim();
   if (!text) return;
   state.messages.push({ id: uid(), from: me, text: text, ts: Date.now(), seenByOther: false });
-  if (state.messages.length > 500) state.messages = state.messages.slice(state.messages.length - 500);
+  if (state.messages.length > 300) state.messages = state.messages.slice(state.messages.length - 300);
   knownMsgIds[state.messages[state.messages.length - 1].id] = 1;
-  addActivity(me, "message", NAMES[me] + " بعت رسالة جديدة في المحادثة.");
+  addActivity(me, "message", NAMES[me] + " " + gv(me, "بعت", "بعتت") + " رسالة جديدة في المحادثة.");
   input.value = "";
   scheduleSave();
   renderAll();
 }
 
+/* ============ Voice messages (separate table: mohamed_hager_voice) ============ */
+var voiceItems = [];          /* metadata only: {id, from_person, ts, mime, seen} */
+var voiceDurations = {};      /* id -> seconds, filled after audio metadata loads */
+var knownVoiceIds = {};
+var voiceLoadState = "pending";   /* pending | ok | failed */
+var voiceFirstFetch = true;
+var voiceAudio = null;
+var voicePlayingId = null;
+var voiceAudioCache = {};     /* id -> data URL */
+
+function fmtDur(sec){
+  if (!isFinite(sec) || sec == null) return "";
+  var s = Math.max(0, Math.round(sec));
+  var m = Math.floor(s / 60), r = s % 60;
+  return arNum(m) + ":" + arNum((r < 10 ? "0" : "") + r);
+}
+async function fetchVoiceList(){
+  try {
+    var res = await fetchTO(VOICE_URL + "?select=id,from_person,ts,mime,seen&order=ts.desc&limit=200", { headers: sbHeaders(), cache: "no-store" });
+    if (!res.ok) throw new Error("voice read failed " + res.status);
+    var rows = await res.json();
+    if (!Array.isArray(rows)) throw new Error("voice read shape");
+    var isFirst = voiceFirstFetch;
+    voiceFirstFetch = false;
+    voiceLoadState = "ok";
+    var prevSig = voiceItems.map(function(v){ return v.id + ":" + (v.seen ? 1 : 0); }).join(",");
+    voiceItems = rows.filter(function(r){ return r && r.id && NAMES[r.from_person]; }).map(function(r){
+      return { id: String(r.id), from_person: r.from_person, ts: +r.ts || 0, mime: r.mime || "", seen: !!r.seen };
+    });
+    var newSig = voiceItems.map(function(v){ return v.id + ":" + (v.seen ? 1 : 0); }).join(",");
+    voiceItems.forEach(function(v){
+      if (!knownVoiceIds[v.id]){
+        knownVoiceIds[v.id] = 1;
+        if (!isFirst && me && v.from_person !== me && currentView !== "chat") fireNotification("رسالة صوتية جديدة من " + NAMES[v.from_person], "رسالة صوتية جديدة");
+      }
+    });
+    if (me){
+      if (currentView === "chat") markVoiceSeen();
+      if (prevSig !== newSig) renderChat();
+      updateBadges();
+    }
+  } catch(e){
+    if (voiceLoadState !== "ok") voiceLoadState = "failed";
+  }
+}
+function markVoiceSeen(){
+  if (!me) return;
+  var changed = false;
+  voiceItems.forEach(function(v){
+    if (v.from_person === other && !v.seen){
+      v.seen = true;
+      changed = true;
+      try {
+        fetchTO(VOICE_URL + "?id=eq." + encodeURIComponent(v.id), {
+          method: "PATCH", headers: sbHeaders({ "Prefer": "return=minimal" }),
+          body: JSON.stringify({ seen: true })
+        }).catch(function(){});
+      } catch(e){}
+    }
+  });
+  if (changed) updateBadges();
+}
+async function sendVoice(dataUrl, mime, id, ts){
+  var res = await fetchTO(VOICE_URL, {
+    method: "POST", headers: sbHeaders({ "Prefer": "return=minimal" }),
+    body: JSON.stringify({ id: id, from_person: me, ts: ts, mime: mime || "", audio: dataUrl, seen: false })
+  });
+  if (!res.ok) throw new Error("voice send failed " + res.status);
+  voiceItems.push({ id: id, from_person: me, ts: ts, mime: mime || "", seen: false });
+  knownVoiceIds[id] = 1;
+  addActivity(me, "voice", NAMES[me] + " " + gv(me, "بعت", "بعتت") + " رسالة صوتية في المحادثة.");
+  scheduleSave();
+  renderAll();
+}
+
+/* ---- playback ---- */
+function voiceBtnIcon(id, icon){
+  document.querySelectorAll('[data-voice-play="' + id + '"]').forEach(function(b){ b.innerHTML = icon; });
+}
+function stopVoicePlayback(){
+  if (voiceAudio){ try { voiceAudio.pause(); } catch(e){} }
+  if (voicePlayingId) voiceBtnIcon(voicePlayingId, ICONS.play);
+  voiceAudio = null;
+  voicePlayingId = null;
+}
+async function toggleVoicePlay(id){
+  try {
+    if (voicePlayingId === id && voiceAudio){
+      if (voiceAudio.paused){ voiceAudio.play(); voiceBtnIcon(id, ICONS.pause); }
+      else { voiceAudio.pause(); voiceBtnIcon(id, ICONS.play); }
+      return;
+    }
+    stopVoicePlayback();
+    var dataUrl = voiceAudioCache[id];
+    if (!dataUrl){
+      var res = await fetchTO(VOICE_URL + "?select=audio&id=eq." + encodeURIComponent(id), { headers: sbHeaders(), cache: "no-store" });
+      if (!res.ok) throw new Error("voice audio failed " + res.status);
+      var rows = await res.json();
+      if (!Array.isArray(rows) || !rows.length || !rows[0].audio) throw new Error("voice audio empty");
+      dataUrl = rows[0].audio;
+      voiceAudioCache[id] = dataUrl;
+    }
+    var au = new Audio(dataUrl);
+    voiceAudio = au;
+    voicePlayingId = id;
+    au.addEventListener("loadedmetadata", function(){
+      if (isFinite(au.duration)){
+        voiceDurations[id] = au.duration;
+        document.querySelectorAll('[data-voice-dur="' + id + '"]').forEach(function(el){ el.textContent = fmtDur(au.duration); });
+      }
+    });
+    au.addEventListener("ended", function(){
+      if (voicePlayingId === id){ voiceBtnIcon(id, ICONS.play); voiceAudio = null; voicePlayingId = null; }
+    });
+    await au.play();
+    voiceBtnIcon(id, ICONS.pause);
+  } catch(e){
+    toast("الرسالة الصوتية ما اشتغلتش، حاول تاني");
+  }
+}
+function onVoiceBubbleClick(ev){
+  var btn = ev.target.closest("[data-voice-play]");
+  if (!btn) return;
+  toggleVoicePlay(btn.getAttribute("data-voice-play"));
+}
+
+/* ---- recording ---- */
+var recRecorder = null, recChunks = [], recStream = null, recTimerInt = null, recStartTs = 0, recDiscard = false, recMime = "";
+var REC_MAX_MS = 120000;
+function pickRecMime(){
+  var candidates = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus", ""];
+  for (var i = 0; i < candidates.length; i++){
+    var c = candidates[i];
+    if (!c) return "";
+    try { if (typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(c)) return c; } catch(e){}
+  }
+  return "";
+}
+function recUi(on){
+  $("chatForm").classList.toggle("hidden", on);
+  $("recBar").classList.toggle("hidden", !on);
+  if (on) $("recTime").textContent = fmtDur(0);
+}
+function stopRecStream(){
+  if (recStream){ recStream.getTracks().forEach(function(t){ try { t.stop(); } catch(e){} }); recStream = null; }
+  if (recTimerInt){ clearInterval(recTimerInt); recTimerInt = null; }
+}
+function finishRecording(){
+  if (recRecorder && recRecorder.state !== "inactive"){ try { recRecorder.stop(); } catch(e){ stopRecStream(); recUi(false); } }
+}
+async function onMicTap(){
+  if (recRecorder) return;
+  if (voiceLoadState === "failed"){
+    toast("الرسايل الصوتية لسه مش جاهزة، الكتابة شغالة عادي");
+    return;
+  }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined"){
+    toast("المتصفح ده لا يدعم تسجيل الصوت، تقدر تبعت كتابة عادي");
+    return;
+  }
+  var stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch(e){
+    toast("إذن الميكروفون اترفض. فعّله من إعدادات الموقع في المتصفح وبعدين حاول تاني، والكتابة شغالة عادي");
+    return;
+  }
+  recStream = stream;
+  recMime = pickRecMime();
+  recChunks = [];
+  recDiscard = false;
+  try {
+    recRecorder = recMime ? new MediaRecorder(stream, { mimeType: recMime }) : new MediaRecorder(stream);
+  } catch(e){
+    stopRecStream();
+    toast("المتصفح ده لا يدعم تسجيل الصوت، تقدر تبعت كتابة عادي");
+    return;
+  }
+  recRecorder.addEventListener("dataavailable", function(ev){ if (ev.data && ev.data.size) recChunks.push(ev.data); });
+  recRecorder.addEventListener("stop", function(){
+    var wasDiscard = recDiscard;
+    var mime = recMime || (recRecorder && recRecorder.mimeType) || "";
+    var chunks = recChunks;
+    recRecorder = null;
+    recChunks = [];
+    stopRecStream();
+    recUi(false);
+    if (wasDiscard || !chunks.length) return;
+    var blob = new Blob(chunks, { type: mime || "audio/webm" });
+    var reader = new FileReader();
+    reader.onload = function(){
+      var id = uid(), ts = Date.now();
+      sendVoice(String(reader.result), mime, id, ts).catch(function(){
+        toast("الرسالة الصوتية ما اتبعتتش، حاول تاني");
+      });
+    };
+    reader.onerror = function(){ toast("الرسالة الصوتية ما اتبعتتش، حاول تاني"); };
+    reader.readAsDataURL(blob);
+  });
+  recStartTs = Date.now();
+  recUi(true);
+  recTimerInt = setInterval(function(){
+    var elapsed = Date.now() - recStartTs;
+    $("recTime").textContent = fmtDur(elapsed / 1000);
+    if (elapsed >= REC_MAX_MS){ recDiscard = false; finishRecording(); }
+  }, 250);
+  try { recRecorder.start(250); } catch(e){ stopRecStream(); recRecorder = null; recUi(false); }
+}
+
 /* ============ Activity ============ */
 function renderActivity(){
   var box = $("actList");
-  var items = state.activity.slice(-80).reverse();
-  var nudges = state.nudges.filter(function(n){ return n.from === other; }).slice(-10).reverse();
+  if (!box) return;
+  var items = (Array.isArray(state.activity) ? state.activity : []).filter(function(a){
+    return a && typeof a === "object" && typeof a.text === "string" && isFinite(+a.ts);
+  }).slice(-80).reverse();
+  var nudges = (Array.isArray(state.nudges) ? state.nudges : []).filter(function(n){
+    return n && typeof n === "object" && n.from === other && !!NAMES[n.from] && isFinite(+n.ts);
+  }).slice(-10).reverse();
   var seenTs = 0;
   try { seenTs = +(localStorage.getItem("mhd_act_seen_" + me) || 0); } catch(e){}
   var h = "";
+  var myCongrats = achOf(me).congrats.filter(function(c){ return c && c.from === other; }).slice(-10).reverse();
+  myCongrats.forEach(function(c){
+    h += '<div class="act-item' + (c.seen ? "" : " unread") + '"><span class="dotic gold">' + ICONS.medal + '</span><div><p><strong>' + NAMES[c.from] + '</strong> ' + gv(c.from, "بارك", "باركت") + ' لك على إنجاز يومك بالكامل.</p><time>' + fmtWhen(c.ts) + '</time></div></div>';
+  });
   nudges.forEach(function(n){
-    h += '<div class="act-item' + (n.seen ? "" : " unread") + '"><span class="dotic">' + ICONS.bell + '</span><div><p><strong>' + NAMES[n.from] + '</strong> نبّهك تفتح يومك وتشوف الجديد.</p><time>' + fmtWhen(n.ts) + '</time></div></div>';
+    h += '<div class="act-item' + (n.seen ? "" : " unread") + '"><span class="dotic">' + ICONS.bell + '</span><div><p><strong>' + NAMES[n.from] + '</strong> نبّهك ' + gv(me, "تفتح يومك وتشوف الجديد.", "تفتحي يومك وتشوفي الجديد.") + '</p><time>' + fmtWhen(n.ts) + '</time></div></div>';
   });
   if (items.length){
     h += items.map(function(a){
-      var unread = a.by === other && a.ts > seenTs;
+      var unread = a.by === other && (+a.ts) > seenTs;
       return '<div class="act-item' + (unread ? " unread" : "") + '"><span class="dotic">' + ICONS.bell + '</span><div><p>' + esc(a.text) + '</p><time>' + fmtWhen(a.ts) + '</time></div></div>';
     }).join("");
   }
@@ -877,7 +1775,8 @@ function renderActivity(){
 function markActivitySeen(){
   try { localStorage.setItem("mhd_act_seen_" + me, String(Date.now())); } catch(e){}
   var changed = false;
-  state.nudges.forEach(function(n){ if (n.from === other && !n.seen){ n.seen = true; changed = true; } });
+  if (Array.isArray(state.nudges)) state.nudges.forEach(function(n){ if (n && n.from === other && !n.seen){ n.seen = true; changed = true; } });
+  achOf(me).congrats.forEach(function(c){ if (c.from === other && !c.seen){ c.seen = true; changed = true; } });
   if (changed) scheduleSave();
   updateBadges();
 }
@@ -885,9 +1784,346 @@ function sendNudge(){
   var n = { id: uid(), from: me, ts: Date.now(), seen: false };
   state.nudges.push(n);
   knownNudgeIds[n.id] = 1;
-  addActivity(me, "nudge", NAMES[me] + " بعت تنبيه لـ" + NAMES[other] + ".");
+  addActivity(me, "nudge", NAMES[me] + " " + gv(me, "بعت", "بعتت") + " تنبيه لـ" + NAMES[other] + ".");
   scheduleSave();
-  toast("وصل التنبيه لـ" + NAMES[other] + "، هيظهر أول ما يفتح الموقع.");
+  toast("وصل التنبيه لـ" + NAMES[other] + "، هيظهر أول ما " + gv(other, "يفتح", "تفتح") + " الموقع.");
+}
+
+/* ============ Dhikr challenge ============ */
+var chEdit = false;
+function chChip(c, user){
+  if (c.status[user] === true || c.counts[user] >= c.target) return '<span class="ch-chip done">خلّص</span>';
+  if (c.status[user] === false) return '<span class="ch-chip missed">مخلّصش</span>';
+  return '<span class="ch-chip">لسه بيحاول</span>';
+}
+function chPersonHTML(c, user, mine){
+  var cnt = c.counts[user];
+  var pct = Math.min(100, Math.round(cnt * 100 / c.target));
+  var h = '<div class="ch-person">';
+  h += '<div class="ch-row"><span class="ch-name">' + NAMES[user] + '</span>' + chChip(c, user) + '</div>';
+  h += '<div class="ch-row" style="margin-top:6px"><span class="ch-count"><b>' + arNum(cnt) + '</b> من ' + arNum(c.target) + '</span><span class="ch-count">' + arNum(pct) + '٪</span></div>';
+  h += '<div class="ch-bar"><i style="width:' + pct + '%"></i></div>';
+  if (mine){
+    h += '<button type="button" class="ch-tap" data-ch-tap>سبّح</button>';
+    h += '<div class="ch-declare"><button type="button" data-ch-status="true" class="' + (c.status[user] === true ? "on" : "") + '">خلّصت التحدي</button><button type="button" data-ch-status="false" class="' + (c.status[user] === false ? "on" : "") + '">مخلّصتش</button></div>';
+  }
+  h += '</div>';
+  return h;
+}
+function challengeHTML(viewUser, editable){
+  var c = challengeOf(todayKey());
+  var mine = !!editable && viewUser === me;
+  var h = '<div class="challenge">';
+  h += '<div class="ch-head"><p class="ch-title">تحدي الذكر</p>';
+  if (c && mine && !chEdit) h += '<button type="button" class="ch-edit" data-ch-replace>تعديل التحدي</button>';
+  if (c && mine && chEdit) h += '<button type="button" class="ch-edit" data-ch-cancel>إلغاء</button>';
+  h += '</div>';
+  if (!c || (mine && chEdit)){
+    if (mine){
+      h += '<form class="ch-form" data-ch-set><input type="text" name="chText" placeholder="الذكر: مثال استغفر الله" maxlength="80" autocomplete="off" value="' + (c ? esc(c.text) : "") + '"><input type="number" name="chTarget" placeholder="العدد المستهدف: مثال ١٠٠٠" min="1" max="100000" inputmode="numeric" value="' + (c ? c.target : "") + '"><button class="addbtn" type="submit">ابدأ التحدي</button></form>';
+      if (!c) h += '<p class="ch-hint">حدد ذكر النهاردة وعدد مرات قوله، وكل واحد فيكم يعدّ لنفسه من صفحته.</p>';
+    } else {
+      h += '<p class="ch-hint">لسه مفيش تحدي ذكر محدد النهاردة.</p>';
+    }
+  } else {
+    h += '<p class="ch-dhikr">' + esc(c.text) + '</p>';
+    h += '<p class="ch-meta">الهدف ' + arNum(c.target) + ' مرة' + (c.setBy ? '، ' + gv(c.setBy, "حدده", "حددته") + ' ' + NAMES[c.setBy] : '') + '</p>';
+    var order = [viewUser, viewUser === "mohamed" ? "hager" : "mohamed"];
+    for (var i = 0; i < order.length; i++) h += chPersonHTML(c, order[i], mine && order[i] === me);
+  }
+  h += '</div>';
+  return h;
+}
+function onChallengeSubmit(ev){
+  var form = ev.target.closest("[data-ch-set]");
+  if (!form) return;
+  ev.preventDefault();
+  var text = form.querySelector('[name="chText"]').value.trim();
+  var target = parseInt(form.querySelector('[name="chTarget"]').value, 10);
+  if (!text || !isFinite(target) || target <= 0){ toast("اكتب الذكر والعدد المستهدف الأول"); return; }
+  if (!state.days[todayKey()]) state.days[todayKey()] = {};
+  state.days[todayKey()].challenge = { text: text, target: target, setBy: me, counts: { mohamed: 0, hager: 0 }, status: { mohamed: null, hager: null } };
+  chEdit = false;
+  addActivity(me, "challenge_set", NAMES[me] + " " + gv(me, "حدد", "حددت") + " تحدي الذكر: " + text + " × " + arNum(target));
+  scheduleSave();
+  renderAll();
+}
+function onChallengeClick(ev){
+  var tap = ev.target.closest("[data-ch-tap]");
+  var stBtn = ev.target.closest("[data-ch-status]");
+  var rep = ev.target.closest("[data-ch-replace]");
+  var can = ev.target.closest("[data-ch-cancel]");
+  if (!tap && !stBtn && !rep && !can) return;
+  if (rep){ chEdit = true; renderAll(); return; }
+  if (can){ chEdit = false; renderAll(); return; }
+  var c = challengeOf(todayKey());
+  if (!c) return;
+  if (tap){
+    c.counts[me] = (c.counts[me] || 0) + 1;
+    if (c.counts[me] >= c.target && c.status[me] !== true){
+      c.status[me] = true;
+      addActivity(me, "challenge_done", NAMES[me] + " " + gv(me, "خلّص", "خلّصت") + " تحدي الذكر: " + c.text);
+      toast("ما شاء الله، خلّصت تحدي الذكر");
+    }
+    scheduleSave();
+    renderAll();
+    return;
+  }
+  if (stBtn){
+    var val = stBtn.getAttribute("data-ch-status") === "true";
+    c.status[me] = val;
+    addActivity(me, "challenge_status", NAMES[me] + (val ? gv(me, " أعلن إنه خلّص تحدي الذكر: ", " أعلنت إنها خلّصت تحدي الذكر: ") : gv(me, " أعلن إنه مخلّصش تحدي الذكر: ", " أعلنت إنها مخلّصتش تحدي الذكر: ")) + c.text);
+    scheduleSave();
+    renderAll();
+  }
+}
+
+/* ============ Achievements: completion detection ============ */
+/* Runs after any change to my tasks. Category completion fires once per
+   category per day; a perfect day (at least 3 tasks, all done) fires once,
+   is recorded in achievements, and is never removed by later unchecking. */
+function checkCompletions(catKey){
+  var key = todayKey();
+  var day = dayOf(state, key, me);
+  var flags = flagsOf(key, me);
+  var cat = null;
+  for (var i = 0; i < CATS.length; i++) if (CATS[i].key === catKey) cat = CATS[i];
+  if (cat && !flags.catDone[catKey]){
+    var p = progressFor(day, me, key, catKey);
+    if (p.total >= 1 && p.done === p.total){
+      flags.catDone[catKey] = true;
+      addActivity(me, "cat_done", NAMES[me] + " " + gv(me, "أنجز", "أنجزت") + " قسم " + cat.title + " بالكامل.");
+      toast("أحسنت يا " + NAMES[me] + "، أنجزت قسم " + cat.title + " بالكامل");
+    }
+  }
+  if (!flags.dayDone){
+    var dp = taskDayProgress(day);
+    if (dp.total >= 3 && dp.done === dp.total){
+      flags.dayDone = true;
+      achOf(me).perfectDays[key] = true;
+      addActivity(me, "perfect_day", NAMES[me] + " " + PERFECT_PHRASE[me] + ".");
+      toast("ما شاء الله، أنجزت يومك بالكامل");
+    }
+  }
+}
+
+/* ============ Fixed religion items: celebrations + toggling ============ */
+/* Fires once per day (day flags) when I finish all five prayers or all
+   three wirds: an activity entry and a toast. */
+function checkFixedCompletions(){
+  var key = todayKey();
+  var flags = flagsOf(key, me);
+  var pr = prayersOf(key, me), wd = wirdsOf(key, me);
+  var fem = (me === "hager");
+  if (!flags.prayersDone && PRAYERS.every(function(p){ return pr[p.key]; })){
+    flags.prayersDone = true;
+    addActivity(me, "prayers_done", NAMES[me] + (fem ? " أتمت الصلوات الخمس." : " أتم الصلوات الخمس."));
+    toast("ما شاء الله، أتممت الصلوات الخمس");
+  }
+  if (!flags.wirdsDone && WIRDS.every(function(w){ return wd[w.key]; })){
+    flags.wirdsDone = true;
+    addActivity(me, "wirds_done", NAMES[me] + (fem ? " أتمت الورد اليومي كله." : " أتم الورد اليومي كله."));
+    toast("أحسنت، أتممت الورد اليومي كله");
+  }
+}
+/* Delegated clicks for the fixed-item chips and big rows (my home section
+   and my deen page), plus the open-deen-page button in my home section. */
+function onFixedClick(ev){
+  var openBtn = ev.target.closest("[data-open-deen]");
+  if (openBtn){ showView("deen"); return; }
+  var pBtn = ev.target.closest("[data-prayer]");
+  var wBtn = ev.target.closest("[data-wird]");
+  if (!pBtn && !wBtn) return;
+  var key = todayKey();
+  if (pBtn){
+    var pr = prayersOf(key, me);
+    var pk = pBtn.getAttribute("data-prayer");
+    if (pk in pr) pr[pk] = !pr[pk];
+  }
+  if (wBtn){
+    var wd = wirdsOf(key, me);
+    var wk = wBtn.getAttribute("data-wird");
+    if (wk in wd) wd[wk] = !wd[wk];
+  }
+  checkFixedCompletions();
+  checkCompletions("deen");
+  scheduleSave();
+  renderAll();
+}
+
+/* ============ Prayer times (Aladhan, Ismailia, Egyptian method) ============ */
+var prayerTimes = null;      /* {Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha} as "HH:MM" */
+var prayerTimesKey = "";     /* the todayKey() those timings belong to */
+var timesTimerStarted = false;
+function fmtClock(hhmm){
+  if (!hhmm) return "";
+  var parts = String(hhmm).split(":");
+  var h = parseInt(parts[0], 10), m = parseInt(parts[1], 10);
+  if (!isFinite(h) || !isFinite(m)) return "";
+  var suffix = h < 12 ? "ص" : "م";
+  var h12 = h % 12; if (h12 === 0) h12 = 12;
+  return arNum(h12) + ":" + arNum(String(m).padStart(2, "0")) + " " + suffix;
+}
+function timeOnDate(base, hhmm){
+  var parts = String(hhmm).split(":");
+  return new Date(base.getFullYear(), base.getMonth(), base.getDate(), parseInt(parts[0], 10) || 0, parseInt(parts[1], 10) || 0, 0, 0);
+}
+/* Next prayer from a timings object: the next of today's five prayers that
+   is still ahead, or tomorrow's Fajr once Isha has passed. Sunrise is info
+   only and never counts as the next prayer. */
+function nextPrayer(times, now){
+  if (!times) return null;
+  for (var i = 0; i < PRAYERS.length; i++){
+    var t = times[PRAYERS[i].api];
+    if (!t) continue;
+    var at = timeOnDate(now, t);
+    if (at > now) return { key: PRAYERS[i].key, name: PRAYERS[i].name, time: t, at: at };
+  }
+  if (!times.Fajr) return null;
+  var fajr = timeOnDate(now, times.Fajr);
+  fajr.setDate(fajr.getDate() + 1);
+  return { key: "fajr", name: PRAYERS[0].name, time: times.Fajr, at: fajr };
+}
+function fmtDuration(ms){
+  var mins = Math.max(0, Math.round(ms / 60000));
+  if (mins < 1) return "فاضل أقل من دقيقة";
+  var h = Math.floor(mins / 60), m = mins % 60;
+  function hw(x){
+    if (x === 1) return "ساعة";
+    if (x === 2) return "ساعتين";
+    if (x >= 3 && x <= 10) return arNum(x) + " ساعات";
+    return arNum(x) + " ساعة";
+  }
+  function mw(x){
+    if (x === 1) return "دقيقة";
+    if (x === 2) return "دقيقتين";
+    if (x >= 3 && x <= 10) return arNum(x) + " دقايق";
+    return arNum(x) + " دقيقة";
+  }
+  var parts = [];
+  if (h > 0) parts.push(hw(h));
+  if (m > 0) parts.push(mw(m));
+  return "فاضل " + parts.join(" و");
+}
+function renderDeenTimes(){
+  var box = $("deenTimes");
+  if (!box) return;
+  if (!prayerTimes){
+    box.innerHTML = '<div class="times-card"><p class="times-note">المواقيت هتظهر لما النت يرجع</p></div>';
+    return;
+  }
+  var now = new Date();
+  var nx = nextPrayer(prayerTimes, now);
+  var items = [
+    { key: "fajr",    name: "الفجر",   t: prayerTimes.Fajr },
+    { key: "sunrise", name: "الشروق",  t: prayerTimes.Sunrise },
+    { key: "dhuhr",   name: "الظهر",   t: prayerTimes.Dhuhr },
+    { key: "asr",     name: "العصر",   t: prayerTimes.Asr },
+    { key: "maghrib", name: "المغرب",  t: prayerTimes.Maghrib },
+    { key: "isha",    name: "العشاء",  t: prayerTimes.Isha }
+  ];
+  var h = '<div class="times-card"><div class="times-grid">';
+  items.forEach(function(it){
+    h += '<div class="time-item' + (nx && nx.key === it.key ? " next" : "") + '"><span class="t-name">' + it.name + '</span><span class="t-val">' + fmtClock(it.t) + '</span></div>';
+  });
+  h += '</div>';
+  if (nx) h += '<p class="next-line">الصلاة الجاية: ' + nx.name + ' ' + fmtClock(nx.time) + '، ' + fmtDuration(nx.at - now) + '</p>';
+  h += '</div>';
+  box.innerHTML = h;
+}
+function loadPrayerTimes(){
+  var key = todayKey();
+  try {
+    /* Drop stale per-day timing caches so localStorage cannot grow forever. */
+    for (var i = localStorage.length - 1; i >= 0; i--){
+      var lk = localStorage.key(i);
+      if (lk && lk.indexOf("mhd_times_") === 0 && lk !== "mhd_times_" + key) localStorage.removeItem(lk);
+    }
+  } catch(e){}
+  try {
+    var raw = localStorage.getItem("mhd_times_" + key);
+    if (raw){
+      var cached = JSON.parse(raw);
+      if (cached && cached.Fajr){ prayerTimes = cached; prayerTimesKey = key; renderDeenTimes(); renderDeenPage(); }
+    }
+  } catch(e){}
+  var d = new Date();
+  var stamp = String(d.getDate()).padStart(2, "0") + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + d.getFullYear();
+  fetch("https://api.aladhan.com/v1/timings/" + stamp + "?latitude=30.5965&longitude=32.2715&method=5")
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if (data && data.data && data.data.timings){
+        var t = data.data.timings, clean = {};
+        ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"].forEach(function(k){ clean[k] = String(t[k] || "").slice(0, 5); });
+        if (clean.Fajr){
+          prayerTimes = clean; prayerTimesKey = key;
+          try { localStorage.setItem("mhd_times_" + key, JSON.stringify(clean)); } catch(e){}
+          renderDeenTimes();
+          renderDeenPage();
+        }
+      }
+    })
+    .catch(function(){ renderDeenTimes(); });
+}
+var lastDayKey = "";
+function startTimesTimer(){
+  if (timesTimerStarted) return;
+  timesTimerStarted = true;
+  lastDayKey = todayKey();
+  setInterval(function(){
+    if (!me) return;
+    /* Midnight rollover while the app stays open: new day, new dhikr,
+       new prayer times, fresh day lists. */
+    if (todayKey() !== lastDayKey){
+      lastDayKey = todayKey();
+      renderHeader();
+      renderDhikrToday();
+      loadPrayerTimes();
+      renderAll();
+      return;
+    }
+    if (prayerTimesKey !== todayKey()) loadPrayerTimes();
+    else renderDeenTimes();
+  }, 60000);
+}
+
+/* ============ Deen page (my religion, editable) ============ */
+function renderDeenPage(){
+  if (!me) return;
+  var box = $("deenSections");
+  if (!box) return;
+  var dateEl = $("deenDate");
+  if (dateEl){
+    try { dateEl.textContent = new Intl.DateTimeFormat("ar-EG", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date()); } catch(e){}
+  }
+  renderDeenTimes();
+  var key = todayKey();
+  var day = dayOf(state, key, me);
+  var pr = prayersOf(key, me), wd = wirdsOf(key, me);
+  var h = "";
+  h += '<div class="fixcard"><h3 class="fixcard-title">صلواتي اليوم</h3>';
+  PRAYERS.forEach(function(p){
+    var t = prayerTimes ? fmtClock(prayerTimes[p.api]) : "";
+    h += '<button type="button" class="bigcheck' + (pr[p.key] ? " done" : "") + '" data-prayer="' + p.key + '"><span class="bc-name">' + p.name + '</span>'
+      + (t ? '<span class="bc-time">' + t + '</span>' : '')
+      + '<span class="check">' + ICONS.checkSm + '</span></button>';
+  });
+  h += '</div>';
+  h += '<div class="fixcard"><h3 class="fixcard-title">الورد اليومي</h3>';
+  WIRDS.forEach(function(w){
+    h += '<button type="button" class="bigcheck' + (wd[w.key] ? " done" : "") + '" data-wird="' + w.key + '"><span class="bc-name">' + w.name + '</span><span class="check">' + ICONS.checkSm + '</span></button>';
+  });
+  h += '</div>';
+  h += challengeHTML(me, true);
+  var deenCat = CATS[0];
+  h += '<div class="fixcard"><h3 class="fixcard-title">مهام الدين</h3>';
+  h += taskItemsHTML(deenCat, day.deen, true);
+  h += addFormHTML(deenCat);
+  h += '</div>';
+  var p = deenProgress(day, me, key);
+  h += '<p class="deen-summary">تقدم الدين النهاردة: ' + arNum(p.done) + ' من ' + arNum(p.total) + ' · ' + arNum(p.pct) + '٪</p>';
+  h += '<div class="pbar"><i style="width:' + p.pct + '%"></i></div>';
+  box.innerHTML = h;
 }
 
 /* ============ Task actions ============ */
@@ -902,14 +2138,15 @@ function onSectionsClick(ev){
     if (tasks[i].id === id){
       if (btn.getAttribute("data-act") === "toggle"){
         tasks[i].done = !tasks[i].done;
-        if (tasks[i].done) addActivity(me, "task_done", NAMES[me] + " أنجز مهمة في " + catTitle + ": " + tasks[i].text);
+        if (tasks[i].done) addActivity(me, "task_done", NAMES[me] + " " + gv(me, "أنجز", "أنجزت") + " مهمة في " + catTitle + ": " + tasks[i].text);
       } else {
-        addActivity(me, "task_del", NAMES[me] + " حذف مهمة من " + catTitle + ": " + tasks[i].text);
+        addActivity(me, "task_del", NAMES[me] + " " + gv(me, "حذف", "حذفت") + " مهمة من " + catTitle + ": " + tasks[i].text);
         tasks.splice(i, 1);
       }
       break;
     }
   }
+  checkCompletions(cat);
   scheduleSave();
   renderAll();
 }
@@ -924,7 +2161,7 @@ function onAddSubmit(ev){
   var day = dayOf(state, todayKey(), me);
   day[cat].push({ id: uid(), text: text, done: false, ts: Date.now() });
   var catTitle = CATS.filter(function(c){ return c.key === cat; })[0].title;
-  addActivity(me, "task_add", NAMES[me] + " ضاف مهمة جديدة في " + catTitle + ": " + text);
+  addActivity(me, "task_add", NAMES[me] + " " + gv(me, "ضاف", "ضافت") + " مهمة جديدة في " + catTitle + ": " + text);
   scheduleSave();
   renderAll();
 }
@@ -932,13 +2169,14 @@ function onAddSubmit(ev){
 /* ============ Navigation ============ */
 function showView(name){
   currentView = name;
-  var map = { home: "viewHome", other: "viewOther", chat: "viewChat", activity: "viewActivity", settings: "viewSettings" };
+  var map = { home: "viewHome", other: "viewOther", deen: "viewDeen", chat: "viewChat", activity: "viewActivity", settings: "viewSettings" };
   for (var k in map) $(map[k]).classList.toggle("hidden", k !== name);
   document.querySelectorAll(".navbtn").forEach(function(b){
     b.classList.toggle("active", b.getAttribute("data-nav") === name || (name === "other" && b.getAttribute("data-nav") === "home"));
   });
+  if (name === "deen"){ renderDeenPage(); }
   if (name === "chat"){ markChatSeen(); renderChat(); updateBadges(); var box = $("chatList"); box.scrollTop = box.scrollHeight; }
-  if (name === "activity"){ renderActivity(); markActivitySeen(); setTimeout(renderActivity, 60); }
+  if (name === "activity"){ try { renderActivity(); } catch(e){} try { markActivitySeen(); } catch(e){} setTimeout(function(){ try { renderActivity(); } catch(e){} }, 60); }
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -949,18 +2187,95 @@ window.addEventListener("beforeinstallprompt", function(e){
   deferredInstall = e;
   $("installState").textContent = "المتصفح جاهز للتثبيت. دوس «ثبّت التطبيق» وخلاص.";
 });
+var notifAttempted = false;
 function refreshNotifState(){
   var el = $("notifState");
-  if (!("Notification" in window)){ el.textContent = "المتصفح ده لا يدعم تنبيهات الويب، لكن مركز الإشعارات جوه الموقع شغال دايما."; return; }
-  el.textContent = Notification.permission === "granted" ? "التنبيهات مفعلة على الموبايل ده."
-    : Notification.permission === "denied" ? "التنبيهات مقفولة من إعدادات المتصفح. مركز الإشعارات جوه الموقع لسه شغال."
-    : "التنبيهات لسه ما اتفعلتش.";
+  var tBtn = $("notifTestBtn"), dHelp = $("notifDeniedHelp"), iHelp = $("notifInappHelp");
+  function show(x, on){ if (x) x.classList.toggle("hidden", !on); }
+  if (!("Notification" in window)){
+    el.textContent = "المتصفح ده لا يدعم تنبيهات الويب أصلا. افتح اللينك في متصفح جوجل كروم نفسه عشان التنبيهات تشتغل، ومركز الإشعارات جوه الموقع شغال دايما في كل الحالات.";
+    show(tBtn, false); show(dHelp, false); show(iHelp, true);
+    return;
+  }
+  var p = Notification.permission;
+  if (p === "granted"){
+    el.textContent = "التنبيهات مفعلة على الموبايل ده. دوس «جرّب تنبيه» عشان تشوف بنفسك إنها شغالة.";
+    show(tBtn, true); show(dHelp, false); show(iHelp, false);
+  } else if (p === "denied"){
+    el.textContent = "التنبيهات مقفولة من إعدادات المتصفح، وعشان كده نافذة الإذن مش هتظهر مهما دوست. فعّلها يدوي بالخطوات اللي تحت، ومركز الإشعارات جوه الموقع شغال دايما.";
+    show(tBtn, false); show(dHelp, true); show(iHelp, false);
+  } else {
+    el.textContent = "التنبيهات لسه ما اتفعلتش.";
+    show(tBtn, false); show(dHelp, false); show(iHelp, notifAttempted);
+  }
 }
-async function askNotifications(){
-  if (!("Notification" in window)){ toast("المتصفح لا يدعم التنبيهات"); return; }
-  try { await Notification.requestPermission(); } catch(e){}
-  refreshNotifState();
-  if (Notification.permission === "granted") toast("اتفعّلت التنبيهات");
+function askNotifications(){
+  if (!("Notification" in window)){
+    notifAttempted = true;
+    refreshNotifState();
+    toast("المتصفح ده لا يدعم التنبيهات، افتح اللينك في كروم نفسه");
+    return;
+  }
+  if (Notification.permission === "granted"){
+    refreshNotifState();
+    toast("التنبيهات مفعلة على الموبايل ده من قبل، جرّب زرار «جرّب تنبيه»");
+    return;
+  }
+  if (Notification.permission === "denied"){
+    notifAttempted = true;
+    refreshNotifState();
+    toast("التنبيهات مقفولة من إعدادات المتصفح، اتبع الخطوات اللي تحت عشان تفعّلها");
+    return;
+  }
+  toast("لحظة، بنطلب إذن التنبيهات من المتصفح");
+  var settled = false;
+  function done(result){
+    if (settled) return;
+    settled = true;
+    notifAttempted = true;
+    refreshNotifState();
+    var perm = result || Notification.permission;
+    if (perm === "granted"){
+      toast("اتفعّلت التنبيهات على الموبايل ده");
+    } else if (perm === "denied"){
+      toast("المتصفح رفض الإذن، فعّل التنبيهات يدوي بالخطوات اللي تحت");
+    } else {
+      toast("نافذة الإذن مظهرتش أو اتقفلت من غير اختيار. لو فاتح اللينك من جوه تطبيق تاني، افتحه في كروم نفسه");
+    }
+  }
+  try {
+    var req = Notification.requestPermission(function(result){ done(result); });
+    if (req && typeof req.then === "function"){
+      req.then(function(result){ done(result); }, function(){ done(); });
+    }
+  } catch(e){ done(); }
+  setTimeout(function(){ done(); }, 10000);
+}
+async function testNotification(){
+  if (!("Notification" in window) || Notification.permission !== "granted"){
+    toast("فعّل التنبيهات الأول وبعدين جرّب التنبيه");
+    refreshNotifState();
+    return;
+  }
+  var title = "يوم محمد وهاجر";
+  var opts = { body: "التنبيهات شغالة تمام على موبايلك ده.", icon: "./icon-192.png", dir: "rtl", lang: "ar" };
+  var shown = false;
+  try {
+    if ("serviceWorker" in navigator){
+      var reg = await Promise.race([
+        navigator.serviceWorker.ready,
+        new Promise(function(resolve){ setTimeout(function(){ resolve(null); }, 3000); })
+      ]);
+      if (reg && typeof reg.showNotification === "function"){
+        await reg.showNotification(title, opts);
+        shown = true;
+      }
+    }
+  } catch(e){}
+  if (!shown){
+    try { new Notification(title, opts); shown = true; } catch(e){}
+  }
+  toast(shown ? "بعتنا تنبيه تجريبي، بص على تنبيهات الموبايل" : "المتصفح منع إظهار التنبيه التجريبي");
 }
 async function doInstall(){
   if (deferredInstall){
@@ -984,18 +2299,34 @@ $("pickHager").addEventListener("click", function(){ picked = "hager"; refreshPi
 $("loginForm").addEventListener("submit", doLogin);
 $("mySections").addEventListener("click", onSectionsClick);
 $("mySections").addEventListener("submit", onAddSubmit);
+$("mySections").addEventListener("click", onChallengeClick);
+$("mySections").addEventListener("submit", onChallengeSubmit);
+$("mySections").addEventListener("click", onFixedClick);
+$("deenSections").addEventListener("click", onSectionsClick);
+$("deenSections").addEventListener("submit", onAddSubmit);
+$("deenSections").addEventListener("click", onChallengeClick);
+$("deenSections").addEventListener("submit", onChallengeSubmit);
+$("deenSections").addEventListener("click", onFixedClick);
+$("homeCards").addEventListener("click", onHomeCardsClick);
 $("otherCard").addEventListener("click", function(){ showView("other"); });
 $("backHome1").addEventListener("click", function(){ showView("home"); });
 $("nudgeBtn").addEventListener("click", sendNudge);
 $("chatForm").addEventListener("submit", sendChat);
+$("micBtn").addEventListener("click", onMicTap);
+$("recCancel").addEventListener("click", function(){ recDiscard = true; finishRecording(); });
+$("recSend").addEventListener("click", function(){ recDiscard = false; finishRecording(); });
+$("chatList").addEventListener("click", onVoiceBubbleClick);
 $("notifBtn").addEventListener("click", askNotifications);
+$("notifTestBtn").addEventListener("click", testNotification);
 $("installBtn").addEventListener("click", doInstall);
 $("logoutBtn").addEventListener("click", logout);
+$("changePassForm").addEventListener("submit", doChangePassword);
+$("changeEmailForm").addEventListener("submit", doChangeEmail);
 document.querySelectorAll(".navbtn").forEach(function(b){
   b.addEventListener("click", function(){ showView(b.getAttribute("data-nav")); });
 });
 document.addEventListener("visibilitychange", function(){
-  if (!document.hidden){ pollOnce(); if (currentView === "chat") markChatSeen(); }
+  if (!document.hidden){ refreshNotifState(); renderDhikrToday(); pollOnce(); fetchVoiceList(); if (currentView === "chat") markChatSeen(); }
 });
 refreshNotifState();
 boot();

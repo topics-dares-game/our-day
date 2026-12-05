@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>يوم محمد وهاجر</title>
+<meta name="description" content="يوم محمد وهاجر: مساحة مشتركة لمتابعة اليوم والمهام بين محمد وهاجر">
+<meta name="theme-color" content="#083038">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<style>
+:root{
+  --petrol:#0e5561; --petrol-deep:#083038; --petrol-soft:#e3edef;
+  --brass:#b8893b; --brass-deep:#96690f; --brass-soft:#f3ead3;
+  --green:#1c5c40; --green-deep:#0f3524; --green-soft:#e2efe6;
+  --ivory:#f7f3ea; --card:#fffdf8; --ink:#1d2a29; --muted:#6d7a76;
+  --line:#e7dfcd; --danger:#b3402e;
+  --shadow:0 10px 30px rgba(8,48,56,.10);
+  --radius:20px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0; background:var(--ivory); color:var(--ink);
+  font-family:"IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, sans-serif;
+  min-height:100vh; padding-bottom:96px;}
+button{font-family:inherit; cursor:pointer}
+input{font-family:inherit}
+.hidden{display:none !important}
+.wrap{max-width:560px; margin:0 auto; padding:0 16px}
+
+/* entrance animation */
+@keyframes fadeUp{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:translateY(0)}}
+.rise{animation:fadeUp .55s cubic-bezier(.22,.8,.32,1) both}
+.rise-1{animation-delay:.05s}.rise-2{animation-delay:.12s}.rise-3{animation-delay:.19s}.rise-4{animation-delay:.26s}
+@keyframes fadeIn{from{opacity:0} to{opacity:1}}
+.view{animation:fadeIn .35s ease both}
+
+/* ---------- Loading ---------- */
+#loadingView{min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; padding:24px; text-align:center}
+.spinner{width:52px;height:52px;border-radius:50%;border:3px solid var(--petrol-soft);border-top-color:var(--petrol);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#loadingView h1{font-size:1.35rem; margin:0; color:var(--petrol-deep); font-weight:700}
+#loadingView p{margin:0; color:var(--muted); line-height:1.9; max-width:340px}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:none; border-radius:14px;
+  padding:13px 22px; font-size:1rem; font-weight:600; transition:transform .15s ease, box-shadow .15s ease, background .2s}
+.btn:active{transform:scale(.97)}
+.btn-petrol{background:var(--petrol); color:#fff; box-shadow:0 8px 20px rgba(14,85,97,.28)}
+.btn-brass{background:var(--brass); color:#fff; box-shadow:0 8px 20px rgba(184,137,59,.30)}
+.btn-ghost{background:transparent; color:var(--petrol); border:1.5px solid var(--petrol-soft)}
+.btn-block{width:100%}
+
+/* ---------- Login ---------- */
+#loginView{min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:28px 20px; max-width:480px; margin:0 auto}
+.login-mark{width:76px;height:76px;margin:0 auto 18px;border-radius:24px;background:linear-gradient(145deg,var(--petrol),var(--petrol-deep));
+  display:flex;align-items:center;justify-content:center; box-shadow:var(--shadow)}
+.login-mark svg{width:42px;height:42px}
+#loginView h1{text-align:center; margin:0 0 6px; font-size:1.7rem; color:var(--petrol-deep); font-weight:700}
+.login-sub{text-align:center; color:var(--muted); margin:0 0 28px; line-height:1.9}
+.pick-row{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px}
+.pick{border:2px solid var(--line); background:var(--card); border-radius:18px; padding:18px 10px; text-align:center;
+  font-size:1.15rem; font-weight:700; color:var(--ink); transition:all .2s ease}
+.pick small{display:block; margin-top:5px; font-size:.8rem; font-weight:400; color:var(--muted)}
+.pick.sel-m{border-color:var(--petrol); background:var(--petrol-soft); color:var(--petrol-deep)}
+.pick.sel-h{border-color:var(--brass); background:var(--brass-soft); color:var(--brass-deep)}
+.field{margin-bottom:14px}
+.field label{display:block; font-size:.9rem; font-weight:600; margin-bottom:7px; color:var(--petrol-deep)}
+.field input{width:100%; padding:14px 16px; border:1.5px solid var(--line); border-radius:14px; font-size:1rem; background:var(--card); color:var(--ink); outline:none; transition:border-color .2s}
+.field input:focus{border-color:var(--petrol)}
+.login-hint{font-size:.85rem; color:var(--muted); line-height:1.9; text-align:center; margin:14px 0 0}
+.login-error{background:#fbeae6; color:var(--danger); border:1px solid #f0c6bc; border-radius:12px; padding:11px 14px; font-size:.92rem; margin-bottom:14px; text-align:center; animation:fadeIn .3s ease both}
+
+/* ---------- Header ---------- */
+header.top{background:linear-gradient(160deg,var(--petrol) 0%,var(--petrol-deep) 78%); color:#fff; border-radius:0 0 28px 28px;
+  padding:26px 0 22px; box-shadow:0 14px 34px rgba(8,48,56,.25); position:relative; overflow:hidden}
+header.top::after{content:""; position:absolute; inset-inline-end:-70px; top:-70px; width:210px; height:210px; border-radius:50%;
+  border:34px solid rgba(184,137,59,.20)}
+.greet{font-size:.95rem; opacity:.85; margin:0}
+.dayline{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:4px; position:relative; z-index:1}
+.dayname{font-size:1.65rem; font-weight:700; margin:0; line-height:1.3}
+.fulldate{opacity:.85; font-size:.92rem; margin:3px 0 0}
+.weather{text-align:center; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.18); border-radius:16px; padding:9px 14px; min-width:96px}
+.weather .temp{font-size:1.45rem; font-weight:700; line-height:1.1}
+.weather .cond{font-size:.78rem; opacity:.85}
+.conn{margin-top:12px; display:inline-flex; align-items:center; gap:7px; font-size:.78rem; background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.16); padding:5px 11px; border-radius:999px; position:relative; z-index:1}
+.conn .dot{width:8px;height:8px;border-radius:50%;background:#7ed491}
+.conn.off .dot{background:#e0a458}
+
+/* ---------- Dhikr card ---------- */
+.dhikr{margin-top:18px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  box-shadow:var(--shadow); padding:22px 20px 18px; text-align:center; position:relative; overflow:hidden}
+.dhikr::before{content:""; position:absolute; top:0; inset-inline:0; height:4px; background:linear-gradient(90deg,var(--green),var(--brass))}
+.dhikr .label{font-size:.78rem; letter-spacing:.4px; color:var(--brass-deep); font-weight:700; margin:0 0 8px}
+.dhikr .text{font-family:"Amiri", serif; font-size:1.55rem; line-height:2; color:var(--green-deep); margin:0; transition:opacity .6s ease}
+.dhikr .src{font-size:.82rem; color:var(--muted); margin:6px 0 0; transition:opacity .6s ease}
+.dhikr.fading .text, .dhikr.fading .src{opacity:0}
+
+/* ---------- Sections ---------- */
+.section{margin-top:18px; border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; border:1px solid var(--line); background:var(--card)}
+.section .head{padding:16px 18px 12px; display:flex; align-items:center; justify-content:space-between; gap:10px}
+.section .title{display:flex; align-items:center; gap:10px; font-size:1.12rem; font-weight:700; margin:0}
+.section .ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.section .ic svg{width:21px;height:21px}
+.count{font-size:.85rem; color:var(--muted); font-weight:600; white-space:nowrap}
+.pbar{height:9px; background:var(--ivory); border-radius:99px; margin:2px 18px 6px; overflow:hidden; border:1px solid var(--line)}
+.pbar i{display:block; height:100%; border-radius:99px; width:0; transition:width .7s cubic-bezier(.22,.8,.32,1)}
+.tasks{list-style:none; margin:6px 0 0; padding:6px 12px 12px}
+.task{display:flex; align-items:center; gap:11px; padding:11px 8px; border-bottom:1px dashed var(--line); animation:fadeUp .35s ease both}
+.task:last-child{border-bottom:none}
+.check{width:27px;height:27px;flex:none;border-radius:9px;border:2px solid #c9bfa5;background:#fff;display:flex;align-items:center;justify-content:center;transition:all .25s ease;padding:0}
+.check svg{width:15px;height:15px;opacity:0;transform:scale(.4);transition:all .25s ease}
+.task.done .check svg{opacity:1;transform:scale(1)}
+.task .txt{flex:1; font-size:1rem; line-height:1.7; transition:color .25s}
+.task.done .txt{color:var(--muted); text-decoration:line-through; text-decoration-thickness:1.5px}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.22)}100%{transform:scale(1)}}
+.task.done .check{animation:pop .35s ease}
+.del{border:none;background:transparent;color:#c3b998;padding:6px;border-radius:9px;display:flex}
+.del svg{width:17px;height:17px}
+.del:active{background:#f6e8e2}
+.empty{padding:14px 18px 18px; color:var(--muted); font-size:.92rem; line-height:1.9}
+.addrow{display:flex; gap:9px; padding:4px 14px 16px}
+.addrow input{flex:1; padding:12px 14px; border:1.5px solid var(--line); border-radius:13px; font-size:.98rem; background:#fff; outline:none; min-width:0}
+.addrow input:focus{border-color:var(--petrol)}
+.addbtn{border:none; border-radius:13px; padding:0 18px; font-weight:700; font-size:.95rem; color:#fff; transition:transform .15s}
+.addbtn:active{transform:scale(.95)}
+
+/* deen special */
+.section.deen{background:linear-gradient(165deg,var(--green) 0%,var(--green-deep) 85%); color:#f2efe2; border:none}
+.section.deen .count{color:#cfdcc9}
+.section.deen .verse{font-family:"Amiri",serif; font-size:1.28rem; line-height:2.05; text-align:center; padding:2px 26px 4px; color:#efe7c8; margin:0}
+.section.deen .verse-src{text-align:center; font-size:.78rem; color:#b9cdb4; margin:0 0 6px}
+.section.deen .pbar{background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.10)}
+.section.deen .pbar i{background:linear-gradient(90deg,#d9b96a,var(--brass))}
+.section.deen .task{border-bottom-color:rgba(255,255,255,.14)}
+.section.deen .task .txt{color:#f5f1de}
+.section.deen .task.done .txt{color:#a9bda2}
+.section.deen .check{border-color:rgba(255,255,255,.45); background:rgba(255,255,255,.08)}
+.section.deen .check svg{stroke:#fff}
+.section.deen .addrow input{background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.22); color:#fff}
+.section.deen .addrow input::placeholder{color:rgba(255,255,255,.55)}
+.section.deen .empty{color:#c3d2ba}
+.section.deen .del{color:rgba(255,255,255,.55)}
+.sec-work .ic{background:var(--petrol-soft); color:var(--petrol)}
+.sec-work .pbar i{background:var(--petrol)}
+.sec-work .addbtn{background:var(--petrol)}
+.sec-study .ic{background:var(--brass-soft); color:var(--brass-deep)}
+.sec-study .pbar i{background:var(--brass)}
+.sec-study .addbtn{background:var(--brass)}
+.section.deen .ic{background:rgba(255,255,255,.13); color:#efe7c8}
+.section.deen .addbtn{background:var(--brass); color:#fff}
+
+/* ---------- Other person card ---------- */
+.other-card{margin-top:20px; width:100%; text-align:start; border:none; border-radius:var(--radius); padding:20px;
+  color:#fff; box-shadow:var(--shadow); display:block; position:relative; overflow:hidden; transition:transform .18s ease}
+.other-card:active{transform:scale(.985)}
+.other-card.hager{background:linear-gradient(150deg,#c99a45,var(--brass-deep))}
+.other-card.mohamed{background:linear-gradient(150deg,#14616f,var(--petrol-deep))}
+.other-card .who{font-size:.82rem; opacity:.85; margin:0}
+.other-card .name{font-size:1.5rem; font-weight:700; margin:2px 0 12px}
+.other-card .pbar{background:rgba(255,255,255,.22); border:none; margin:0}
+.other-card .pbar i{background:#fff}
+.other-card .meta{display:flex; justify-content:space-between; font-size:.85rem; margin-top:9px; opacity:.95}
+.other-card .go{margin-top:13px; display:inline-flex; align-items:center; gap:7px; font-size:.9rem; font-weight:600;
+  background:rgba(255,255,255,.16); padding:8px 14px; border-radius:999px}
+.nudge-btn{margin-top:12px; width:100%; border:1.5px solid var(--brass); color:var(--brass-deep); background:var(--brass-soft);
+  border-radius:14px; padding:12px; font-size:.98rem; font-weight:700; transition:transform .15s}
+.nudge-btn:active{transform:scale(.98)}
+
+/* ---------- Chat ---------- */
+.chat-list{display:flex; flex-direction:column; gap:10px; padding:6px 2px 14px}
+.msg{max-width:82%; padding:11px 14px; border-radius:18px; line-height:1.8; font-size:.98rem; animation:fadeUp .3s ease both; position:relative}
+.msg .meta{font-size:.72rem; margin-top:5px; display:flex; gap:8px; align-items:center}
+.msg.mine{align-self:flex-start; background:var(--petrol); color:#fff; border-bottom-right-radius:6px}
+.msg.mine .meta{color:rgba(255,255,255,.75)}
+.msg.theirs{align-self:flex-end; background:var(--card); border:1px solid var(--line); border-bottom-left-radius:6px}
+.msg.theirs .meta{color:var(--muted)}
+.msg .seen{font-weight:700}
+.chat-form{display:flex; gap:9px; position:sticky; bottom:92px; background:var(--ivory); padding:10px 0}
+.chat-form input{flex:1; padding:13px 15px; border:1.5px solid var(--line); border-radius:14px; font-size:1rem; background:#fff; outline:none; min-width:0}
+.chat-form input:focus{border-color:var(--petrol)}
+.chat-form button{border:none; background:var(--petrol); color:#fff; border-radius:14px; padding:0 20px; font-weight:700}
+.chat-empty{text-align:center; color:var(--muted); line-height:2; padding:34px 10px}
+
+/* ---------- Activity ---------- */
+.act-item{display:flex; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:13px 15px; margin-bottom:10px; animation:fadeUp .3s ease both}
+.act-item .dotic{width:36px;height:36px;flex:none;border-radius:11px;display:flex;align-items:center;justify-content:center;background:var(--petrol-soft);color:var(--petrol)}
+.act-item .dotic svg{width:19px;height:19px}
+.act-item p{margin:0; line-height:1.8; font-size:.95rem}
+.act-item time{font-size:.75rem; color:var(--muted)}
+.act-item.unread{border-color:var(--brass); background:#fffaf0}
+
+/* ---------- Settings ---------- */
+.set-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; margin-top:18px}
+.set-card h3{margin:0 0 6px; font-size:1.05rem}
+.set-card p{margin:0 0 14px; color:var(--muted); line-height:1.9; font-size:.92rem}
+.view-title{font-size:1.3rem; font-weight:700; margin:22px 0 4px; color:var(--petrol-deep)}
+.view-sub{color:var(--muted); margin:0 0 8px; line-height:1.9}
+.backbtn{margin-top:18px; display:inline-flex; align-items:center; gap:7px; border:none; background:var(--petrol-soft); color:var(--petrol-deep);
+  font-weight:700; padding:10px 16px; border-radius:12px; font-size:.95rem}
+
+/* ---------- Bottom nav ---------- */
+nav.bottom{position:fixed; bottom:0; inset-inline:0; z-index:50; background:rgba(255,253,248,.94); backdrop-filter:blur(12px);
+  border-top:1px solid var(--line); padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+nav.bottom .row{max-width:560px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:4px}
+.navbtn{border:none; background:transparent; display:flex; flex-direction:column; align-items:center; gap:3px; padding:8px 2px;
+  border-radius:14px; color:var(--muted); font-size:.74rem; font-weight:600; position:relative; transition:all .2s}
+.navbtn svg{width:23px;height:23px}
+.navbtn.active{color:var(--petrol-deep); background:var(--petrol-soft)}
+.badge{position:absolute; top:2px; inset-inline-start:calc(50% - 24px); background:var(--brass); color:#fff; font-size:.66rem; font-weight:700;
+  min-width:19px; height:19px; border-radius:99px; display:flex; align-items:center; justify-content:center; padding:0 5px; border:2px solid #fff}
+.toast{position:fixed; bottom:104px; inset-inline:0; display:flex; justify-content:center; z-index:80; pointer-events:none}
+.toast span{background:var(--petrol-deep); color:#fff; padding:11px 20px; border-radius:999px; font-size:.92rem; box-shadow:var(--shadow); animation:fadeUp .3s ease both}
+footer.note{text-align:center; color:var(--muted); font-size:.78rem; margin-top:26px; line-height:1.9}
+</style>
+</head>
+<body>
+
+<!-- ===== Loading ===== -->
+<div id="loadingView">
+  <div class="spinner"></div>
+  <h1>يوم محمد وهاجر</h1>
+  <p id="loadingText">بنجهز يومكم وبنوصل بالسيرفر المشترك...</p>
+  <button id="retryBtn" class="btn btn-petrol hidden" type="button">حاول الاتصال تاني</button>
+  <p id="loadingHint" class="hidden" style="font-size:.85rem">لو دي أول مرة للموقع، ممكن يكون جدول البيانات لسه بيتبني على السيرفر. استنى ثواني ودوس حاول تاني.</p>
+</div>
+
+<!-- ===== Login ===== -->
+<div id="loginView" class="hidden">
+  <div class="login-mark rise">
+    <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="17" stroke="#d9b96a" stroke-width="2.5"/><circle cx="24" cy="24" r="6.5" fill="#d9b96a"/><path d="M24 4v7M24 37v7M4 24h7M37 24h7" stroke="#d9b96a" stroke-width="2.5" stroke-linecap="round"/></svg>
+  </div>
+  <h1 class="rise rise-1">يوم محمد وهاجر</h1>
+  <p class="login-sub rise rise-2">مساحتكم المشتركة لمتابعة اليوم، مهمة بمهمة.<br>اختار حسابك واكتب كلمة السر.</p>
+  <div class="pick-row rise rise-2" role="radiogroup" aria-label="اختيار الحساب">
+    <button type="button" class="pick" id="pickMohamed">محمد<small>حساب محمد</small></button>
+    <button type="button" class="pick" id="pickHager">هاجر<small>حساب هاجر</small></button>
+  </div>
+  <div id="loginError" class="login-error hidden"></div>
+  <form id="loginForm" class="rise rise-3">
+    <div class="field">
+      <label for="passInput">كلمة السر</label>
+      <input id="passInput" type="password" autocomplete="current-password" placeholder="اكتب كلمة السر هنا">
+    </div>
+    <button class="btn btn-petrol btn-block" type="submit" id="loginBtn">دخول</button>
+    <p class="login-hint" id="loginHint">لو دي أول مرة تدخل بحسابك، كلمة السر اللي هتكتبها هتبقى هي كلمة سر الحساب من هنا ورايح، فاختارها كويس وافتكرها.</p>
+  </form>
+</div>
+
+<!-- ===== App ===== -->
+<div id="appView" class="hidden">
+  <header class="top">
+    <div class="wrap">
+      <p class="greet" id="greetText">أهلا بيك</p>
+      <div class="dayline">
+        <div>
+          <h2 class="dayname" id="dayName">اليوم</h2>
+          <p class="fulldate" id="fullDate"></p>
+        </div>
+        <div class="weather">
+          <div class="temp" id="wxTemp">...</div>
+          <div class="cond" id="wxCond">الإسماعيلية</div>
+        </div>
+      </div>
+      <span class="conn" id="connPill"><span class="dot"></span><span id="connText">متصل ومزامن</span></span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Home view -->
+    <section id="viewHome" class="view">
+      <div class="dhikr rise" id="dhikrCard">
+        <p class="label">ذكر وآية</p>
+        <p class="text" id="dhikrText">سبحان الله وبحمده</p>
+        <p class="src" id="dhikrSrc"></p>
+      </div>
+      <div id="mySections"></div>
+      <button type="button" class="other-card" id="otherCard">
+        <p class="who">يوم الطرف التاني النهاردة</p>
+        <p class="name" id="otherName">هاجر</p>
+        <div class="pbar"><i id="otherBar"></i></div>
+        <div class="meta"><span id="otherCount">٠ من ٠ مهام</span><span id="otherPct">٠٪</span></div>
+        <span class="go">افتح اليوم كله
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </button>
+      <button type="button" class="nudge-btn" id="nudgeBtn">نبّه هاجر</button>
+      <footer class="note">يوم محمد وهاجر<br>مساحة صغيرة ليومين بيكملوا بعض</footer>
+    </section>
+
+    <!-- Other day view -->
+    <section id="viewOther" class="view hidden">
+      <button type="button" class="backbtn" id="backHome1">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        رجوع ليومي
+      </button>
+      <h2 class="view-title" id="otherTitle">يوم هاجر</h2>
+      <p class="view-sub">بتشوف اليوم من بره للاطمئنان بس، التعديل لصاحب اليوم نفسه.</p>
+      <div id="otherSections"></div>
+    </section>
+
+    <!-- Chat view -->
+    <section id="viewChat" class="view hidden">
+      <h2 class="view-title">المحادثة</h2>
+      <p class="view-sub">كلامكم محفوظ هنا على السيرفر، وبيوصل للطرف التاني أول ما يفتح.</p>
+      <div class="chat-list" id="chatList"></div>
+      <form class="chat-form" id="chatForm">
+        <input id="chatInput" type="text" placeholder="اكتب رسالة..." autocomplete="off" maxlength="600">
+        <button type="submit">إرسال</button>
+      </form>
+    </section>
+
+    <!-- Activity view -->
+    <section id="viewActivity" class="view hidden">
+      <h2 class="view-title">الإشعارات</h2>
+      <p class="view-sub">كل اللي حصل بينكم: مهام جديدة، إنجازات، رسايل وتنبيهات.</p>
+      <div id="actList"></div>
+    </section>
+
+    <!-- Settings view -->
+    <section id="viewSettings" class="view hidden">
+      <h2 class="view-title">الإعدادات</h2>
+      <p class="view-sub" id="whoamiLine">مسجل دخول</p>
+      <div class="set-card">
+        <h3>تنبيهات المتصفح</h3>
+        <p>فعّل التنبيهات عشان توصلك رسالة فورية على الشاشة لما الطرف التاني يبعت رسالة أو ينبّهك، طول ما الموقع مفتوح أو مثبت.</p>
+        <button type="button" class="btn btn-petrol" id="notifBtn">تفعيل التنبيهات</button>
+        <p id="notifState" style="margin:10px 0 0"></p>
+      </div>
+      <div class="set-card">
+        <h3>تثبيت التطبيق</h3>
+        <p>ثبّت «يوم محمد وهاجر» على الشاشة الرئيسية من متصفح كروم، وهيفتح بعد كده زي أي تطبيق.</p>
+        <button type="button" class="btn btn-brass" id="installBtn">ثبّت التطبيق</button>
+        <p id="installState" style="margin:10px 0 0"></p>
+      </div>
+      <div class="set-card">
+        <h3>الحساب</h3>
+        <p>تسجيل الخروج بيقفل الجلسة على الموبايل ده بس، وبياناتكم ومهامكم محفوظة على السيرفر زي ما هي.</p>
+        <button type="button" class="btn btn-ghost" id="logoutBtn">تسجيل الخروج</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom">
+    <div class="row">
+      <button type="button" class="navbtn active" data-nav="home">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 11.5L12 4l8 7.5V20a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 20V11.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 21v-6h5v6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        يومي
+      </button>
+      <button type="button" class="navbtn" data-nav="chat">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 6.5A2.5 2.5 0 016.5 4h11A2.5 2.5 0 0120 6.5v7a2.5 2.5 0 01-2.5 2.5H12l-4.6 3.8c-.5.4-1.4.1-1.4-.6V6.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        المحادثة
+        <span class="badge hidden" id="chatBadge">٠</span>
+      </button>
+      <button type="button" class="navbtn" data-nav="activity">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 16v-5a6 6 0 1112 0v5l1.4 2.8a.6.6 0 01-.5.9H5.1a.6.6 0 01-.5-.9L6 16z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 20a2.2 2.2 0 004 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        الإشعارات
+        <span class="badge hidden" id="actBadge">٠</span>
+      </button>
+      <button type="button" class="navbtn" data-nav="settings">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        الإعدادات
+      </button>
+    </div>
+  </nav>
+</div>
+
+<div class="toast hidden" id="toast"><span id="toastText"></span></div>
+
+<script>
+"use strict";
+/* ============ Supabase config (same project as the Topics and Dares game) ============ */
+var SUPABASE_URL = "https://cnykjtaorisytjbvquuv.supabase.co";
+var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNueWtqdGFvcmlzeXRqYnZxdXV2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMDY2MTQsImV4cCI6MjExMTg4MjYxNH0.tSEYz0kmYZk66UfrkYAia2k2P2LuR3Cxui1FwrVW9h0";
+var TABLE_NAME = "mohamed_hager_day";
+var TABLE_URL = SUPABASE_URL + "/rest/v1/" + TABLE_NAME;
+var POLL_MS = 15000;
+
+var NAMES = { mohamed: "محمد", hager: "هاجر" };
+var CATS = [
+  { key: "deen",  title: "الدين",    cls: "deen" },
+  { key: "work",  title: "الشغل",    cls: "sec-work" },
+  { key: "study", title: "المذاكرة", cls: "sec-study" }
+];
+var DEEN_VERSE = "﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾";
+var DEEN_VERSE_SRC = "سورة الرعد، الآية ٢٨";
+var DHIKR = [
+  { t: "سبحان الله وبحمده", s: "" },
+  { t: "أستغفر الله العظيم", s: "" },
+  { t: "لا إله إلا الله", s: "" },
+  { t: "الحمد لله", s: "" },
+  { t: "سبحان الله", s: "" },
+  { t: "الله أكبر", s: "" },
+  { t: "لا حول ولا قوة إلا بالله", s: "" },
+  { t: "اللهم صل وسلم على نبينا محمد", s: "" },
+  { t: "﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾", s: "سورة الرعد، الآية ٢٨" },
+  { t: "﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾", s: "سورة طه، الآية ١١٤" },
+  { t: "﴿إِنَّ اللَّهَ مَعَ الصَّابِرِينَ﴾", s: "سورة البقرة، الآية ١٥٣" },
+  { t: "﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا﴾", s: "سورة الشرح، الآية ٥" }
+];
+var ICONS = {
+  deen: '<svg viewBox="0 0 24 24" fill="none"><path d="M20 13.2A8.5 8.5 0 1110.8 4 6.8 6.8 0 0020 13.2z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M18.5 3.5l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6.6-1.7z" fill="currentColor"/></svg>',
+  work: '<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="M9 7.5V6a3 3 0 013-3v0a3 3 0 013 3v1.5M3.5 12.5h17" stroke="currentColor" stroke-width="1.9"/></svg>',
+  study: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 6c-1.8-1.5-4-2-7.5-2v14c3.5 0 5.7.5 7.5 2 1.8-1.5 4-2 7.5-2V4c-3.5 0-5.7.5-7.5 2z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 6v14" stroke="currentColor" stroke-width="1.9"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none"><path d="M5 12.8l4.4 4.4L19 7.5" stroke="#0e5561" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none"><path d="M4.5 6.5h15M9.5 6V4.8A.8.8 0 0110.3 4h3.4a.8.8 0 01.8.8V6M6.5 6.5l.8 12A1.6 1.6 0 008.9 20h6.2a1.6 1.6 0 001.6-1.5l.8-12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  bell: '<svg viewBox="0 0 24 24" fill="none"><path d="M6 16v-5a6 6 0 1112 0v5l1.4 2.8a.6.6 0 01-.5.9H5.1a.6.6 0 01-.5-.9L6 16z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 20a2.2 2.2 0 004 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+};
+
+/* ============ Helpers ============ */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+function todayKey(d){ d = d || new Date(); var m = String(d.getMonth()+1).padStart(2,"0"); var day = String(d.getDate()).padStart(2,"0"); return d.getFullYear() + "-" + m + "-" + day; }
+function arNum(n){ return String(n).replace(/[0-9]/g, function(c){ return "٠١٢٣٤٥٦٧٨٩"[+c]; }); }
+function fmtTime(ts){ try { return new Intl.DateTimeFormat("ar-EG", { hour:"numeric", minute:"2-digit" }).format(new Date(ts)); } catch(e){ return ""; } }
+function fmtWhen(ts){
+  var d = new Date(ts), now = new Date();
+  var sameDay = d.toDateString() === now.toDateString();
+  var y = new Date(now); y.setDate(now.getDate()-1);
+  var dayPart = sameDay ? "اليوم" : (d.toDateString() === y.toDateString() ? "أمس" : new Intl.DateTimeFormat("ar-EG", { day:"numeric", month:"long" }).format(d));
+  return dayPart + "، " + fmtTime(ts);
+}
+var toastTimer = null;
+function toast(msg){
+  $("toastText").textContent = msg;
+  $("toast").classList.remove("hidden");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ $("toast").classList.add("hidden"); }, 2600);
+}
+async function sha256(text){
+  var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.prototype.map.call(new Uint8Array(buf), function(b){ return b.toString(16).padStart(2,"0"); }).join("");
+}
+
+/* ============ State ============ */
+function emptyDay(){ return { deen: [], work: [], study: [] }; }
+function defaultState(){
+  return {
+    users: { mohamed: { passHash: null }, hager: { passHash: null } },
+    days: {},
+    messages: [],
+    activity: [],
+    nudges: []
+  };
+}
+function normalizeState(s){
+  var d = defaultState();
+  if (!s || typeof s !== "object") return d;
+  if (s.users) { for (var u in d.users) { if (s.users[u] && typeof s.users[u].passHash !== "undefined") d.users[u].passHash = s.users[u].passHash; } }
+  if (s.days && typeof s.days === "object") d.days = s.days;
+  if (Array.isArray(s.messages)) d.messages = s.messages;
+  if (Array.isArray(s.activity)) d.activity = s.activity;
+  if (Array.isArray(s.nudges)) d.nudges = s.nudges;
+  return d;
+}
+function dayOf(state, key, user){
+  if (!state.days[key]) state.days[key] = {};
+  if (!state.days[key][user]) state.days[key][user] = emptyDay();
+  for (var i = 0; i < CATS.length; i++) if (!Array.isArray(state.days[key][user][CATS[i].key])) state.days[key][user][CATS[i].key] = [];
+  return state.days ? state.days[key][user] : state.days[key][user];
+}
+
+var state = defaultState();
+var me = null;              /* 'mohamed' | 'hager' */
+var other = null;
+var serverReady = false;
+var dirty = false;          /* local changes not yet saved */
+var saveTimer = null;
+var lastServerJSON = "";
+var currentView = "home";
+var knownMsgIds = {};       /* for notification firing */
+var knownNudgeIds = {};
+var firstLoad = true;
+
+function sbHeaders(extra){
+  var h = { "apikey": SUPABASE_ANON, "Authorization": "Bearer " + SUPABASE_ANON, "Content-Type": "application/json" };
+  if (extra) for (var k in extra) h[k] = extra[k];
+  return h;
+}
+function fetchTO(url, opts, ms){
+  return new Promise(function(resolve, reject){
+    var done = false;
+    var t = setTimeout(function(){ if (!done){ done = true; reject(new Error("timeout")); } }, ms || 12000);
+    fetch(url, opts).then(function(r){ if (!done){ done = true; clearTimeout(t); resolve(r); } },
+                          function(e){ if (!done){ done = true; clearTimeout(t); reject(e); } });
+  });
+}
+async function fetchRemote(){
+  var res = await fetchTO(TABLE_URL + "?id=eq.main&select=state", { headers: sbHeaders(), cache: "no-store" });
+  var txt = await res.text();
+  if (!res.ok) throw new Error("read failed " + res.status);
+  var rows = [];
+  try { rows = JSON.parse(txt); } catch(e){ rows = []; }
+  if (!Array.isArray(rows) || rows.length === 0 || !rows[0] || rows[0].state == null) return null;
+  return normalizeState(rows[0].state);
+}
+async function saveRemote(){
+  var payload = JSON.stringify(state);
+  var res = await fetchTO(TABLE_URL + "?id=eq.main", {
+    method: "PATCH", headers: sbHeaders({ "Prefer": "return=representation" }),
+    body: JSON.stringify({ state: state })
+  });
+  var txt = await res.text();
+  var patched = false;
+  if (res.ok){ try { var arr = JSON.parse(txt); patched = Array.isArray(arr) && arr.length > 0; } catch(e){ patched = false; } }
+  if (!res.ok || !patched){
+    var res2 = await fetchTO(TABLE_URL, {
+      method: "POST", headers: sbHeaders({ "Prefer": "resolution=merge-duplicates,return=representation" }),
+      body: JSON.stringify({ id: "main", state: state })
+    });
+    if (!res2.ok) throw new Error("upsert failed " + res2.status);
+  }
+  lastServerJSON = payload;
+}
+function scheduleSave(){
+  dirty = true; setConn(false, "بيحفظ...");
+  if (saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(function(){ persist(); }, 600);
+}
+async function persist(){
+  if (!dirty) return;
+  try {
+    await saveRemote();
+    dirty = false; setConn(true, "متصل ومزامن");
+  } catch(e){
+    setConn(false, "الاتصال ضعيف، هنحاول تاني");
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(function(){ persist(); }, 4000);
+  }
+}
+function setConn(ok, text){
+  var pill = $("connPill"); if (!pill) return;
+  pill.classList.toggle("off", !ok);
+  $("connText").textContent = text;
+}
+function addActivity(by, kind, text){
+  state.activity.push({ id: uid(), by: by, kind: kind, text: text, ts: Date.now() });
+  if (state.activity.length > 300) state.activity = state.activity.slice(state.activity.length - 300);
+}
+
+/* ---- remote adoption + notifications ---- */
+function fireNotification(title, body){
+  try {
+    if ("Notification" in window && Notification.permission === "granted"){
+      new Notification(title, { body: body, icon: "./icon-192.png", dir: "rtl", lang: "ar" });
+    }
+  } catch(e){}
+}
+function detectNews(remote){
+  if (!me || firstLoad) return;
+  var i, m, n;
+  for (i = 0; i < remote.messages.length; i++){
+    m = remote.messages[i];
+    if (!knownMsgIds[m.id]){
+      knownMsgIds[m.id] = 1;
+      if (m.from !== me && currentView !== "chat") fireNotification("رسالة جديدة من " + NAMES[m.from], m.text.slice(0, 90));
+    }
+  }
+  for (i = 0; i < remote.nudges.length; i++){
+    n = remote.nudges[i];
+    if (!knownNudgeIds[n.id]){
+      knownNudgeIds[n.id] = 1;
+      if (n.from !== me && !n.seen) fireNotification("تنبيه من " + NAMES[n.from], NAMES[n.from] + " بينبّهك تفتح يومك وتشوف الجديد.");
+    }
+  }
+}
+function adoptRemote(remote){
+  var j = JSON.stringify(remote);
+  if (j === lastServerJSON && !firstLoad) { return; }
+  detectNews(remote);
+  lastServerJSON = j;
+  state = remote;
+  firstLoad = false;
+  if (me) renderAll();
+}
+async function pollOnce(){
+  if (!serverReady || dirty) return;
+  try {
+    var remote = await fetchRemote();
+    if (remote) adoptRemote(remote);
+  } catch(e){ setConn(false, "الاتصال ضعيف"); }
+}
+
+/* ---- realtime (postgres_changes) with watchdog ---- */
+var rtChannel = null, sbClient = null;
+function initRealtime(){
+  if (rtChannel || !window.supabase || !window.supabase.createClient) return;
+  try {
+    if (!sbClient) sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+    rtChannel = sbClient.channel("mohamed-hager-day-live")
+      .on("postgres_changes", { event: "*", schema: "public", table: TABLE_NAME, filter: "id=eq.main" }, function(payload){
+        if (dirty) return;
+        if (payload && payload.new && payload.new.state) adoptRemote(normalizeState(payload.new.state));
+      })
+      .subscribe(function(status){
+        if (status === "SUBSCRIBED"){ setConn(true, "متصل ومزامن"); pollOnce(); }
+        else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED"){
+          try { rtChannel.unsubscribe(); } catch(e){}
+          rtChannel = null;
+        }
+      });
+  } catch(e){ rtChannel = null; }
+}
+
+/* ============ Boot ============ */
+async function boot(){
+  $("loadingView").classList.remove("hidden");
+  $("loginView").classList.add("hidden");
+  $("appView").classList.add("hidden");
+  $("retryBtn").classList.add("hidden");
+  $("loadingHint").classList.add("hidden");
+  $("loadingText").textContent = "بنجهز يومكم وبنوصل بالسيرفر المشترك...";
+  try {
+    var remote = await fetchRemote();
+    if (remote === null){
+      state = defaultState();
+      await saveRemote();
+    } else {
+      state = remote;
+      lastServerJSON = JSON.stringify(state);
+    }
+    serverReady = true;
+    state.messages.forEach(function(m){ knownMsgIds[m.id] = 1; });
+    state.nudges.forEach(function(n){ knownNudgeIds[n.id] = 1; });
+    firstLoad = false;
+    initRealtime();
+    setInterval(function(){ if (!rtChannel) initRealtime(); }, 5000);
+    setInterval(pollOnce, POLL_MS);
+    var saved = null;
+    try { saved = localStorage.getItem("mhd_session"); } catch(e){}
+    if (saved === "mohamed" || saved === "hager"){ enterApp(saved); }
+    else showLogin();
+  } catch(e){
+    serverReady = false;
+    $("loadingText").textContent = "الاتصال بالسيرفر ما كملش. اتأكد من النت ودوس حاول تاني.";
+    $("retryBtn").classList.remove("hidden");
+    $("loadingHint").classList.remove("hidden");
+  }
+}
+
+/* ============ Login ============ */
+var picked = null;
+function showLogin(){
+  $("loadingView").classList.add("hidden");
+  $("appView").classList.add("hidden");
+  $("loginView").classList.remove("hidden");
+  refreshPick();
+}
+function refreshPick(){
+  $("pickMohamed").className = "pick" + (picked === "mohamed" ? " sel-m" : "");
+  $("pickHager").className = "pick" + (picked === "hager" ? " sel-h" : "");
+  if (picked){
+    var has = state.users[picked].passHash;
+    $("loginHint").textContent = has
+      ? "أهلا بيك يا " + NAMES[picked] + ". اكتب كلمة السر بتاعتك وكمل."
+      : "دي أول مرة لحساب " + NAMES[picked] + ". كلمة السر اللي هتكتبها هتبقى هي كلمة سر الحساب من هنا ورايح، فاختارها كويس وافتكرها.";
+    $("loginBtn").textContent = has ? "دخول" : "تعيين كلمة السر والدخول";
+  }
+}
+function loginError(msg){
+  var el = $("loginError");
+  el.textContent = msg; el.classList.remove("hidden");
+}
+async function doLogin(ev){
+  ev.preventDefault();
+  $("loginError").classList.add("hidden");
+  if (!picked){ loginError("اختار حسابك الأول: محمد ولا هاجر."); return; }
+  var pass = $("passInput").value;
+  if (!pass || pass.length < 4){ loginError("كلمة السر لازم تكون ٤ حروف أو أكتر."); return; }
+  $("loginBtn").textContent = "لحظة...";
+  try {
+    var hash = await sha256(pass);
+    var current = state.users[picked].passHash;
+    if (!current){
+      state.users[picked].passHash = hash;
+      dirty = true;
+      await persist();
+      if (dirty) throw new Error("save failed");
+      toast("اتعينت كلمة السر، أهلا بيك يا " + NAMES[picked]);
+    } else if (current !== hash){
+      $("loginBtn").textContent = "دخول";
+      loginError("كلمة السر مش صح. راجعها وحاول تاني.");
+      return;
+    }
+    try { localStorage.setItem("mhd_session", picked); } catch(e){}
+    enterApp(picked);
+  } catch(e){
+    $("loginBtn").textContent = "دخول";
+    loginError("حصلت مشكلة في الاتصال. حاول تاني.");
+  }
+}
+function enterApp(user){
+  me = user; other = (user === "mohamed") ? "hager" : "mohamed";
+  $("loadingView").classList.add("hidden");
+  $("loginView").classList.add("hidden");
+  $("appView").classList.remove("hidden");
+  $("whoamiLine").textContent = "مسجل دخول بحساب " + NAMES[me] + ". يومك انت اللي بيتعدل، ويوم " + NAMES[other] + " للاطلاع بس.";
+  $("otherName").textContent = NAMES[other];
+  $("nudgeBtn").textContent = "نبّه " + NAMES[other];
+  $("otherTitle").textContent = "يوم " + NAMES[other];
+  $("otherCard").className = "other-card " + other;
+  renderHeader();
+  startDhikr();
+  renderAll();
+  loadWeather();
+}
+function logout(){
+  try { localStorage.removeItem("mhd_session"); } catch(e){}
+  me = null; other = null; picked = null;
+  $("passInput").value = "";
+  showLogin();
+}
+
+/* ============ Header, weather, dhikr ============ */
+function renderHeader(){
+  var now = new Date();
+  try {
+    $("dayName").textContent = new Intl.DateTimeFormat("ar-EG", { weekday: "long" }).format(now);
+    $("fullDate").textContent = new Intl.DateTimeFormat("ar-EG", { day: "numeric", month: "long", year: "numeric" }).format(now);
+  } catch(e){}
+  var h = now.getHours();
+  var g = h < 5 ? "ليلة هادية" : h < 12 ? "صباح الخير" : h < 17 ? "نهارك سعيد" : h < 21 ? "مساء الخير" : "ليلة هادية";
+  $("greetText").textContent = g + "، " + NAMES[me];
+}
+var WX_TEXT = { 0:"صافي", 1:"غائم جزئيا", 2:"غائم جزئيا", 3:"غائم", 45:"ضباب", 48:"ضباب", 51:"رذاذ خفيف", 53:"رذاذ", 55:"رذاذ", 61:"مطر خفيف", 63:"مطر", 65:"مطر غزير", 71:"ثلج خفيف", 73:"ثلج", 75:"ثلج", 80:"زخات مطر", 81:"زخات مطر", 82:"زخات قوية", 95:"عاصفة رعدية", 96:"عاصفة رعدية", 99:"عاصفة رعدية" };
+async function loadWeather(){
+  try {
+    var res = await fetch("https://api.open-meteo.com/v1/forecast?latitude=30.5965&longitude=32.2715&current=temperature_2m,weather_code");
+    var data = await res.json();
+    if (data && data.current){
+      $("wxTemp").textContent = arNum(Math.round(data.current.temperature_2m)) + "°";
+      $("wxCond").textContent = "الإسماعيلية، " + (WX_TEXT[data.current.weather_code] || "");
+    }
+  } catch(e){ $("wxCond").textContent = "الإسماعيلية"; }
+}
+var dhikrIdx = 0, dhikrStarted = false;
+function startDhikr(){
+  if (dhikrStarted) return; dhikrStarted = true;
+  setInterval(function(){
+    var card = $("dhikrCard");
+    card.classList.add("fading");
+    setTimeout(function(){
+      dhikrIdx = (dhikrIdx + 1) % DHIKR.length;
+      $("dhikrText").textContent = DHIKR[dhikrIdx].t;
+      $("dhikrSrc").textContent = DHIKR[dhikrIdx].s || "";
+      card.classList.remove("fading");
+    }, 620);
+  }, 20000);
+}
+
+/* ============ Rendering: sections ============ */
+function catProgress(tasks){ var total = tasks.length, done = 0; tasks.forEach(function(t){ if (t.done) done++; }); return { total: total, done: done, pct: total ? Math.round(done * 100 / total) : 0 }; }
+function dayProgress(day){ var t = 0, d = 0; CATS.forEach(function(c){ var p = catProgress(day[c.key]); t += p.total; d += p.done; }); return { total: t, done: d, pct: t ? Math.round(d * 100 / t) : 0 }; }
+function sectionHTML(user, cat, editable){
+  var day = dayOf(state, todayKey(), user);
+  var tasks = day[cat.key];
+  var p = catProgress(tasks);
+  var h = '<div class="section ' + cat.cls + ' rise">';
+  h += '<div class="head"><h3 class="title"><span class="ic">' + ICONS[cat.key] + '</span>' + cat.title + '</h3>';
+  h += '<span class="count">' + arNum(p.done) + " من " + arNum(p.total) + " · " + arNum(p.pct) + "٪</span></div>";
+  if (cat.key === "deen"){
+    h += '<p class="verse">' + DEEN_VERSE + '</p><p class="verse-src">' + DEEN_VERSE_SRC + '</p>';
+  }
+  h += '<div class="pbar"><i style="width:' + p.pct + '%"></i></div>';
+  if (tasks.length){
+    h += '<ul class="tasks">';
+    tasks.forEach(function(t){
+      h += '<li class="task' + (t.done ? " done" : "") + '">';
+      if (editable){
+        h += '<button type="button" class="check" data-act="toggle" data-cat="' + cat.key + '" data-id="' + t.id + '" aria-label="إنجاز">' + ICONS.check + '</button>';
+      } else {
+        h += '<span class="check" style="pointer-events:none">' + ICONS.check + '</span>';
+      }
+      h += '<span class="txt">' + esc(t.text) + '</span>';
+      if (editable) h += '<button type="button" class="del" data-act="del" data-cat="' + cat.key + '" data-id="' + t.id + '" aria-label="حذف">' + ICONS.trash + '</button>';
+      h += '</li>';
+    });
+    h += '</ul>';
+  } else {
+    h += '<p class="empty">' + (editable ? "لسه مفيش مهام هنا. ضيف أول مهمة وابدأ يومك." : "لسه مفيش مهام مكتوبة هنا النهاردة.") + '</p>';
+  }
+  if (editable){
+    h += '<form class="addrow" data-add="' + cat.key + '"><input type="text" placeholder="مهمة جديدة في ' + cat.title + '..." maxlength="140" autocomplete="off"><button class="addbtn" type="submit">ضيف</button></form>';
+  }
+  h += '</div>';
+  return h;
+}
+function renderAll(){
+  if (!me) return;
+  renderHeader();
+  var myDay = dayOf(state, todayKey(), me);
+  $("mySections").innerHTML = CATS.map(function(c){ return sectionHTML(me, c, true); }).join("");
+  var op = dayProgress(dayOf(state, todayKey(), other));
+  $("otherBar").style.width = op.pct + "%";
+  $("otherCount").textContent = arNum(op.done) + " من " + arNum(op.total) + " مهام";
+  $("otherPct").textContent = arNum(op.pct) + "٪";
+  $("otherSections").innerHTML = CATS.map(function(c){ return sectionHTML(other, c, false); }).join("");
+  renderChat();
+  renderActivity();
+  updateBadges();
+}
+function updateBadges(){
+  if (!me) return;
+  var unreadChat = state.messages.filter(function(m){ return m.from === other && !m.seenByOther; }).length;
+  var cb = $("chatBadge");
+  cb.textContent = arNum(unreadChat); cb.classList.toggle("hidden", unreadChat === 0 || currentView === "chat");
+  var seenTs = 0;
+  try { seenTs = +(localStorage.getItem("mhd_act_seen_" + me) || 0); } catch(e){}
+  var unreadAct = state.activity.filter(function(a){ return a.by === other && a.ts > seenTs; }).length
+    + state.nudges.filter(function(n){ return n.from === other && !n.seen; }).length;
+  var ab = $("actBadge");
+  ab.textContent = arNum(unreadAct); ab.classList.toggle("hidden", unreadAct === 0 || currentView === "activity");
+}
+
+/* ============ Chat ============ */
+function renderChat(){
+  var box = $("chatList");
+  if (!state.messages.length){
+    box.innerHTML = '<div class="chat-empty">لسه مفيش رسايل بينكم.<br>اكتب أول رسالة وابدأ الكلام.</div>';
+    return;
+  }
+  box.innerHTML = state.messages.map(function(m){
+    var mine = m.from === me;
+    var meta = '<span>' + NAMES[m.from] + " · " + fmtWhen(m.ts) + '</span>';
+    if (mine) meta += '<span class="seen">' + (m.seenByOther ? "اتقرت" : "اتبعتت") + '</span>';
+    return '<div class="msg ' + (mine ? "mine" : "theirs") + '"><div>' + esc(m.text) + '</div><div class="meta">' + meta + '</div></div>';
+  }).join("");
+  box.scrollTop = box.scrollHeight;
+}
+function markChatSeen(){
+  var changed = false;
+  state.messages.forEach(function(m){ if (m.from === other && !m.seenByOther){ m.seenByOther = true; changed = true; } });
+  if (changed) scheduleSave();
+}
+function sendChat(ev){
+  ev.preventDefault();
+  var input = $("chatInput");
+  var text = input.value.trim();
+  if (!text) return;
+  state.messages.push({ id: uid(), from: me, text: text, ts: Date.now(), seenByOther: false });
+  if (state.messages.length > 500) state.messages = state.messages.slice(state.messages.length - 500);
+  knownMsgIds[state.messages[state.messages.length - 1].id] = 1;
+  addActivity(me, "message", NAMES[me] + " بعت رسالة جديدة في المحادثة.");
+  input.value = "";
+  scheduleSave();
+  renderAll();
+}
+
+/* ============ Activity ============ */
+function renderActivity(){
+  var box = $("actList");
+  var items = state.activity.slice(-80).reverse();
+  var nudges = state.nudges.filter(function(n){ return n.from === other; }).slice(-10).reverse();
+  var seenTs = 0;
+  try { seenTs = +(localStorage.getItem("mhd_act_seen_" + me) || 0); } catch(e){}
+  var h = "";
+  nudges.forEach(function(n){
+    h += '<div class="act-item' + (n.seen ? "" : " unread") + '"><span class="dotic">' + ICONS.bell + '</span><div><p><strong>' + NAMES[n.from] + '</strong> نبّهك تفتح يومك وتشوف الجديد.</p><time>' + fmtWhen(n.ts) + '</time></div></div>';
+  });
+  if (items.length){
+    h += items.map(function(a){
+      var unread = a.by === other && a.ts > seenTs;
+      return '<div class="act-item' + (unread ? " unread" : "") + '"><span class="dotic">' + ICONS.bell + '</span><div><p>' + esc(a.text) + '</p><time>' + fmtWhen(a.ts) + '</time></div></div>';
+    }).join("");
+  }
+  if (!h) h = '<div class="chat-empty">لسه مفيش نشاط متسجل.<br>أول مهمة أو رسالة بينكم هتظهر هنا.</div>';
+  box.innerHTML = h;
+}
+function markActivitySeen(){
+  try { localStorage.setItem("mhd_act_seen_" + me, String(Date.now())); } catch(e){}
+  var changed = false;
+  state.nudges.forEach(function(n){ if (n.from === other && !n.seen){ n.seen = true; changed = true; } });
+  if (changed) scheduleSave();
+  updateBadges();
+}
+function sendNudge(){
+  var n = { id: uid(), from: me, ts: Date.now(), seen: false };
+  state.nudges.push(n);
+  knownNudgeIds[n.id] = 1;
+  addActivity(me, "nudge", NAMES[me] + " بعت تنبيه لـ" + NAMES[other] + ".");
+  scheduleSave();
+  toast("وصل التنبيه لـ" + NAMES[other] + "، هيظهر أول ما يفتح الموقع.");
+}
+
+/* ============ Task actions ============ */
+function onSectionsClick(ev){
+  var btn = ev.target.closest("[data-act]");
+  if (!btn) return;
+  var cat = btn.getAttribute("data-cat"), id = btn.getAttribute("data-id");
+  var day = dayOf(state, todayKey(), me);
+  var tasks = day[cat];
+  var catTitle = CATS.filter(function(c){ return c.key === cat; })[0].title;
+  for (var i = 0; i < tasks.length; i++){
+    if (tasks[i].id === id){
+      if (btn.getAttribute("data-act") === "toggle"){
+        tasks[i].done = !tasks[i].done;
+        if (tasks[i].done) addActivity(me, "task_done", NAMES[me] + " أنجز مهمة في " + catTitle + ": " + tasks[i].text);
+      } else {
+        addActivity(me, "task_del", NAMES[me] + " حذف مهمة من " + catTitle + ": " + tasks[i].text);
+        tasks.splice(i, 1);
+      }
+      break;
+    }
+  }
+  scheduleSave();
+  renderAll();
+}
+function onAddSubmit(ev){
+  var form = ev.target.closest("[data-add]");
+  if (!form) return;
+  ev.preventDefault();
+  var cat = form.getAttribute("data-add");
+  var input = form.querySelector("input");
+  var text = input.value.trim();
+  if (!text) return;
+  var day = dayOf(state, todayKey(), me);
+  day[cat].push({ id: uid(), text: text, done: false, ts: Date.now() });
+  var catTitle = CATS.filter(function(c){ return c.key === cat; })[0].title;
+  addActivity(me, "task_add", NAMES[me] + " ضاف مهمة جديدة في " + catTitle + ": " + text);
+  scheduleSave();
+  renderAll();
+}
+
+/* ============ Navigation ============ */
+function showView(name){
+  currentView = name;
+  var map = { home: "viewHome", other: "viewOther", chat: "viewChat", activity: "viewActivity", settings: "viewSettings" };
+  for (var k in map) $(map[k]).classList.toggle("hidden", k !== name);
+  document.querySelectorAll(".navbtn").forEach(function(b){
+    b.classList.toggle("active", b.getAttribute("data-nav") === name || (name === "other" && b.getAttribute("data-nav") === "home"));
+  });
+  if (name === "chat"){ markChatSeen(); renderChat(); updateBadges(); var box = $("chatList"); box.scrollTop = box.scrollHeight; }
+  if (name === "activity"){ renderActivity(); markActivitySeen(); setTimeout(renderActivity, 60); }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ============ PWA: install + notifications + service worker ============ */
+var deferredInstall = null;
+window.addEventListener("beforeinstallprompt", function(e){
+  e.preventDefault();
+  deferredInstall = e;
+  $("installState").textContent = "المتصفح جاهز للتثبيت. دوس «ثبّت التطبيق» وخلاص.";
+});
+function refreshNotifState(){
+  var el = $("notifState");
+  if (!("Notification" in window)){ el.textContent = "المتصفح ده لا يدعم تنبيهات الويب، لكن مركز الإشعارات جوه الموقع شغال دايما."; return; }
+  el.textContent = Notification.permission === "granted" ? "التنبيهات مفعلة على الموبايل ده."
+    : Notification.permission === "denied" ? "التنبيهات مقفولة من إعدادات المتصفح. مركز الإشعارات جوه الموقع لسه شغال."
+    : "التنبيهات لسه ما اتفعلتش.";
+}
+async function askNotifications(){
+  if (!("Notification" in window)){ toast("المتصفح لا يدعم التنبيهات"); return; }
+  try { await Notification.requestPermission(); } catch(e){}
+  refreshNotifState();
+  if (Notification.permission === "granted") toast("اتفعّلت التنبيهات");
+}
+async function doInstall(){
+  if (deferredInstall){
+    deferredInstall.prompt();
+    try { await deferredInstall.userChoice; } catch(e){}
+    deferredInstall = null;
+  } else {
+    $("installState").textContent = "لو زر التثبيت ما ظهرش لوحده: افتح قايمة كروم (التلات نقط) واختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».";
+  }
+}
+if ("serviceWorker" in navigator){
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("./sw.js").catch(function(){});
+  });
+}
+
+/* ============ Wiring ============ */
+$("retryBtn").addEventListener("click", boot);
+$("pickMohamed").addEventListener("click", function(){ picked = "mohamed"; refreshPick(); });
+$("pickHager").addEventListener("click", function(){ picked = "hager"; refreshPick(); });
+$("loginForm").addEventListener("submit", doLogin);
+$("mySections").addEventListener("click", onSectionsClick);
+$("mySections").addEventListener("submit", onAddSubmit);
+$("otherCard").addEventListener("click", function(){ showView("other"); });
+$("backHome1").addEventListener("click", function(){ showView("home"); });
+$("nudgeBtn").addEventListener("click", sendNudge);
+$("chatForm").addEventListener("submit", sendChat);
+$("notifBtn").addEventListener("click", askNotifications);
+$("installBtn").addEventListener("click", doInstall);
+$("logoutBtn").addEventListener("click", logout);
+document.querySelectorAll(".navbtn").forEach(function(b){
+  b.addEventListener("click", function(){ showView(b.getAttribute("data-nav")); });
+});
+document.addEventListener("visibilitychange", function(){
+  if (!document.hidden){ pollOnce(); if (currentView === "chat") markChatSeen(); }
+});
+refreshNotifState();
+boot();
+</script>
+</body>
+</html>

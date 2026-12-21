@@ -336,6 +336,74 @@ nav.bottom .row{max-width:560px; margin:0 auto; display:grid; grid-template-colu
 .toast{position:fixed; bottom:116px; inset-inline:0; display:flex; justify-content:center; z-index:80; pointer-events:none}
 .toast span{background:var(--petrol-deep); color:#fff; padding:11px 20px; border-radius:999px; font-size:.92rem; box-shadow:var(--shadow); animation:fadeUp .3s ease both}
 footer.note{text-align:center; color:var(--muted); font-size:.78rem; margin-top:26px; line-height:1.9}
+
+/* ---------- C03 continuity ---------- */
+.day-strip{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 15px;box-shadow:var(--shadow);font-size:.93rem}
+.day-strip b{color:var(--petrol-deep)}
+.day-strip .sep{width:1px;height:20px;background:var(--line)}
+.day-strip .next-prayer{width:100%;color:var(--green-deep);font-weight:700;font-size:.9rem}
+.cont-line{margin:12px 4px 0;color:var(--muted);line-height:1.9;font-size:.93rem}
+.first-step{margin-top:14px;background:linear-gradient(150deg,#fdf6e0,var(--brass-soft));border:1px solid var(--brass);border-radius:16px;padding:13px 16px}
+.first-step .fs-label{font-size:.78rem;font-weight:700;color:var(--brass-deep)}
+.first-step p{margin:4px 0 0;font-size:1.02rem;line-height:1.8}
+.welcome-card{margin-top:18px;border-radius:var(--radius);padding:20px;color:#fff;box-shadow:var(--shadow)}
+.welcome-card.mohamed{background:linear-gradient(150deg,#14616f,var(--petrol-deep))}
+.welcome-card.hager{background:linear-gradient(150deg,#c99a45,var(--brass-deep))}
+.welcome-card h3{margin:0 0 8px;font-size:1.2rem}
+.welcome-card p{margin:0 0 14px;line-height:2}
+.btn-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.presence-row{margin-top:14px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.presence-on{background:var(--green-soft);color:var(--green-deep);border:1px solid var(--green);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.9rem}
+.mini-btn{border:1.5px solid var(--petrol-soft);background:var(--card);color:var(--petrol-deep);border-radius:999px;padding:9px 15px;font-weight:700;font-size:.9rem;min-height:44px}
+.mini-btn:active{transform:scale(.97)}
+.shelf-label{margin:10px 18px 0;font-size:.82rem;font-weight:700;color:var(--muted)}
+.section.deen .shelf-label{color:#cfdcc9}
+.tomorrow-shelf{opacity:.92}
+.shelf{margin:6px 12px 14px;border-top:1.5px dashed var(--line);padding-top:10px}
+.section.deen .shelf{border-top-color:rgba(255,255,255,.25)}
+.shelf-head{font-weight:700;font-size:.95rem;color:var(--petrol-deep);padding:0 6px}
+.section.deen .shelf-head{color:#efe7c8}
+.shelf-tasks{padding:2px 0 4px}
+.shelf-task .txt{color:#4c5a56}
+.section.deen .shelf-task .txt{color:#dfe8d8}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.agechip{display:inline-block;background:#efe6cf;color:#7a5c14;border-radius:999px;padding:2px 10px;font-size:.74rem;font-weight:700;line-height:1.7}
+.agechip.gold{background:var(--brass-soft);color:var(--brass-deep)}
+.section.deen .agechip{background:rgba(255,255,255,.14);color:#efe7c8}
+.shelf-toggle{display:block;width:100%;min-height:44px;border:1.5px dashed var(--line);background:transparent;border-radius:12px;color:var(--petrol-deep);font-weight:700;font-size:.9rem;margin-top:6px}
+.section.deen .shelf-toggle{border-color:rgba(255,255,255,.35);color:#efe7c8}
+.deen-note{margin:0 18px 10px;font-size:.86rem;line-height:1.9;color:#cfdcc9}
+.week-card{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 15px;box-shadow:var(--shadow)}
+.week-head{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--petrol-deep);margin-bottom:9px}
+.week-row{display:flex;align-items:center;gap:10px;margin-top:7px}
+.week-name{width:52px;font-weight:700;font-size:.9rem}
+.week-dots{display:flex;gap:7px;flex:1;justify-content:space-between}
+.wdot{width:26px;height:26px;min-width:26px;border-radius:50%;border:2px solid var(--line);background:var(--ivory);padding:0}
+.wdot.active{border-color:var(--petrol);background:var(--petrol-soft)}
+.wdot.perfect{border-color:var(--brass);background:var(--brass)}
+.close-card{margin-top:16px;background:linear-gradient(160deg,#fffdf6,var(--petrol-soft));border:1.5px solid var(--petrol);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.close-card h3{margin:0 0 8px;color:var(--petrol-deep)}
+.close-card p{margin:0 0 12px;line-height:2}
+.close-note{font-size:.88rem;color:var(--muted)}
+.tomorrow-form{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tomorrow-form input{flex:1;min-width:160px;padding:12px 14px;border:1.5px solid var(--line);border-radius:13px;font-size:.98rem;background:#fff;outline:none}
+.tomorrow-form select{padding:12px;border:1.5px solid var(--line);border-radius:13px;background:#fff;font-family:inherit;font-weight:600}
+.dup-card{margin-top:16px;background:var(--card);border:1.5px solid var(--brass);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.dup-card h3{margin:0 0 6px;color:var(--brass-deep)}
+.dup-card p{margin:0;line-height:2}
+.undo-card{margin-top:16px;background:var(--petrol-deep);color:#fff;border-radius:16px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.undo-card p{margin:0}
+.enc-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.enc-chip{border:1.5px solid var(--brass);background:var(--brass-soft);color:var(--brass-deep);border-radius:999px;padding:9px 14px;font-weight:700;font-size:.88rem;min-height:44px}
+.enc-chip:active{transform:scale(.96)}
+.history-day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 15px;margin-top:12px;box-shadow:var(--shadow)}
+.history-head{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--petrol-deep);gap:8px}
+.counters-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:14px;box-shadow:var(--shadow);line-height:2}
+.counters-card p{margin:0}
+.rule-line{font-weight:700;color:var(--petrol-deep)}
+.task .check{min-width:27px;min-height:27px}
+.del{min-width:44px;min-height:44px;align-items:center;justify-content:center}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
 </style>
 </head>
 <body>
@@ -427,7 +495,20 @@ footer.note{text-align:center; color:var(--muted); font-size:.78rem; margin-top:
       <h2 class="view-title" id="otherTitle">يوم هاجر</h2>
       <p class="view-sub" id="otherSub">اليوم ده للاطلاع والاطمئنان بس، والتعديل لصاحب اليوم نفسه.</p>
       <div id="otherStrip"></div>
+      <div id="otherExtras"></div>
       <div id="otherSections"></div>
+    </section>
+
+
+    <!-- History view -->
+    <section id="viewHistory" class="view hidden">
+      <button type="button" class="backbtn" data-history-back>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        رجوع ليومي
+      </button>
+      <h2 class="view-title">أيام فاتت</h2>
+      <p class="view-sub">إنجازكم متراكم ومحفوظ، يوم بيكمّل يوم.</p>
+      <div id="historyBody"></div>
     </section>
 
     <!-- Deen view (my religion page) -->
@@ -443,6 +524,7 @@ footer.note{text-align:center; color:var(--muted); font-size:.78rem; margin-top:
       <h2 class="view-title">المحادثة</h2>
       <p class="view-sub">كلامكم محفوظ هنا على السيرفر، وبيوصل للطرف التاني أول ما يفتح.</p>
       <div class="chat-list" id="chatList"></div>
+      <div class="enc-row" id="chatChips"></div>
       <form class="chat-form" id="chatForm">
         <input id="chatInput" type="text" placeholder="اكتب رسالة..." autocomplete="off" maxlength="600">
         <button type="button" class="mic-btn" id="micBtn" aria-label="تسجيل رسالة صوتية"><svg viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.9"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3M9 21h6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
@@ -468,6 +550,8 @@ footer.note{text-align:center; color:var(--muted); font-size:.78rem; margin-top:
     <section id="viewSettings" class="view hidden">
       <h2 class="view-title">الإعدادات</h2>
       <p class="view-sub" id="whoamiLine">مسجل دخول</p>
+      <div class="set-card" id="countersCard"></div>
+      <div class="set-card" id="restoreCard"></div>
       <div class="set-card">
         <h3>تنبيهات المتصفح</h3>
         <p>فعّل التنبيهات عشان توصلك رسالة فورية على الشاشة لما الطرف التاني يبعت رسالة أو ينبّهك، طول ما الموقع مفتوح أو مثبت.</p>
@@ -667,63 +751,11 @@ function defaultState(){
     messages: [],
     activity: [],
     nudges: [],
-    achievements: { mohamed: emptyAch(), hager: emptyAch() }
+    achievements: { mohamed: emptyAch(), hager: emptyAch() },
+    encouragements: []
   };
 }
-function normalizeState(s){
-  var d = defaultState();
-  if (!s || typeof s !== "object") return d;
-  if (s.users) { for (var u in d.users) { if (s.users[u]) {
-    if (typeof s.users[u].passHash !== "undefined") d.users[u].passHash = s.users[u].passHash;
-    if (typeof s.users[u].email === "string" && s.users[u].email.trim()) d.users[u].email = s.users[u].email.trim().toLowerCase();
-  } } }
-  if (s.days && typeof s.days === "object"){
-    /* Sanitize every day: drop malformed task entries so a bad remote row
-       can never crash rendering or progress math. */
-    for (var dk in s.days){
-      var dayObj = s.days[dk];
-      if (!dayObj || typeof dayObj !== "object") continue;
-      ["mohamed", "hager"].forEach(function(u){
-        var pd = dayObj[u];
-        if (!pd || typeof pd !== "object") return;
-        CATS.forEach(function(c){
-          if (!Array.isArray(pd[c.key])) return;
-          pd[c.key] = pd[c.key].filter(function(t){ return t && typeof t === "object" && typeof t.text === "string"; })
-            .map(function(t){ return { id: typeof t.id === "string" && t.id ? t.id : uid(), text: t.text, done: t.done === true, ts: isFinite(+t.ts) ? +t.ts : 0 }; });
-        });
-      });
-      d.days[dk] = dayObj;
-    }
-  }
-  if (Array.isArray(s.messages)) d.messages = s.messages.filter(function(m){
-    return m && typeof m === "object" && typeof m.id === "string" && !!NAMES[m.from] && typeof m.text === "string" && isFinite(+m.ts);
-  }).map(function(m){ return { id: m.id, from: m.from, text: m.text, ts: +m.ts, seenByOther: m.seenByOther === true }; }).slice(-300);
-  if (Array.isArray(s.activity)) d.activity = s.activity.filter(function(a){
-    return a && typeof a === "object" && typeof a.text === "string" && isFinite(+a.ts);
-  }).slice(-300);
-  if (Array.isArray(s.nudges)) d.nudges = s.nudges.filter(function(n){
-    return n && typeof n === "object" && typeof n.id === "string" && !!NAMES[n.from] && isFinite(+n.ts);
-  }).map(function(n){ return { id: n.id, from: n.from, ts: +n.ts, seen: n.seen === true }; }).slice(-50);
-  if (s.achievements && typeof s.achievements === "object"){
-    ["mohamed", "hager"].forEach(function(u){
-      var a = s.achievements[u];
-      if (!a || typeof a !== "object") return;
-      if (a.perfectDays && typeof a.perfectDays === "object" && !Array.isArray(a.perfectDays)){
-        for (var k in a.perfectDays){
-          if (/^\d{4}-\d{2}-\d{2}$/.test(k) && a.perfectDays[k] === true) d.achievements[u].perfectDays[k] = true;
-        }
-      }
-      if (Array.isArray(a.congrats)){
-        a.congrats.forEach(function(c){
-          if (c && typeof c === "object" && typeof c.id === "string" && (c.from === "mohamed" || c.from === "hager") && typeof c.date === "string" && isFinite(+c.ts)){
-            d.achievements[u].congrats.push({ id: c.id, from: c.from, date: c.date, ts: +c.ts, seen: c.seen === true });
-          }
-        });
-      }
-    });
-  }
-  return d;
-}
+
 function dayOf(state, key, user){
   if (!state.days[key]) state.days[key] = {};
   if (!state.days[key][user]) state.days[key][user] = emptyDay();
@@ -868,57 +900,7 @@ function scheduleSave(){
    from the server copy; shared lists (messages, nudges, activity, congrats)
    are unioned by id so a partner save can never wipe something I just sent,
    and my save can never resurrect something they deleted. */
-function mergeStates(local, remote, owner){
-  if (!owner) return local;
-  var otherU = owner === "mohamed" ? "hager" : "mohamed";
-  var out = remote;
-  out.users[owner] = local.users[owner];
-  for (var key in local.days){
-    if (!out.days[key]) out.days[key] = {};
-    var ld = local.days[key], rd = out.days[key];
-    if (ld[owner]) rd[owner] = ld[owner];
-    var lc = ld.challenge, rc = rd.challenge;
-    if (lc && rc){
-      var base = (lc.setBy === owner) ? lc : rc;
-      var merged = { text: base.text, target: base.target, setBy: base.setBy,
-        counts: { mohamed: 0, hager: 0 }, status: { mohamed: null, hager: null } };
-      merged.counts[owner] = lc.counts ? lc.counts[owner] : 0;
-      merged.counts[otherU] = rc.counts ? rc.counts[otherU] : 0;
-      merged.status[owner] = lc.status ? lc.status[owner] : null;
-      merged.status[otherU] = rc.status ? rc.status[otherU] : null;
-      rd.challenge = merged;
-    } else if (lc){
-      rd.challenge = lc;
-    }
-  }
-  function unionById(lArr, rArr, seenKey){
-    var seen = {}, out2 = [];
-    (rArr || []).forEach(function(x){ if (x && x.id && !seen[x.id]){ seen[x.id] = 1; out2.push(x); } });
-    (lArr || []).forEach(function(x){
-      if (!x || !x.id) return;
-      if (!seen[x.id]){ seen[x.id] = 1; out2.push(x); }
-      else if (seenKey){
-        for (var i = 0; i < out2.length; i++) if (out2[i].id === x.id && x[seenKey]) out2[i][seenKey] = true;
-      }
-    });
-    return out2;
-  }
-  out.messages = unionById(local.messages, remote.messages, "seenByOther");
-  out.messages.sort(function(a, b){ return (+a.ts || 0) - (+b.ts || 0); });
-  if (out.messages.length > 300) out.messages = out.messages.slice(out.messages.length - 300);
-  out.nudges = unionById(local.nudges, remote.nudges, "seen");
-  if (out.nudges.length > 50) out.nudges = out.nudges.slice(out.nudges.length - 50);
-  out.activity = unionById(local.activity, remote.activity, null);
-  out.activity.sort(function(a, b){ return (+a.ts || 0) - (+b.ts || 0); });
-  if (out.activity.length > 300) out.activity = out.activity.slice(out.activity.length - 300);
-  ["mohamed", "hager"].forEach(function(u){
-    var la = local.achievements && local.achievements[u], ra = out.achievements[u];
-    if (!la) return;
-    for (var dk in la.perfectDays) if (la.perfectDays[dk] === true) ra.perfectDays[dk] = true;
-    ra.congrats = unionById(la.congrats, ra.congrats, "seen");
-  });
-  return out;
-}
+
 async function persist(){
   if (!dirty) return;
   var gen = saveGen;
@@ -967,26 +949,7 @@ function fireNotification(title, body){
     }
   } catch(e){}
 }
-function detectNews(remote){
-  if (!me || firstLoad) return;
-  var i, m, n;
-  for (i = 0; i < remote.messages.length; i++){
-    m = remote.messages[i];
-    if (!m || !m.id) continue;
-    if (!knownMsgIds[m.id]){
-      knownMsgIds[m.id] = 1;
-      if (m.from !== me && currentView !== "chat") fireNotification("رسالة جديدة من " + NAMES[m.from], m.text.slice(0, 90));
-    }
-  }
-  for (i = 0; i < remote.nudges.length; i++){
-    n = remote.nudges[i];
-    if (!n || !n.id) continue;
-    if (!knownNudgeIds[n.id]){
-      knownNudgeIds[n.id] = 1;
-      if (n.from !== me && !n.seen) fireNotification("تنبيه من " + NAMES[n.from], NAMES[n.from] + " بينبّهك " + gv(me, "تفتح يومك وتشوف الجديد.", "تفتحي يومك وتشوفي الجديد."));
-    }
-  }
-}
+
 /* renderAll rebuilds the section inputs; if the user is mid-typing in a
    task or challenge input, preserve its text and focus across the render. */
 function renderAllPreservingInput(){
@@ -1013,6 +976,7 @@ function adoptRemote(remote){
   detectNews(remote);
   lastServerJSON = j;
   state = remote;
+  migrateState();
   firstLoad = false;
   fetchVoiceList();
   if (me) renderAllPreservingInput();
@@ -1176,25 +1140,7 @@ async function doLogin(ev){
     loginError("حصلت مشكلة في الاتصال. حاول تاني.");
   }
 }
-function enterApp(user){
-  me = user; other = (user === "mohamed") ? "hager" : "mohamed";
-  $("loadingView").classList.add("hidden");
-  $("loginView").classList.add("hidden");
-  $("appView").classList.remove("hidden");
-  $("whoamiLine").textContent = gv(me, "مسجل", "مسجلة") + " دخول بحساب " + NAMES[me] + ". يومك انت اللي بيتعدل، ويوم " + NAMES[other] + " للاطلاع بس.";
-  $("otherSub").textContent = gv(me, "بتشوف", "بتشوفي") + " يوم " + NAMES[other] + " من بره للاطمئنان بس، والتعديل " + gv(other, "لصاحب", "لصاحبة") + " اليوم نفسه.";
-  $("myEmail").textContent = state.users[user].email || "لسه مش متربط بإيميل";
-  $("otherName").textContent = NAMES[other];
-  $("nudgeBtn").textContent = "نبّه " + NAMES[other];
-  $("otherTitle").textContent = "يوم " + NAMES[other];
-  $("otherCard").className = "other-card " + other;
-  renderHeader();
-  startDhikr();
-  renderAll();
-  loadWeather();
-  loadPrayerTimes();
-  startTimesTimer();
-}
+
 function logout(){
   try { localStorage.removeItem("mhd_session"); } catch(e){}
   try { stopVoicePlayback(); } catch(e){}
@@ -1299,54 +1245,18 @@ function startDhikr(){
 }
 
 /* ============ Rendering: sections ============ */
-function catProgress(tasks){ var total = tasks.length, done = 0; tasks.forEach(function(t){ if (t.done) done++; }); return { total: total, done: done, pct: total ? Math.round(done * 100 / total) : 0 }; }
+
 /* Religion progress combines the fixed items with the deen tasks:
    total = 5 prayers + 3 wirds + deen tasks, done likewise. */
-function deenProgress(day, user, key){
-  var tp = catProgress(day.deen);
-  var pr = prayersOf(key, user), wd = wirdsOf(key, user);
-  var total = tp.total + PRAYERS.length + WIRDS.length, done = tp.done;
-  PRAYERS.forEach(function(p){ if (pr[p.key]) done++; });
-  WIRDS.forEach(function(w){ if (wd[w.key]) done++; });
-  return { total: total, done: done, pct: total ? Math.round(done * 100 / total) : 0 };
-}
-function progressFor(day, user, key, catKey){
-  return catKey === "deen" ? deenProgress(day, user, key) : catProgress(day[catKey]);
-}
+
+
 /* Tasks-only totals across the three categories (the perfect-day rule in
    checkCompletions is defined on tasks, exactly as before). */
-function taskDayProgress(day){ var t = 0, d = 0; CATS.forEach(function(c){ var p = catProgress(day[c.key]); t += p.total; d += p.done; }); return { total: t, done: d, pct: t ? Math.round(d * 100 / t) : 0 }; }
+
 /* Overall day progress for display: tasks plus the fixed religion items. */
-function dayProgress(user, key){
-  var day = dayOf(state, key, user);
-  var t = 0, d = 0, p;
-  p = catProgress(day.work); t += p.total; d += p.done;
-  p = catProgress(day.study); t += p.total; d += p.done;
-  p = deenProgress(day, user, key); t += p.total; d += p.done;
-  return { total: t, done: d, pct: t ? Math.round(d * 100 / t) : 0 };
-}
-function taskItemsHTML(cat, tasks, editable){
-  if (!tasks.length){
-    return '<p class="empty">' + (editable ? "لسه مفيش مهام هنا. ضيف أول مهمة وابدأ يومك." : "لسه مفيش مهام مكتوبة هنا النهاردة.") + '</p>';
-  }
-  var h = '<ul class="tasks">';
-  tasks.forEach(function(t){
-    h += '<li class="task' + (t.done ? " done" : "") + '">';
-    if (editable){
-      h += '<button type="button" class="check" data-act="toggle" data-cat="' + cat.key + '" data-id="' + t.id + '" aria-label="إنجاز">' + ICONS.check + '</button>';
-    } else {
-      h += '<span class="check" style="pointer-events:none">' + ICONS.check + '</span>';
-    }
-    h += '<span class="txt">' + esc(t.text) + '</span>';
-    if (editable) h += '<button type="button" class="del" data-act="del" data-cat="' + cat.key + '" data-id="' + t.id + '" aria-label="حذف">' + ICONS.trash + '</button>';
-    h += '</li>';
-  });
-  h += '</ul>';
-  return h;
-}
-function addFormHTML(cat){
-  return '<form class="addrow" data-add="' + cat.key + '"><input type="text" placeholder="مهمة جديدة في ' + cat.title + '..." maxlength="140" autocomplete="off"><button class="addbtn" type="submit">ضيف</button></form>';
-}
+
+
+
 /* Compact fixed-item blocks inside the home deen section: the five prayers
    and the three wirds as toggle chips (buttons in my view, read-only spans
    in the partner view). Classes and data attributes only, no element IDs,
@@ -1366,43 +1276,8 @@ function fixedBlocksHTML(user, editable){
   h += '</div></div>';
   return h;
 }
-function sectionHTML(user, cat, editable){
-  var day = dayOf(state, todayKey(), user);
-  var tasks = day[cat.key];
-  var p = progressFor(day, user, todayKey(), cat.key);
-  var h = '<div class="section ' + cat.cls + ' rise">';
-  h += '<div class="head"><h3 class="title"><span class="ic">' + ICONS[cat.key] + '</span>' + cat.title + '</h3>';
-  h += '<span class="count">' + arNum(p.done) + " من " + arNum(p.total) + " · " + arNum(p.pct) + "٪</span></div>";
-  if (cat.key === "deen"){
-    h += '<p class="verse">' + DEEN_VERSE + '</p><p class="verse-src">' + DEEN_VERSE_SRC + '</p>';
-    h += challengeHTML(user, editable);
-    h += fixedBlocksHTML(user, editable);
-  }
-  h += '<div class="pbar"><i style="width:' + p.pct + '%"></i></div>';
-  h += taskItemsHTML(cat, tasks, editable);
-  if (editable) h += addFormHTML(cat);
-  if (cat.key === "deen" && editable) h += '<button type="button" class="deen-open" data-open-deen>افتح صفحة الدين</button>';
-  h += '</div>';
-  return h;
-}
-function renderAll(){
-  if (!me) return;
-  renderHeader();
-  var myDay = dayOf(state, todayKey(), me);
-  $("mySections").innerHTML = CATS.map(function(c){ return sectionHTML(me, c, true); }).join("");
-  $("homeCards").innerHTML = homeCardsHTML();
-  $("myStrip").innerHTML = stripHTML(me);
-  var op = dayProgress(other, todayKey());
-  $("otherBar").style.width = op.pct + "%";
-  $("otherCount").textContent = arNum(op.done) + " من " + arNum(op.total) + " مهام";
-  $("otherPct").textContent = arNum(op.pct) + "٪";
-  $("otherSections").innerHTML = CATS.map(function(c){ return sectionHTML(other, c, false); }).join("");
-  $("otherStrip").innerHTML = stripHTML(other);
-  renderDeenPage();
-  renderChat();
-  renderActivity();
-  updateBadges();
-}
+
+
 function updateBadges(){
   if (!me) return;
   var unreadChat = (Array.isArray(state.messages) ? state.messages : []).filter(function(m){ return m && m.from === other && !m.seenByOther; }).length
@@ -1419,40 +1294,8 @@ function updateBadges(){
 }
 
 /* ============ Achievements: rendering + actions ============ */
-function stripHTML(user){
-  var st = perfectStats(user);
-  return '<div class="ach-strip rise"><span class="ic">' + ICONS.star + '</span>'
-    + '<span>أيام كاملة: <b>' + arNum(st.total) + '</b></span><span class="sep"></span>'
-    + '<span>سلسلة أيام كاملة: <b>' + arNum(st.streak) + '</b></span></div>';
-}
-function homeCardsHTML(){
-  var key = todayKey();
-  var h = "";
-  var flags = flagsOf(key, me);
-  if (flags.dayDone && !flags.perfectSeen){
-    var dateStr = "";
-    try { dateStr = new Intl.DateTimeFormat("ar-EG", { weekday: "long", day: "numeric", month: "long" }).format(new Date()); } catch(e){}
-    h += '<div class="ach-card rise"><div class="medal">' + ICONS.medal + '</div>'
-      + '<h3>أنجزت يومك بالكامل</h3>'
-      + '<p>خلصت كل مهامك النهاردة، ' + esc(dateStr) + '. الإنجاز ده اتسجل في أيامك الكاملة، ويستاهل تفرح بيه.</p>'
-      + '<button type="button" class="btn btn-brass" data-ach-ok>تمام</button></div>';
-  }
-  var unseen = achOf(me).congrats.filter(function(c){ return c.from === other && c.date === key && !c.seen; });
-  if (unseen.length){
-    h += '<div class="ach-note received rise"><span class="ic">' + ICONS.medal + '</span>'
-      + '<p><strong>وصلك مبروك من ' + NAMES[other] + '</strong> على إنجاز يومك بالكامل.</p>'
-      + '<button type="button" class="btn btn-ghost" data-congrats-dismiss>تمام</button></div>';
-  }
-  if (achOf(other).perfectDays[key] === true){
-    var sent = achOf(other).congrats.some(function(c){ return c.from === me && c.date === key; });
-    h += '<div class="ach-note partner rise"><span class="ic">' + ICONS.medal + '</span>'
-      + '<p><strong>' + NAMES[other] + ' ' + PERFECT_PHRASE[other] + '</strong> النهاردة. كلمة حلوة منك هتكمل ' + JOY_POSS[other] + '.</p>';
-    if (sent) h += '<button type="button" class="btn btn-ghost" disabled>اتبعتت المباركة</button>';
-    else h += '<button type="button" class="btn btn-brass" data-congrats-send>ابعت مبروك</button>';
-    h += '</div>';
-  }
-  return h;
-}
+
+
 function onHomeCardsClick(ev){
   var okBtn = ev.target.closest("[data-ach-ok]");
   var sendBtn = ev.target.closest("[data-congrats-send]");
@@ -1790,14 +1633,7 @@ function markActivitySeen(){
   if (changed) scheduleSave();
   updateBadges();
 }
-function sendNudge(){
-  var n = { id: uid(), from: me, ts: Date.now(), seen: false };
-  state.nudges.push(n);
-  knownNudgeIds[n.id] = 1;
-  addActivity(me, "nudge", NAMES[me] + " " + gv(me, "بعت", "بعتت") + " تنبيه لـ" + NAMES[other] + ".");
-  scheduleSave();
-  toast("وصل التنبيه لـ" + NAMES[other] + "، هيظهر أول ما " + gv(other, "يفتح", "تفتح") + " الموقع.");
-}
+
 
 /* ============ Dhikr challenge ============ */
 var chEdit = false;
@@ -1892,30 +1728,7 @@ function onChallengeClick(ev){
 /* Runs after any change to my tasks. Category completion fires once per
    category per day; a perfect day (at least 3 tasks, all done) fires once,
    is recorded in achievements, and is never removed by later unchecking. */
-function checkCompletions(catKey){
-  var key = todayKey();
-  var day = dayOf(state, key, me);
-  var flags = flagsOf(key, me);
-  var cat = null;
-  for (var i = 0; i < CATS.length; i++) if (CATS[i].key === catKey) cat = CATS[i];
-  if (cat && !flags.catDone[catKey]){
-    var p = progressFor(day, me, key, catKey);
-    if (p.total >= 1 && p.done === p.total){
-      flags.catDone[catKey] = true;
-      addActivity(me, "cat_done", NAMES[me] + " " + gv(me, "أنجز", "أنجزت") + " قسم " + cat.title + " بالكامل.");
-      toast("أحسنت يا " + NAMES[me] + "، أنجزت قسم " + cat.title + " بالكامل");
-    }
-  }
-  if (!flags.dayDone){
-    var dp = taskDayProgress(day);
-    if (dp.total >= 3 && dp.done === dp.total){
-      flags.dayDone = true;
-      achOf(me).perfectDays[key] = true;
-      addActivity(me, "perfect_day", NAMES[me] + " " + PERFECT_PHRASE[me] + ".");
-      toast("ما شاء الله، أنجزت يومك بالكامل");
-    }
-  }
-}
+
 
 /* ============ Fixed religion items: celebrations + toggling ============ */
 /* Fires once per day (day flags) when I finish all five prayers or all
@@ -2086,6 +1899,8 @@ function startTimesTimer(){
        new prayer times, fresh day lists. */
     if (todayKey() !== lastDayKey){
       lastDayKey = todayKey();
+      try { continuityOf(me).lastSeenDate = todayKey(); } catch(e){}
+      toast("يوم جديد بدأ، ومهامك اللي لسه ما خلصتش لسه معاك" + gv(me, "", "ي"));
       renderHeader();
       renderDhikrToday();
       loadPrayerTimes();
@@ -2098,97 +1913,14 @@ function startTimesTimer(){
 }
 
 /* ============ Deen page (my religion, editable) ============ */
-function renderDeenPage(){
-  if (!me) return;
-  var box = $("deenSections");
-  if (!box) return;
-  var dateEl = $("deenDate");
-  if (dateEl){
-    try { dateEl.textContent = new Intl.DateTimeFormat("ar-EG", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date()); } catch(e){}
-  }
-  renderDeenTimes();
-  var key = todayKey();
-  var day = dayOf(state, key, me);
-  var pr = prayersOf(key, me), wd = wirdsOf(key, me);
-  var h = "";
-  h += '<div class="fixcard"><h3 class="fixcard-title">صلواتي اليوم</h3>';
-  PRAYERS.forEach(function(p){
-    var t = prayerTimes ? fmtClock(prayerTimes[p.api]) : "";
-    h += '<button type="button" class="bigcheck' + (pr[p.key] ? " done" : "") + '" data-prayer="' + p.key + '"><span class="bc-name">' + p.name + '</span>'
-      + (t ? '<span class="bc-time">' + t + '</span>' : '')
-      + '<span class="check">' + ICONS.checkSm + '</span></button>';
-  });
-  h += '</div>';
-  h += '<div class="fixcard"><h3 class="fixcard-title">الورد اليومي</h3>';
-  WIRDS.forEach(function(w){
-    h += '<button type="button" class="bigcheck' + (wd[w.key] ? " done" : "") + '" data-wird="' + w.key + '"><span class="bc-name">' + w.name + '</span><span class="check">' + ICONS.checkSm + '</span></button>';
-  });
-  h += '</div>';
-  h += challengeHTML(me, true);
-  var deenCat = CATS[0];
-  h += '<div class="fixcard"><h3 class="fixcard-title">مهام الدين</h3>';
-  h += taskItemsHTML(deenCat, day.deen, true);
-  h += addFormHTML(deenCat);
-  h += '</div>';
-  var p = deenProgress(day, me, key);
-  h += '<p class="deen-summary">تقدم الدين النهاردة: ' + arNum(p.done) + ' من ' + arNum(p.total) + ' · ' + arNum(p.pct) + '٪</p>';
-  h += '<div class="pbar"><i style="width:' + p.pct + '%"></i></div>';
-  box.innerHTML = h;
-}
+
 
 /* ============ Task actions ============ */
-function onSectionsClick(ev){
-  var btn = ev.target.closest("[data-act]");
-  if (!btn) return;
-  var cat = btn.getAttribute("data-cat"), id = btn.getAttribute("data-id");
-  var day = dayOf(state, todayKey(), me);
-  var tasks = day[cat];
-  var catTitle = CATS.filter(function(c){ return c.key === cat; })[0].title;
-  for (var i = 0; i < tasks.length; i++){
-    if (tasks[i].id === id){
-      if (btn.getAttribute("data-act") === "toggle"){
-        tasks[i].done = !tasks[i].done;
-        if (tasks[i].done) addActivity(me, "task_done", NAMES[me] + " " + gv(me, "أنجز", "أنجزت") + " مهمة في " + catTitle + ": " + tasks[i].text);
-      } else {
-        addActivity(me, "task_del", NAMES[me] + " " + gv(me, "حذف", "حذفت") + " مهمة من " + catTitle + ": " + tasks[i].text);
-        tasks.splice(i, 1);
-      }
-      break;
-    }
-  }
-  checkCompletions(cat);
-  scheduleSave();
-  renderAll();
-}
-function onAddSubmit(ev){
-  var form = ev.target.closest("[data-add]");
-  if (!form) return;
-  ev.preventDefault();
-  var cat = form.getAttribute("data-add");
-  var input = form.querySelector("input");
-  var text = input.value.trim();
-  if (!text) return;
-  var day = dayOf(state, todayKey(), me);
-  day[cat].push({ id: uid(), text: text, done: false, ts: Date.now() });
-  var catTitle = CATS.filter(function(c){ return c.key === cat; })[0].title;
-  addActivity(me, "task_add", NAMES[me] + " " + gv(me, "ضاف", "ضافت") + " مهمة جديدة في " + catTitle + ": " + text);
-  scheduleSave();
-  renderAll();
-}
+
+
 
 /* ============ Navigation ============ */
-function showView(name){
-  currentView = name;
-  var map = { home: "viewHome", other: "viewOther", deen: "viewDeen", chat: "viewChat", activity: "viewActivity", settings: "viewSettings" };
-  for (var k in map) $(map[k]).classList.toggle("hidden", k !== name);
-  document.querySelectorAll(".navbtn").forEach(function(b){
-    b.classList.toggle("active", b.getAttribute("data-nav") === name || (name === "other" && b.getAttribute("data-nav") === "home"));
-  });
-  if (name === "deen"){ renderDeenPage(); }
-  if (name === "chat"){ markChatSeen(); renderChat(); updateBadges(); var box = $("chatList"); box.scrollTop = box.scrollHeight; }
-  if (name === "activity"){ try { renderActivity(); } catch(e){} try { markActivitySeen(); } catch(e){} setTimeout(function(){ try { renderActivity(); } catch(e){} }, 60); }
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
+
 
 /* ============ PWA: install + notifications + service worker ============ */
 var deferredInstall = null;
@@ -2302,6 +2034,1512 @@ if ("serviceWorker" in navigator){
   });
 }
 
+/* ============ C03 «يوم بيكمّل يوم»: continuity system ============ */
+var shelfExpanded = {};
+var historyUser = null;
+var lastDeletedUndo = null;
+var knownBravoIds = {};
+var knownCongratsIds = {};
+var knownPerfectKeys = {};
+var knownChallengeKeys = {};
+
+function keyToDate(key){ var p = String(key).split("-"); return new Date(+p[0], (+p[1] || 1) - 1, +p[2] || 1); }
+function addDaysKey(key, delta){ var d = keyToDate(key); d.setDate(d.getDate() + delta); return todayKey(d); }
+function diffDays(fromKey, toKey){ return Math.round((keyToDate(toKey) - keyToDate(fromKey)) / 86400000); }
+function fmtOrigin(key){
+  try { return new Intl.DateTimeFormat("ar-EG", { day: "numeric", month: "long" }).format(keyToDate(key)); }
+  catch(e){ return key; }
+}
+function ageChipText(origin){
+  var age = diffDays(origin, todayKey());
+  if (age <= 0) return "";
+  if (age === 1) return "من إمبارح";
+  if (age === 2) return "من يومين";
+  if (age >= 3 && age <= 6) return "من " + arNum(age) + " أيام";
+  return "من " + fmtOrigin(origin);
+}
+function metaDefaults(){
+  return { firstDoneDate: null, doneDate: null, doneTs: 0, lastUndoneDate: null,
+    droppedDate: null, droppedTs: 0, restoreUntil: null, plannedFrom: null,
+    rev: 1, updatedTs: 0, text: null, cat: null, droppedKind: null };
+}
+function ensureSiblings(pd){
+  if (!pd.taskMeta || typeof pd.taskMeta !== "object" || Array.isArray(pd.taskMeta)) pd.taskMeta = {};
+  if (!pd.deletedIds || typeof pd.deletedIds !== "object" || Array.isArray(pd.deletedIds)) pd.deletedIds = {};
+  return pd;
+}
+function metaOf(pd, id){
+  ensureSiblings(pd);
+  if (!pd.taskMeta[id] || typeof pd.taskMeta[id] !== "object") pd.taskMeta[id] = metaDefaults();
+  var m = pd.taskMeta[id], d = metaDefaults();
+  for (var k in d) if (typeof m[k] === "undefined") m[k] = d[k];
+  return m;
+}
+function defaultContinuity(){
+  return { v: 2, welcomeSeen: false, dupDismissed: [], milestonesSeen: [],
+    lastSeenDate: null, absenceShownDate: null, dayCloseSeenDate: null,
+    deleteLog: {}, blocks: {}, counters: {} };
+}
+function ensureCounters(cont){
+  if (!cont.counters || typeof cont.counters !== "object") cont.counters = {};
+  ["doneTotal", "doneDeen", "doneWork", "doneStudy", "presenceDays", "challengeTogether"].forEach(function(name){
+    var c = cont.counters[name];
+    if (!c || typeof c !== "object") cont.counters[name] = { base: 0, ids: {} };
+    if (!isFinite(+cont.counters[name].base)) cont.counters[name].base = 0;
+    if (!cont.counters[name].ids || typeof cont.counters[name].ids !== "object") cont.counters[name].ids = {};
+  });
+  return cont.counters;
+}
+function continuityOf(user){
+  var best = null, bestKey = "";
+  for (var dk in state.days){
+    var pd = state.days[dk] && state.days[dk][user];
+    if (pd && pd.continuity && typeof pd.continuity === "object" && dk >= bestKey){ best = pd.continuity; bestKey = dk; }
+  }
+  var todayPd = dayOf(state, todayKey(), user);
+  if (!best) best = defaultContinuity();
+  var d = defaultContinuity();
+  for (var k in d) if (typeof best[k] === "undefined") best[k] = d[k];
+  if (!Array.isArray(best.dupDismissed)) best.dupDismissed = [];
+  if (!Array.isArray(best.milestonesSeen)) best.milestonesSeen = [];
+  if (!best.deleteLog || typeof best.deleteLog !== "object") best.deleteLog = {};
+  if (!best.blocks || typeof best.blocks !== "object") best.blocks = {};
+  ensureCounters(best);
+  todayPd.continuity = best;
+  return best;
+}
+function presenceChosenDate(user){
+  var best = null;
+  for (var dk in state.days){
+    var pd = state.days[dk] && state.days[dk][user];
+    if (pd && pd.presence && typeof pd.presence.chosenDate === "string"){
+      if (!best || pd.presence.chosenDate > best) best = pd.presence.chosenDate;
+    }
+  }
+  return best;
+}
+function setPresenceToday(user){
+  var pd = dayOf(state, todayKey(), user);
+  if (!pd.presence || typeof pd.presence !== "object") pd.presence = { chosenDate: null };
+  pd.presence.chosenDate = todayKey();
+  var cont = continuityOf(user);
+  ensureCounters(cont).presenceDays.ids[todayKey()] = 1;
+}
+function migrateState(){
+  for (var dk in state.days){
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dk)) continue;
+    ["mohamed", "hager"].forEach(function(user){
+      var pd = state.days[dk] && state.days[dk][user];
+      if (!pd || typeof pd !== "object") return;
+      ensureSiblings(pd);
+      CATS.forEach(function(c){
+        if (!Array.isArray(pd[c.key])) pd[c.key] = [];
+        pd[c.key].forEach(function(t){
+          var m = metaOf(pd, t.id);
+          if (t.done && !m.firstDoneDate){ m.firstDoneDate = dk; m.doneDate = dk; }
+          if (t.done && !m.doneDate) m.doneDate = dk;
+        });
+      });
+    });
+  }
+}
+function allEntries(user){
+  var out = [];
+  var keys = Object.keys(state.days).filter(function(k){ return /^\d{4}-\d{2}-\d{2}$/.test(k); }).sort();
+  keys.forEach(function(origin){
+    var pd = state.days[origin] && state.days[origin][user];
+    if (!pd || typeof pd !== "object") return;
+    ensureSiblings(pd);
+    CATS.forEach(function(c){
+      (Array.isArray(pd[c.key]) ? pd[c.key] : []).forEach(function(t){
+        out.push({ origin: origin, cat: c.key, task: t, meta: metaOf(pd, t.id), day: pd, user: user });
+      });
+    });
+  });
+  return out;
+}
+function findEntry(user, id){
+  var list = allEntries(user);
+  for (var i = 0; i < list.length; i++) if (list[i].task.id === id) return list[i];
+  return null;
+}
+function isOpenEntry(e){ return !e.task.done && !e.meta.droppedDate; }
+function openEntries(user, cat){
+  return allEntries(user).filter(function(e){ return isOpenEntry(e) && (!cat || e.cat === cat); });
+}
+function shelfEntries(user, cat){
+  var today = todayKey();
+  return openEntries(user, cat).filter(function(e){ return e.origin < today; })
+    .sort(function(a, b){ return a.origin < b.origin ? -1 : a.origin > b.origin ? 1 : (+a.task.ts || 0) - (+b.task.ts || 0); });
+}
+function todayWrittenEntries(user, cat){
+  var today = todayKey();
+  return allEntries(user).filter(function(e){ return e.origin === today && !e.meta.droppedDate && (!cat || e.cat === cat); });
+}
+function todayShelfEntries(user, cat){
+  var today = todayKey();
+  return allEntries(user).filter(function(e){
+    if (cat && e.cat !== cat) return false;
+    if (e.meta.droppedDate) return false;
+    return e.origin === today || e.meta.doneDate === today;
+  }).sort(function(a, b){
+    var ao = a.origin === today ? 1 : 0, bo = b.origin === today ? 1 : 0;
+    if (ao !== bo) return ao - bo;
+    return (+a.task.ts || 0) - (+b.task.ts || 0);
+  });
+}
+function tomorrowEntries(user, cat){
+  var tm = addDaysKey(todayKey(), 1);
+  return allEntries(user).filter(function(e){
+    return e.origin === tm && e.meta.plannedFrom === todayKey() && !e.meta.droppedDate && (!cat || e.cat === cat);
+  });
+}
+function doneOnEntries(user, dateKey){
+  return allEntries(user).filter(function(e){ return e.meta.doneDate === dateKey && e.task.done && !e.meta.droppedDate; });
+}
+function firstDoneOnEntries(user, dateKey, cat){
+  return allEntries(user).filter(function(e){
+    return e.meta.firstDoneDate === dateKey && (!cat || e.cat === cat);
+  });
+}
+function shelfExistedAtStart(user, cat){
+  var today = todayKey();
+  return allEntries(user).some(function(e){
+    if (cat && e.cat !== cat) return false;
+    if (e.origin >= today) return false;
+    if (e.meta.droppedDate && e.meta.droppedDate < today) return false;
+    if (!e.task.done) return true;
+    if (e.meta.doneDate && e.meta.doneDate >= today) return true;
+    return false;
+  });
+}
+function netShelfShrink(user){
+  var today = todayKey();
+  var gained = allEntries(user).filter(function(e){
+    return e.origin < today && e.meta.firstDoneDate === today && e.task.done && !e.meta.droppedDate;
+  }).length;
+  var reopened = allEntries(user).filter(function(e){
+    return e.origin < today && e.meta.firstDoneDate && e.meta.firstDoneDate < today &&
+      e.meta.lastUndoneDate === today && !e.task.done && !e.meta.droppedDate;
+  }).length;
+  return { gained: gained, reopened: reopened, net: gained - reopened };
+}
+function evaluatePerfect(user){
+  var today = todayKey();
+  var cont = continuityOf(user);
+  var firstDone = firstDoneOnEntries(user, today).filter(function(e){ return e.task.done && !e.meta.droppedDate; }).length;
+  var written = todayWrittenEntries(user);
+  var writtenDone = written.filter(function(e){ return e.task.done; }).length;
+  var existed = shelfExistedAtStart(user);
+  var shrink = netShelfShrink(user);
+  var blocked = !!(cont.blocks && cont.blocks[today]);
+  var ok = firstDone >= 3 && writtenDone === written.length && (!existed || shrink.net >= 1) && !blocked;
+  return { ok: ok, firstDone: firstDone, writtenTotal: written.length, writtenDone: writtenDone,
+    shelfExisted: existed, net: shrink.net, gained: shrink.gained, reopened: shrink.reopened,
+    needShelf: existed ? Math.max(0, 1 - shrink.net) : 0, blocked: blocked };
+}
+function congratsLocked(user, dateKey){
+  return achOf(user).congrats.some(function(c){ return c.from !== user && c.date === dateKey && String(c.id).indexOf("bravo_") !== 0; });
+}
+function applyPerfect(user, announce){
+  var today = todayKey();
+  var ev = evaluatePerfect(user);
+  var flags = flagsOf(today, user);
+  var rec = achOf(user);
+  if (ev.ok){
+    if (!flags.dayDone){
+      flags.dayDone = true;
+      rec.perfectDays[today] = true;
+      if (announce && user === me){
+        addActivity(me, "perfect_day", NAMES[me] + " " + PERFECT_PHRASE[me] + ".");
+        toast("ما شاء الله، أنجزت يومك بالكامل");
+      }
+    } else {
+      rec.perfectDays[today] = true;
+    }
+  } else if (flags.dayDone && !congratsLocked(user, today)){
+    flags.dayDone = false;
+    flags.perfectSeen = false;
+    delete rec.perfectDays[today];
+  }
+  return ev;
+}
+function categoryComplete(user, catKey){
+  var today = todayKey();
+  if (catKey === "deen"){
+    var pr = prayersOf(today, user), wd = wirdsOf(today, user);
+    var written = todayWrittenEntries(user, "deen");
+    return PRAYERS.every(function(p){ return pr[p.key]; }) &&
+      WIRDS.every(function(w){ return wd[w.key]; }) &&
+      written.every(function(e){ return e.task.done; });
+  }
+  var w = todayWrittenEntries(user, catKey);
+  var existed = shelfExistedAtStart(user, catKey);
+  var shelfFirst = firstDoneOnEntries(user, today, catKey).filter(function(e){
+    return e.origin < today && e.task.done && !e.meta.droppedDate;
+  }).length;
+  if (w.length >= 1){
+    return w.every(function(e){ return e.task.done; }) && (!existed || shelfFirst >= 1);
+  }
+  return existed && shelfEntries(user, catKey).length === 0 && shelfFirst >= 1;
+}
+function counterValue(cont, name){
+  var c = ensureCounters(cont)[name];
+  return (+c.base || 0) + Object.keys(c.ids).length;
+}
+function reconcileCounters(user){
+  var cont = continuityOf(user);
+  var counters = ensureCounters(cont);
+  var cutoff = addDaysKey(todayKey(), -90);
+  var totals = { doneTotal: 0, doneDeen: 0, doneWork: 0, doneStudy: 0 };
+  var ids = { doneTotal: {}, doneDeen: {}, doneWork: {}, doneStudy: {} };
+  allEntries(user).forEach(function(e){
+    if (!e.meta.firstDoneDate) return;
+    totals.doneTotal++;
+    var name = e.cat === "deen" ? "doneDeen" : e.cat === "work" ? "doneWork" : "doneStudy";
+    totals[name]++;
+    if (e.meta.firstDoneDate >= cutoff){
+      ids.doneTotal[e.task.id] = 1;
+      ids[name][e.task.id] = 1;
+    }
+  });
+  ["doneTotal", "doneDeen", "doneWork", "doneStudy"].forEach(function(name){
+    var c = counters[name];
+    var merged = {};
+    for (var id in c.ids) merged[id] = 1;
+    for (var id2 in ids[name]) merged[id2] = 1;
+    c.ids = merged;
+    var floor = totals[name] - Object.keys(ids[name]).length;
+    if (floor > (+c.base || 0)) c.base = floor;
+  });
+  var together = {};
+  for (var dk in state.days){
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dk)) continue;
+    var c2 = state.days[dk] && state.days[dk].challenge;
+    if (!c2 || typeof c2 !== "object") continue;
+    var mDone = c2.status && c2.status.mohamed === true || c2.counts && c2.target && c2.counts.mohamed >= c2.target;
+    var hDone = c2.status && c2.status.hager === true || c2.counts && c2.target && c2.counts.hager >= c2.target;
+    if (mDone && hDone) together[dk] = 1;
+  }
+  for (var d2 in together) counters.challengeTogether.ids[d2] = 1;
+  return cont;
+}
+function recordFirstDone(user, entry){
+  var cont = continuityOf(user);
+  var counters = ensureCounters(cont);
+  counters.doneTotal.ids[entry.task.id] = 1;
+  var name = entry.cat === "deen" ? "doneDeen" : entry.cat === "work" ? "doneWork" : "doneStudy";
+  counters[name].ids[entry.task.id] = 1;
+}
+function checkMilestones(user){
+  if (user !== me) return;
+  var cont = reconcileCounters(user);
+  var seen = cont.milestonesSeen;
+  function fire(key, text){
+    if (seen.indexOf(key) >= 0) return;
+    seen.push(key);
+    addActivity(me, "milestone", text);
+    toast(text);
+  }
+  var done = counterValue(cont, "doneTotal");
+  [10, 25, 50, 100].forEach(function(n){
+    if (done >= n) fire("done" + n, NAMES[me] + " " + gv(me, "وصل", "وصلت") + " لـ" + arNum(n) + " مهمة خلصت، ما شاء الله.");
+  });
+  var shelfDone = allEntries(user).some(function(e){ return e.origin < (e.meta.firstDoneDate || "") && e.meta.firstDoneDate; });
+  if (shelfDone) fire("firstShelf", NAMES[me] + " " + gv(me, "خلّص", "خلّصت") + " أول مهمة كانت مستنياه" + gv(me, "", "ا") + " من قبل.");
+  var pres = counterValue(cont, "presenceDays");
+  [7, 30].forEach(function(n){
+    if (pres >= n) fire("presence" + n, NAMES[me] + " " + gv(me, "حضر", "حضرت") + " " + arNum(n) + " أيام مختارة هنا.");
+  });
+  var perfectTotal = perfectStats(user).total;
+  if (perfectTotal >= 10) fire("perfect10", NAMES[me] + " " + gv(me, "كمّل", "كمّلت") + " ١٠ أيام كاملة.");
+  var today = todayKey();
+  if (achOf("mohamed").perfectDays[today] && achOf("hager").perfectDays[today]){
+    fire("bothPerfect" + today, "محمد وهاجر أنجزوا يومهم بالكامل في نفس اليوم.");
+  }
+  if (counterValue(cont, "challengeTogether") >= 7){
+    fire("challenge7", "محمد وهاجر خلّصوا ٧ تحديات ذكر مع بعض.");
+  }
+}
+function priceDeletion(user, entry, isDup){
+  var today = todayKey();
+  var age = diffDays(entry.origin, today);
+  var cont = continuityOf(user);
+  if (isDup) return { exempt: true, freeUndo: false, blockToday: false, blockTomorrow: false };
+  if (entry.origin === today){
+    var mins = (Date.now() - (+entry.task.ts || 0)) / 60000;
+    if (mins < 10) return { exempt: true, freeUndo: true, blockToday: false, blockTomorrow: false };
+    return { exempt: false, freeUndo: false, blockToday: true, blockTomorrow: false };
+  }
+  if (age >= 8){
+    var log = cont.deleteLog[today] || { exemptUsed: false, nonExempt: 0 };
+    if (!log.exemptUsed) return { exempt: true, freeUndo: false, blockToday: false, blockTomorrow: false, useExempt: true };
+    return { exempt: false, freeUndo: false, blockToday: true, blockTomorrow: false };
+  }
+  return { exempt: false, freeUndo: false, blockToday: true, blockTomorrow: true };
+}
+function applyDeletionPrice(user, entry, price){
+  var today = todayKey();
+  var cont = continuityOf(user);
+  if (!cont.deleteLog[today]) cont.deleteLog[today] = { exemptUsed: false, nonExempt: 0 };
+  var log = cont.deleteLog[today];
+  if (price.useExempt) log.exemptUsed = true;
+  if (!price.exempt){
+    log.nonExempt = (+log.nonExempt || 0) + 1;
+    if (price.blockToday) cont.blocks[today] = true;
+    var age = diffDays(entry.origin, today);
+    if (price.blockTomorrow || age <= 7 && entry.origin < today && price.blockToday && log.nonExempt >= 2){
+      cont.blocks[addDaysKey(today, 1)] = true;
+    }
+    if (log.nonExempt >= 2) cont.blocks[addDaysKey(today, 1)] = true;
+  }
+}
+function deleteEntry(entry, opts){
+  opts = opts || {};
+  var user = entry.user || me;
+  var price = priceDeletion(user, entry, !!opts.dup);
+  var pd = entry.day;
+  ensureSiblings(pd);
+  var m = entry.meta;
+  m.droppedDate = todayKey();
+  m.droppedTs = Date.now();
+  m.restoreUntil = addDaysKey(todayKey(), 30);
+  m.text = entry.task.text;
+  m.cat = entry.cat;
+  m.droppedKind = opts.dup ? "dup" : "user";
+  m.rev = (+m.rev || 1) + 1;
+  m.updatedTs = Date.now();
+  pd.deletedIds[entry.task.id] = Date.now();
+  var arr = pd[entry.cat];
+  for (var i = 0; i < arr.length; i++) if (arr[i].id === entry.task.id){ arr.splice(i, 1); break; }
+  applyDeletionPrice(user, entry, price);
+  if (price.freeUndo){
+    lastDeletedUndo = { id: entry.task.id, origin: entry.origin, cat: entry.cat, until: Date.now() + 8000 };
+    setTimeout(function(){ if (lastDeletedUndo && Date.now() >= lastDeletedUndo.until){ lastDeletedUndo = null; if (me) renderAll(); } }, 8200);
+  }
+  return price;
+}
+function droppedEntries(user){
+  var out = [];
+  var keys = Object.keys(state.days).filter(function(k){ return /^\d{4}-\d{2}-\d{2}$/.test(k); }).sort();
+  keys.forEach(function(origin){
+    var pd = state.days[origin] && state.days[origin][user];
+    if (!pd || !pd.taskMeta) return;
+    for (var id in pd.taskMeta){
+      var m = pd.taskMeta[id];
+      if (m && m.droppedDate && m.text && (!m.restoreUntil || m.restoreUntil >= todayKey())){
+        out.push({ origin: origin, cat: m.cat || "work", id: id, meta: m, day: pd, user: user });
+      }
+    }
+  });
+  return out.sort(function(a, b){ return (+b.meta.droppedTs || 0) - (+a.meta.droppedTs || 0); });
+}
+function restoreDropped(user, id){
+  var list = droppedEntries(user);
+  for (var i = 0; i < list.length; i++){
+    if (list[i].id !== id) continue;
+    var d = list[i], pd = d.day, m = d.meta;
+    ensureSiblings(pd);
+    if (!Array.isArray(pd[d.cat])) pd[d.cat] = [];
+    var exists = pd[d.cat].some(function(t){ return t.id === id; });
+    if (!exists) pd[d.cat].push({ id: id, text: m.text, done: !!m.doneDate && m.doneDate <= todayKey() && !!m.firstDoneDate, ts: m.droppedTs || Date.now() });
+    m.droppedDate = null; m.droppedTs = 0; m.restoreUntil = null; m.droppedKind = null;
+    m.rev = (+m.rev || 1) + 1; m.updatedTs = Date.now();
+    delete pd.deletedIds[id];
+    return true;
+  }
+  return false;
+}
+function pruneMine(){
+  if (!me) return;
+  var cutoff = addDaysKey(todayKey(), -90);
+  var cont = reconcileCounters(me);
+  var counters = ensureCounters(cont);
+  var keys = Object.keys(state.days).filter(function(k){ return /^\d{4}-\d{2}-\d{2}$/.test(k); });
+  keys.forEach(function(origin){
+    var pd = state.days[origin] && state.days[origin][me];
+    if (!pd) return;
+    ensureSiblings(pd);
+    CATS.forEach(function(c){
+      if (!Array.isArray(pd[c.key])) return;
+      pd[c.key] = pd[c.key].filter(function(t){
+        var m = pd.taskMeta[t.id];
+        if (t.done && m && m.doneDate && m.doneDate < cutoff){
+          if (m.firstDoneDate && counters.doneTotal.ids[t.id]){
+            delete counters.doneTotal.ids[t.id];
+            counters.doneTotal.base = (+counters.doneTotal.base || 0) + 1;
+            var name = c.key === "deen" ? "doneDeen" : c.key === "work" ? "doneWork" : "doneStudy";
+            if (counters[name].ids[t.id]){ delete counters[name].ids[t.id]; counters[name].base = (+counters[name].base || 0) + 1; }
+          }
+          delete pd.taskMeta[t.id];
+          return false;
+        }
+        return true;
+      });
+    });
+    for (var id in pd.taskMeta){
+      var m2 = pd.taskMeta[id];
+      if (m2 && m2.droppedDate && m2.restoreUntil && m2.restoreUntil < todayKey()){
+        m2.text = null;
+      }
+    }
+    for (var did in pd.deletedIds){
+      if (+pd.deletedIds[did] && +pd.deletedIds[did] < Date.now() - 90 * 86400000) delete pd.deletedIds[did];
+    }
+  });
+}
+function dupGroups(user){
+  var map = {};
+  openEntries(user).forEach(function(e){
+    var norm = String(e.task.text || "").trim().replace(/\s+/g, " ").replace(/[.!؟?،,؛:]+$/g, "").trim();
+    var key = e.cat + "|" + norm;
+    if (!map[key]) map[key] = [];
+    map[key].push(e);
+  });
+  var cont = continuityOf(user);
+  var groups = [];
+  for (var k in map){
+    if (map[k].length < 2) continue;
+    var sig = map[k].map(function(e){ return e.task.id; }).sort().join(",");
+    if (cont.dupDismissed.indexOf(sig) >= 0) continue;
+    groups.push({ sig: sig, entries: map[k].sort(function(a, b){ return a.origin < b.origin ? -1 : 1; }) });
+  }
+  return groups;
+}
+function bravoToday(fromUser){
+  return (Array.isArray(state.activity) ? state.activity : []).some(function(a){
+    return a && a.kind === "bravo" && a.by === fromUser && a.date === todayKey();
+  });
+}
+function sendBravo(){
+  if (bravoToday(me)){ toast("برافو النهاردة وصلت خلاص"); return; }
+  state.activity.push({ id: uid(), by: me, kind: "bravo", date: todayKey(),
+    text: NAMES[me] + " " + gv(me, "قال", "قالت") + " برافو لـ" + NAMES[other] + ".", ts: Date.now() });
+  if (state.activity.length > 300) state.activity = state.activity.slice(state.activity.length - 300);
+  toast("وصلت برافو لـ" + NAMES[other]);
+  scheduleSave();
+  renderAll();
+}
+function openCount(user, cat){ return openEntries(user, cat).length + tomorrowEntries(user, cat).length; }
+/* ============ C03 rendering ============ */
+function catTitle(catKey){
+  for (var i = 0; i < CATS.length; i++) if (CATS[i].key === catKey) return CATS[i].title;
+  return catKey;
+}
+function taskRowHTML(entry, editable, context){
+  var t = entry.task, m = entry.meta;
+  var chips = "";
+  if (context === "shelf") chips += '<span class="agechip">' + ageChipText(entry.origin) + '</span>';
+  if (context === "today" && entry.origin < todayKey() && t.done){
+    chips += '<span class="agechip">' + gv(entry.user, "خلصتها", "خلصتيها") + " النهاردة، وكانت " + ageChipText(entry.origin) + '</span>';
+  }
+  if (context === "today" && m.plannedFrom && m.plannedFrom === addDaysKey(todayKey(), -1)){
+    chips += '<span class="agechip">' + gv(entry.user, "كتبتها", "كتبتيها") + " إمبارح بالليل</span>";
+  }
+  if (context === "tomorrow") chips += '<span class="agechip">لبكرة</span>';
+  var h = '<li class="task' + (t.done ? " done" : "") + (context === "shelf" ? " shelf-task" : "") + '">';
+  if (editable && context !== "tomorrow"){
+    h += '<button type="button" class="check" data-act="toggle" data-cat="' + entry.cat + '" data-id="' + esc(t.id) + '" data-origin="' + entry.origin + '" aria-label="إنجاز">' + ICONS.check + '</button>';
+  } else {
+    h += '<span class="check" style="pointer-events:none">' + ICONS.check + '</span>';
+  }
+  h += '<span class="txt">' + esc(t.text) + (chips ? '<span class="chips">' + chips + '</span>' : '') + '</span>';
+  if (editable) h += '<button type="button" class="del" data-act="del" data-cat="' + entry.cat + '" data-id="' + esc(t.id) + '" data-origin="' + entry.origin + '" aria-label="حذف">' + ICONS.trash + '</button>';
+  h += '</li>';
+  return h;
+}
+function shelfDefaultOpen(user){
+  var cont = continuityOf(user);
+  if (!cont.welcomeSeen) return true;
+  if (new Date().getDay() === 6) return true;
+  if (cont.lastSeenDate && diffDays(cont.lastSeenDate, todayKey()) >= 3) return true;
+  return false;
+}
+function shelfBlockHTML(user, cat, editable){
+  var shelf = shelfEntries(user, cat.key);
+  if (!shelf.length) return "";
+  var key = user + "_" + cat.key;
+  var expanded = shelfExpanded[key];
+  if (typeof expanded === "undefined") expanded = shelfDefaultOpen(user) || shelf.length <= 5;
+  var shown = expanded ? shelf : shelf.slice(0, 5);
+  var h = '<div class="shelf"><div class="shelf-head"><span>' + gv(user, "لسه معاك", "لسه معاكي") + " " + arNum(shelf.length) + '</span></div>';
+  h += '<ul class="tasks shelf-tasks">' + shown.map(function(e){ return taskRowHTML(e, editable, "shelf"); }).join("") + '</ul>';
+  if (shelf.length > 5){
+    if (!expanded){
+      h += '<button type="button" class="shelf-toggle" data-shelf-toggle="' + key + '">' +
+        gv(me, "شوف", "شوفي") + " الكل: " + arNum(shelf.length) + " مهام، أقدمها " + ageChipText(shelf[0].origin) + '</button>';
+    } else {
+      h += '<button type="button" class="shelf-toggle" data-shelf-toggle="' + key + '">طي الرف</button>';
+    }
+  }
+  h += '</div>';
+  return h;
+}
+function addFormHTML(cat){
+  return '<form class="addrow" data-add="' + cat.key + '"><input type="text" placeholder="مهمة جديدة في ' + cat.title + '..." maxlength="140" autocomplete="off"><button class="addbtn" type="submit">' + gv(me, "ضيف", "ضيفي") + '</button></form>';
+}
+function sectionHTML(user, cat, editable, opts){
+  opts = opts || {};
+  var today = todayKey();
+  var todayList = todayShelfEntries(user, cat.key);
+  var shelf = shelfEntries(user, cat.key);
+  var tomorrow = editable ? tomorrowEntries(user, cat.key) : [];
+  var doneToday = todayList.filter(function(e){ return e.task.done; }).length;
+  var p;
+  if (cat.key === "deen"){
+    var pr = prayersOf(today, user), wd = wirdsOf(today, user);
+    var fixedDone = PRAYERS.filter(function(x){ return pr[x.key]; }).length + WIRDS.filter(function(x){ return wd[x.key]; }).length;
+    var written = todayWrittenEntries(user, "deen");
+    var writtenDone = written.filter(function(e){ return e.task.done; }).length;
+    p = { total: 8 + written.length, done: fixedDone + writtenDone };
+    p.pct = p.total ? Math.round(p.done * 100 / p.total) : 0;
+  } else {
+    var written2 = todayWrittenEntries(user, cat.key);
+    p = { total: written2.length, done: written2.filter(function(e){ return e.task.done; }).length };
+    p.pct = p.total ? Math.round(p.done * 100 / p.total) : 0;
+  }
+  var h = '<div class="section ' + cat.cls + ' rise">';
+  h += '<div class="head"><h3 class="title"><span class="ic">' + ICONS[cat.key] + '</span>' + cat.title + '</h3>';
+  h += '<span class="count">النهاردة ' + arNum(p.done) + " من " + arNum(p.total) +
+    (shelf.length ? " · " + gv(user, "لسه معاك", "لسه معاكي") + " " + arNum(shelf.length) : "") + '</span></div>';
+  if (cat.key === "deen"){
+    h += '<p class="verse">' + DEEN_VERSE + '</p><p class="verse-src">' + DEEN_VERSE_SRC + '</p>';
+    if (!opts.skipExtras){ h += challengeHTML(user, editable); h += fixedBlocksHTML(user, editable); }
+    h += '<p class="deen-note">' + gv(user,
+      "الصلوات والورد بيبدأوا من جديد كل يوم، ومهام الدين اللي بتكتبها بتفضل معاك لحد ما تخلصها.",
+      "الصلوات والورد بيبدأوا من جديد كل يوم، ومهام الدين اللي بتكتبيها بتفضل معاكي لحد ما تخلصيها.") + '</p>';
+  }
+  h += '<div class="pbar"><i style="width:' + p.pct + '%"></i></div>';
+  h += '<p class="shelf-label">النهاردة</p>';
+  if (todayList.length){
+    h += '<ul class="tasks">' + todayList.map(function(e){ return taskRowHTML(e, editable, "today"); }).join("") + '</ul>';
+  } else {
+    h += '<p class="empty">' + (editable
+      ? gv(user, "لسه مفيش مهام النهاردة هنا. ضيف أول مهمة وابدأ يومك.", "لسه مفيش مهام النهاردة هنا. ضيفي أول مهمة وابدأي يومك.")
+      : "لسه مفيش مهام مكتوبة هنا النهاردة.") + '</p>';
+  }
+  if (editable) h += addFormHTML(cat);
+  h += shelfBlockHTML(user, cat, editable);
+  if (tomorrow.length){
+    h += '<div class="shelf tomorrow-shelf"><div class="shelf-head"><span>لبكرة</span></div>';
+    h += '<ul class="tasks shelf-tasks">' + tomorrow.map(function(e){ return taskRowHTML(e, true, "tomorrow"); }).join("") + '</ul></div>';
+  }
+  if (cat.key === "deen" && editable) h += '<button type="button" class="deen-open" data-open-deen>افتح صفحة الدين</button>';
+  h += '</div>';
+  return h;
+}
+function dayProgress(user, key){
+  var done = doneOnEntries(user, key).length;
+  var written = todayWrittenEntries(user).length;
+  var pr = prayersOf(key, user), wd = wirdsOf(key, user);
+  var fixedDone = PRAYERS.filter(function(x){ return pr[x.key]; }).length + WIRDS.filter(function(x){ return wd[x.key]; }).length;
+  var total = written + 8;
+  var d = Math.min(total, done + fixedDone);
+  return { total: total, done: d, pct: total ? Math.round(d * 100 / total) : 0 };
+}
+function weekKeys(){
+  var today = todayKey();
+  var dow = keyToDate(today).getDay();
+  var satOffset = (dow + 1) % 7;
+  var sat = addDaysKey(today, -satOffset);
+  var out = [];
+  for (var i = 0; i < 7; i++) out.push(addDaysKey(sat, i));
+  return out;
+}
+function weekStripHTML(){
+  var keys = weekKeys();
+  var names = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
+  function row(user){
+    var h = '<div class="week-row"><span class="week-name">' + NAMES[user] + '</span><span class="week-dots">';
+    keys.forEach(function(k, i){
+      var perfect = achOf(user).perfectDays[k] === true;
+      var active = doneOnEntries(user, k).length > 0;
+      var cls = perfect ? "wdot perfect" : active ? "wdot active" : "wdot";
+      h += '<button type="button" class="' + cls + '" data-history-day="' + k + '" aria-label="' + names[i] + '"></button>';
+    });
+    return h + '</span></div>';
+  }
+  return '<div class="week-card rise"><div class="week-head"><span>أسبوعنا</span>' +
+    '<button type="button" class="mini-btn" data-open-history>أيام فاتت</button></div>' + row(me) + row(other) + '</div>';
+}
+function stripHTML(user){
+  var st = perfectStats(user);
+  var cont = reconcileCounters(user);
+  return '<div class="ach-strip rise"><span class="ic">' + ICONS.star + '</span>'
+    + '<span>أيام كاملة: <b>' + arNum(st.total) + '</b></span><span class="sep"></span>'
+    + '<span>سلسلة: <b>' + arNum(st.streak) + '</b></span><span class="sep"></span>'
+    + '<span>مهام خلصت: <b>' + arNum(counterValue(cont, "doneTotal")) + '</b></span></div>';
+}
+function oldestShelfText(user){
+  var shelf = shelfEntries(user);
+  if (!shelf.length) return "";
+  var oldest = shelf[0];
+  return "ولسه أقدم حاجة مستنياك" + gv(user, "", "ي") + " " + ageChipText(oldest.origin) + " في " + catTitle(oldest.cat);
+}
+function homeCardsHTML(){
+  var today = todayKey();
+  var h = "";
+  var cont = continuityOf(me);
+  var shelf = shelfEntries(me);
+  /* Welcome back / first open rescue */
+  if (!cont.welcomeSeen && shelf.length){
+    var origins = {};
+    shelf.forEach(function(e){ origins[e.origin] = 1; });
+    var originList = Object.keys(origins).sort().map(fmtOrigin).join(" و");
+    h += '<div class="welcome-card rise ' + me + '"><h3>رجعنا لقينا مهامك يا ' + NAMES[me] + '</h3>'
+      + '<p>' + arNum(shelf.length) + " مهام من " + originList + " كانوا مستنيينك" + gv(me, "", "ي") +
+      "، وما اتمسحش حاجة. من هنا ورايح أي مهمة بتكتبها" + gv(me, "", "ي") +
+      " بتفضل معاك" + gv(me, "", "ي") + " لحد ما تخلصها" + gv(me, "", "ي") + " أو تشيلها" + gv(me, "", "ي") + " بنفسك.</p>"
+      + '<div class="btn-row"><button type="button" class="btn btn-brass" data-welcome-see>' + gv(me, "شوفهم", "شوفيهم") + '</button>'
+      + '<button type="button" class="btn btn-ghost" data-welcome-start>' + gv(me, "ابدأ يومك", "ابدأي يومك") + '</button></div></div>';
+  } else if (cont.welcomeSeen && cont.lastSeenDate && diffDays(cont.lastSeenDate, today) >= 3 && cont.absenceShownDate !== today){
+    h += '<div class="welcome-card rise ' + me + '"><h3>' + gv(me, "وحشتنا", "وحشتينا") + ' يا ' + NAMES[me] + '</h3>'
+      + '<p>' + gv(me, "يومك لسه زي ما سيبته، ومهامك مستنياك في مكانها.", "يومك لسه زي ما سيبتيه، ومهامك مستنياكي في مكانها.") + '</p>'
+      + '<div class="btn-row"><button type="button" class="btn btn-brass" data-absence-ok>تمام</button></div></div>';
+  }
+  /* Day strip */
+  var doneToday = doneOnEntries(me, today).length;
+  var pr = prayersOf(today, me);
+  var prayersDone = PRAYERS.filter(function(x){ return pr[x.key]; }).length;
+  var nx = prayerTimes ? nextPrayer(prayerTimes, new Date()) : null;
+  h += '<div class="day-strip rise"><span>خلص النهاردة <b>' + arNum(doneToday) + '</b></span><span class="sep"></span>'
+    + '<span>' + gv(me, "لسه مستنيك", "لسه مستنياكي") + ' <b>' + arNum(shelf.length) + '</b></span><span class="sep"></span>'
+    + '<span>الصلوات <b>' + arNum(prayersDone) + " من ٥</b></span>"
+    + (nx ? '<span class="next-prayer">الصلاة الجاية: ' + nx.name + " " + fmtClock(nx.time) + '</span>' : '')
+    + '</div>';
+  /* Continuity line + first step */
+  var yesterdayDone = doneOnEntries(me, addDaysKey(today, -1)).length;
+  if (yesterdayDone > 0){
+    h += '<p class="cont-line">إمبارح خلصت ' + arNum(yesterdayDone) + " مهام، والنهاردة يوم بيكمّل يوم.</p>";
+  }
+  var ev = evaluatePerfect(me);
+  if (ev.shelfExisted && ev.needShelf > 0 && doneToday > 0){
+    h += '<p class="cont-line">عشان اليوم يبقى كامل، الرف محتاج يصغر لسه ' + arNum(ev.needShelf) + ".</p>";
+  }
+  if (doneToday === 0){
+    var first = shelf.length ? shelf[0] : todayWrittenEntries(me).filter(function(e){ return !e.task.done; })[0];
+    if (first){
+      h += '<div class="first-step rise"><span class="fs-label">أول خطوة</span><p>' + esc(first.task.text) +
+        (first.origin < today ? ' <span class="agechip">' + ageChipText(first.origin) + '</span>' : '') + '</p></div>';
+    }
+  }
+  /* Presence */
+  var myPresence = presenceChosenDate(me) === today;
+  var otherPresence = presenceChosenDate(other) === today;
+  h += '<div class="presence-row rise">';
+  if (otherPresence) h += '<span class="presence-on">' + NAMES[other] + " هنا النهاردة</span>";
+  if (!myPresence) h += '<button type="button" class="mini-btn" data-presence>أنا هنا النهاردة</button>';
+  else h += '<span class="presence-on">انت هنا النهاردة</span>';
+  h += '</div>';
+  /* Duplicate review */
+  dupGroups(me).forEach(function(g){
+    h += '<div class="dup-card rise"><h3>مهام شبه بعضها</h3><p>لقينا مهمة مكتوبة ' + arNum(g.entries.length) +
+      " مرات بنفس النص في " + catTitle(g.entries[0].cat) + ": «" + esc(g.entries[0].task.text) + "». تحب" + gv(me, "", "ي") + " تخلي أنهي؟</p>"
+      + '<div class="btn-row"><button type="button" class="btn btn-petrol" data-dup-keep="newest" data-dup-sig="' + esc(g.sig) + '">خلي الأحدث</button>'
+      + '<button type="button" class="btn btn-ghost" data-dup-keep="oldest" data-dup-sig="' + esc(g.sig) + '">خلي الأقدم</button>'
+      + '<button type="button" class="btn btn-ghost" data-dup-keep="all" data-dup-sig="' + esc(g.sig) + '">خلي الاتنين</button></div></div>';
+  });
+  /* Undo delete */
+  if (lastDeletedUndo && Date.now() < lastDeletedUndo.until){
+    h += '<div class="undo-card rise"><p>اتشالت المهمة.</p><button type="button" class="btn btn-brass" data-undo-delete>تراجع</button></div>';
+  }
+  /* Perfect day card */
+  var flags = flagsOf(today, me);
+  if (flags.dayDone && !flags.perfectSeen){
+    var dateStr = "";
+    try { dateStr = new Intl.DateTimeFormat("ar-EG", { weekday: "long", day: "numeric", month: "long" }).format(new Date()); } catch(e){}
+    var remain = shelfEntries(me).length;
+    h += '<div class="ach-card rise"><div class="medal">' + ICONS.medal + '</div>'
+      + '<h3>أنجزت يومك بالكامل</h3>'
+      + '<p>خلصت ' + arNum(doneToday) + " مهام النهاردة، " + esc(dateStr) + ". الإنجاز اتسجل في أيامك الكاملة." +
+      (remain ? " ولسه مستنياك" + gv(me, "", "ي") + " " + arNum(remain) + " مهام من قبل، " + oldestShelfText(me) + "." : " والرف فاضي، ما شاء الله.") + '</p>'
+      + '<button type="button" class="btn btn-brass" data-ach-ok>تمام</button></div>';
+  }
+  /* Bravo received */
+  var bravoSeenId = "";
+  try { bravoSeenId = localStorage.getItem("mhd_bravo_seen_" + me) || ""; } catch(e){}
+  var bravo = (Array.isArray(state.activity) ? state.activity : []).filter(function(a){
+    return a && a.kind === "bravo" && a.by === other && a.date === today;
+  }).slice(-1)[0];
+  if (bravo && bravo.id !== bravoSeenId){
+    h += '<div class="ach-note received rise"><span class="ic">' + ICONS.star + '</span>'
+      + '<p><strong>' + NAMES[other] + ' ' + gv(other, "قال", "قالت") + ' برافو</strong> على يومك النهاردة.</p>'
+      + '<button type="button" class="btn btn-ghost" data-bravo-dismiss="' + esc(bravo.id) + '">تمام</button></div>';
+  }
+  var unseen = achOf(me).congrats.filter(function(c){ return c.from === other && c.date === today && !c.seen && String(c.id).indexOf("bravo_") !== 0; });
+  if (unseen.length){
+    h += '<div class="ach-note received rise"><span class="ic">' + ICONS.medal + '</span>'
+      + '<p><strong>وصلك مبروك من ' + NAMES[other] + '</strong> على إنجاز يومك بالكامل.</p>'
+      + '<button type="button" class="btn btn-ghost" data-congrats-dismiss>تمام</button></div>';
+  }
+  if (achOf(other).perfectDays[today] === true){
+    var sent = achOf(other).congrats.some(function(c){ return c.from === me && c.date === today && String(c.id).indexOf("bravo_") !== 0; });
+    var otherRemain = shelfEntries(other).length;
+    h += '<div class="ach-note partner rise"><span class="ic">' + ICONS.medal + '</span>'
+      + '<p><strong>' + NAMES[other] + ' ' + PERFECT_PHRASE[other] + '</strong> النهاردة.' +
+      (otherRemain ? " ولسه مستنياه" + gv(other, "", "ا") + " " + arNum(otherRemain) + " مهام من قبل." : "") +
+      ' كلمة حلوة منك هتكمل ' + JOY_POSS[other] + '.</p>';
+    if (sent) h += '<button type="button" class="btn btn-ghost" disabled>اتبعتت المباركة</button>';
+    else h += '<button type="button" class="btn btn-brass" data-congrats-send>ابعت مبروك</button>';
+    h += '</div>';
+  }
+  h += weekStripHTML();
+  h += dayCloseHTML();
+  return h;
+}
+function isAfterIsha(){
+  var now = new Date();
+  if (prayerTimes && prayerTimes.Isha){
+    return now >= timeOnDate(now, prayerTimes.Isha);
+  }
+  return now.getHours() >= 21;
+}
+function dayCloseHTML(){
+  var today = todayKey();
+  var cont = continuityOf(me);
+  if (!isAfterIsha()) return "";
+  if (cont.dayCloseSeenDate === today) return "";
+  var isFriday = new Date().getDay() === 5;
+  var doneToday = doneOnEntries(me, today).length;
+  var pr = prayersOf(today, me), wd = wirdsOf(today, me);
+  var prayersDone = PRAYERS.filter(function(x){ return pr[x.key]; }).length;
+  var wirdsDone = WIRDS.filter(function(x){ return wd[x.key]; }).length;
+  var shelf = shelfEntries(me);
+  var tomorrowCount = tomorrowEntries(me).length;
+  var h = '<div class="close-card rise"><h3>' + (isFriday ? "قفل الأسبوع" : "قفل اليوم") + '</h3>';
+  if (isFriday){
+    var keys = weekKeys();
+    var myWeek = keys.reduce(function(s, k){ return s + doneOnEntries(me, k).length; }, 0);
+    var otherWeek = keys.reduce(function(s, k){ return s + doneOnEntries(other, k).length; }, 0);
+    var perfectWeek = keys.filter(function(k){ return achOf(me).perfectDays[k] || achOf(other).perfectDays[k]; }).length;
+    h += '<p>الأسبوع ده خلصت ' + arNum(myWeek) + " مهام، و" + NAMES[other] + " " + gv(other, "خلّص", "خلّصت") + " " + arNum(otherWeek) +
+      ". أيام كاملة في الأسبوع: " + arNum(perfectWeek) + ". الرف دلوقتي فيه " + arNum(shelf.length) + " مهام مستنية.</p>";
+  } else {
+    h += '<p>خلصت النهاردة ' + arNum(doneToday) + " مهام، الصلوات " + arNum(prayersDone) + " من ٥، والورد " + arNum(wirdsDone) + " من ٣." +
+      (shelf.length ? " اللي لسه مستني هيستنى بكرة في مكانه، ما اتمسحش حاجة." : " والرف فاضي، نوم هادي.") + '</p>';
+  }
+  if (cont.blocks && cont.blocks[addDaysKey(today, 1)]){
+    h += '<p class="close-note">تنبيه صغير: حذف النهاردة هيأثر على يوم كامل بكرة، والقاعدة كانت مكتوبة من الأول.</p>';
+  }
+  if (tomorrowCount < 3){
+    h += '<form class="tomorrow-form" data-tomorrow-form>'
+      + '<input type="text" name="tmText" maxlength="140" autocomplete="off" placeholder="أول مهمة لبكرة (اختياري)">'
+      + '<select name="tmCat"><option value="deen">الدين</option><option value="work">الشغل</option><option value="study" selected>المذاكرة</option></select>'
+      + '<button type="submit" class="btn btn-brass">' + gv(me, "اكتبها لبكرة", "اكتبيها لبكرة") + '</button></form>'
+      + '<p class="close-note">تقدر' + gv(me, "", "ي") + " تكتب" + gv(me, "", "ي") + " لحد ٣ مهام لبكرة، وبتظهر عندك انت بس الليلة.</p>";
+  } else {
+    h += '<p class="close-note">كتبت ٣ مهام لبكرة، كفاية كده الليلة.</p>';
+  }
+  h += '<button type="button" class="btn btn-ghost" data-day-close-ok>تمام، تصبح على خير</button></div>';
+  return h;
+}
+function encouragementChipsHTML(){
+  var chips = [
+    "برافو عليك" + gv(other, "", "ي") + "، كمّل" + gv(other, "", "ي") + " كده",
+    "أنا " + gv(me, "فخور", "فخورة") + " بيك" + gv(other, "", "ي"),
+    "خطوة خطوة وهنوصل",
+    "يومك بيكمّل يومي"
+  ];
+  return chips.map(function(t){
+    return '<button type="button" class="enc-chip" data-enc-chip="' + esc(t) + '">' + esc(t) + '</button>';
+  }).join("");
+}
+function renderOtherExtras(){
+  var box = $("otherExtras");
+  if (!box) return;
+  var today = todayKey();
+  var shelf = shelfEntries(other);
+  var doneToday = doneOnEntries(other, today).length;
+  var h = '<div class="day-strip rise"><span>خلص النهاردة <b>' + arNum(doneToday) + '</b></span><span class="sep"></span>'
+    + '<span>لسه مستنياه' + gv(other, "", "ا") + ' <b>' + arNum(shelf.length) + '</b></span>'
+    + (presenceChosenDate(other) === today ? '<span class="presence-on">' + NAMES[other] + " هنا النهاردة</span>" : "")
+    + '</div>';
+  h += '<div class="btn-row rise"><button type="button" class="btn btn-brass" data-bravo' + (bravoToday(me) ? " disabled" : "") + '>' +
+    (bravoToday(me) ? "برافو وصلت النهاردة" : "برافو") + '</button></div>';
+  h += '<div class="enc-row rise">' + encouragementChipsHTML() + '</div>';
+  box.innerHTML = h;
+}
+function renderHistory(){
+  var box = $("historyBody");
+  if (!box) return;
+  var user = historyUser || me;
+  var cont = reconcileCounters(user);
+  var st = perfectStats(user);
+  var h = '<div class="btn-row"><button type="button" class="btn ' + (user === "mohamed" ? "btn-petrol" : "btn-ghost") + '" data-history-user="mohamed">محمد</button>'
+    + '<button type="button" class="btn ' + (user === "hager" ? "btn-brass" : "btn-ghost") + '" data-history-user="hager">هاجر</button></div>';
+  h += '<div class="counters-card rise"><p>كل المهام اللي خلصت: <b>' + arNum(counterValue(cont, "doneTotal")) + '</b></p>'
+    + '<p>الدين ' + arNum(counterValue(cont, "doneDeen")) + " · الشغل " + arNum(counterValue(cont, "doneWork")) + " · المذاكرة " + arNum(counterValue(cont, "doneStudy")) + '</p>'
+    + '<p>أيام كاملة: <b>' + arNum(st.total) + '</b> · أطول سلسلة: <b>' + arNum(st.streak) + '</b></p>'
+    + '<p>أيام حضور مختارة: <b>' + arNum(counterValue(cont, "presenceDays")) + '</b> · تحديات ذكر خلصت مع بعض: <b>' + arNum(counterValue(cont, "challengeTogether")) + '</b></p></div>';
+  h += weekStripHTML();
+  var dates = {};
+  allEntries(user).forEach(function(e){ if (e.meta.doneDate && e.task.done) dates[e.meta.doneDate] = 1; });
+  Object.keys(achOf(user).perfectDays).forEach(function(k){ dates[k] = 1; });
+  var sorted = Object.keys(dates).sort().reverse();
+  if (!sorted.length) h += '<div class="chat-empty">لسه مفيش أيام فاتت متسجلة.<br>أول مهمة تخلص هتظهر هنا.</div>';
+  sorted.forEach(function(k){
+    var done = doneOnEntries(user, k);
+    var perfect = achOf(user).perfectDays[k] === true;
+    var label = "";
+    try { label = new Intl.DateTimeFormat("ar-EG", { weekday: "long", day: "numeric", month: "long" }).format(keyToDate(k)); } catch(e){ label = k; }
+    h += '<div class="history-day rise" id="hist-' + k + '"><div class="history-head"><span>' + label + '</span>' +
+      (perfect ? '<span class="agechip gold">يوم كامل</span>' : '') + '</div>';
+    if (done.length){
+      h += '<ul class="tasks">' + done.map(function(e){
+        return '<li class="task done"><span class="check" style="pointer-events:none">' + ICONS.check + '</span><span class="txt">' + esc(e.task.text) +
+          '<span class="chips"><span class="agechip">' + catTitle(e.cat) + (e.origin !== k ? " · أصلها " + fmtOrigin(e.origin) : "") + '</span></span></span></li>';
+      }).join("") + '</ul>';
+    } else {
+      h += '<p class="empty">يوم كامل متسجل.</p>';
+    }
+    var ch = state.days[k] && state.days[k].challenge;
+    if (ch && ch.text){
+      var both = (ch.status && ch.status.mohamed === true || ch.counts && ch.counts.mohamed >= ch.target) &&
+                 (ch.status && ch.status.hager === true || ch.counts && ch.counts.hager >= ch.target);
+      if (both) h += '<p class="cont-line">تحدي الذكر خلص مع بعض: ' + esc(ch.text) + '</p>';
+    }
+    h += '</div>';
+  });
+  box.innerHTML = h;
+}
+function renderSettingsExtras(){
+  var rc = $("restoreCard");
+  if (rc){
+    var dropped = droppedEntries(me);
+    var h = '<h3>' + gv(me, "مهام شلتها، تقدر ترجعها", "مهام شلتيها، تقدري ترجعيها") + '</h3>';
+    if (!dropped.length) h += '<p>مفيش مهام محذوفة مستنية الاسترجاع. أي مهمة تشيلها بتفضل هنا ٣٠ يوم.</p>';
+    else {
+      h += '<ul class="tasks">' + dropped.map(function(d){
+        return '<li class="task"><span class="txt">' + esc(d.meta.text) +
+          '<span class="chips"><span class="agechip">' + catTitle(d.cat) + " · أصلها " + fmtOrigin(d.origin) + '</span></span></span>' +
+          '<button type="button" class="mini-btn" data-restore="' + esc(d.id) + '">رجّعها</button></li>';
+      }).join("") + '</ul>';
+    }
+    rc.innerHTML = h;
+  }
+  var cc = $("countersCard");
+  if (cc){
+    var cont = reconcileCounters(me);
+    var st = perfectStats(me);
+    cc.innerHTML = '<h3>إنجازك المتراكم</h3>'
+      + '<p>مهام خلصت: <strong>' + arNum(counterValue(cont, "doneTotal")) + '</strong> · أيام كاملة: <strong>' + arNum(st.total) + '</strong> · أطول سلسلة: <strong>' + arNum(st.streak) + '</strong></p>'
+      + '<p>أيام حضور مختارة: <strong>' + arNum(counterValue(cont, "presenceDays")) + '</strong> · تحديات ذكر مع بعض: <strong>' + arNum(counterValue(cont, "challengeTogether")) + '</strong></p>'
+      + '<p class="rule-line">' + gv(me,
+        "اليوم الكامل: تخلص ٣ مهام لأول مرة على الأقل، وكل اللي كتبته النهاردة يخلص، ولو فيه مهام مستنياك من قبل، الرف يصغر النهاردة.",
+        "اليوم الكامل: تخلصي ٣ مهام لأول مرة على الأقل، وكل اللي كتبتيه النهاردة يخلص، ولو فيه مهام مستنياكي من قبل، الرف يصغر النهاردة.") + '</p>';
+  }
+}
+function renderAll(){
+  if (!me) return;
+  migrateState();
+  renderHeader();
+  $("mySections").innerHTML = CATS.map(function(c){ return sectionHTML(me, c, true); }).join("");
+  $("homeCards").innerHTML = homeCardsHTML();
+  $("myStrip").innerHTML = stripHTML(me);
+  var op = dayProgress(other, todayKey());
+  var otherShelf = shelfEntries(other).length;
+  var otherDone = doneOnEntries(other, todayKey()).length;
+  $("otherBar").style.width = op.pct + "%";
+  $("otherCount").textContent = "خلص النهاردة " + arNum(otherDone) + " · لسه مستنياه" + gv(other, "", "ا") + " " + arNum(otherShelf);
+  $("otherPct").textContent = arNum(op.pct) + "٪";
+  $("otherSections").innerHTML = CATS.map(function(c){ return sectionHTML(other, c, false); }).join("");
+  $("otherStrip").innerHTML = stripHTML(other);
+  renderOtherExtras();
+  var chips = $("chatChips");
+  if (chips) chips.innerHTML = encouragementChipsHTML();
+  var nudgeBtn = $("nudgeBtn");
+  if (nudgeBtn){
+    var lastNudge = 0;
+    (Array.isArray(state.nudges) ? state.nudges : []).forEach(function(n){ if (n && n.from === me && +n.ts > lastNudge) lastNudge = +n.ts; });
+    var cooling = Date.now() - lastNudge < 6 * 3600000;
+    nudgeBtn.disabled = cooling;
+    nudgeBtn.textContent = cooling ? "النبضة وصلت" : "نبّه " + NAMES[other];
+  }
+  renderDeenPage();
+  renderChat();
+  renderActivity();
+  renderSettingsExtras();
+  if (currentView === "history") renderHistory();
+  updateBadges();
+}
+/* ============ C03 actions ============ */
+function checkCompletions(catKey){
+  var today = todayKey();
+  var flags = flagsOf(today, me);
+  if (catKey && !flags.catDone[catKey] && categoryComplete(me, catKey)){
+    flags.catDone[catKey] = true;
+    addActivity(me, "cat_done", NAMES[me] + " " + gv(me, "أنجز", "أنجزت") + " قسم " + catTitle(catKey) + " بالكامل.");
+    toast("أحسنت يا " + NAMES[me] + "، أنجزت قسم " + catTitle(catKey) + " بالكامل");
+    if (catKey === "deen" && shelfEntries(me, "deen").length === 0 && firstDoneOnEntries(me, today, "deen").some(function(e){ return e.origin < today; })){
+      toast("وآخر مهمة دين كانت مستنياك" + gv(me, "", "ي") + " خلصت، ما شاء الله");
+    }
+  }
+  applyPerfect(me, true);
+  checkMilestones(me);
+}
+function onSectionsClick(ev){
+  var btn = ev.target.closest("[data-act]");
+  if (!btn) return;
+  var id = btn.getAttribute("data-id");
+  var entry = findEntry(me, id);
+  if (!entry) return;
+  var cat = entry.cat;
+  if (btn.getAttribute("data-act") === "toggle"){
+    var wasDone = entry.task.done;
+    entry.task.done = !wasDone;
+    var m = entry.meta;
+    m.rev = (+m.rev || 1) + 1;
+    m.updatedTs = Date.now();
+    if (entry.task.done){
+      var first = !m.firstDoneDate;
+      if (first) m.firstDoneDate = todayKey();
+      m.doneDate = todayKey();
+      m.doneTs = Date.now();
+      if (first) recordFirstDone(me, entry);
+      addActivity(me, "task_done", NAMES[me] + " " + gv(me, "أنجز", "أنجزت") + " مهمة في " + catTitle(cat) + ": " + entry.task.text);
+    } else {
+      if (m.doneDate && m.doneDate < todayKey()) m.lastUndoneDate = todayKey();
+      else if (m.firstDoneDate && m.firstDoneDate < todayKey()) m.lastUndoneDate = todayKey();
+      m.doneDate = null;
+      m.doneTs = 0;
+    }
+  } else {
+    var price = deleteEntry(entry, {});
+    addActivity(me, "task_del", NAMES[me] + " " + gv(me, "حذف", "حذفت") + " مهمة من " + catTitle(cat) + ": " + entry.task.text);
+    if (price.blockToday && !price.exempt){
+      toast("اتشالت المهمة، وحذفها هيأثر على اليوم الكامل النهاردة");
+    } else {
+      toast("اتشالت المهمة، وتقدر" + gv(me, "", "ي") + " ترجعها من الإعدادات");
+    }
+  }
+  checkCompletions(cat);
+  scheduleSave();
+  renderAll();
+}
+function addTaskCapped(cat, text, origin, plannedFrom){
+  if (openCount(me) >= 60){ toast("الرف مليان على الآخر، خلّص حاجة الأول وبعدين ضيف"); return false; }
+  if (openCount(me, cat) >= 30){ toast("قسم " + catTitle(cat) + " مليان، خلّص حاجة منه الأول"); return false; }
+  var pd = dayOf(state, origin, me);
+  ensureSiblings(pd);
+  var task = { id: uid(), text: text.slice(0, 140), done: false, ts: Date.now() };
+  pd[cat].push(task);
+  var m = metaOf(pd, task.id);
+  m.plannedFrom = plannedFrom || null;
+  m.rev = 1;
+  m.updatedTs = Date.now();
+  return task;
+}
+function onAddSubmit(ev){
+  var form = ev.target.closest("[data-add]");
+  if (!form) return;
+  ev.preventDefault();
+  var cat = form.getAttribute("data-add");
+  var input = form.querySelector("input");
+  var text = input.value.trim();
+  if (!text) return;
+  var task = addTaskCapped(cat, text, todayKey(), null);
+  if (!task) return;
+  addActivity(me, "task_add", NAMES[me] + " " + gv(me, "ضاف", "ضافت") + " مهمة جديدة في " + catTitle(cat) + ": " + text);
+  scheduleSave();
+  renderAll();
+}
+function sendNudge(){
+  var lastNudge = 0;
+  (Array.isArray(state.nudges) ? state.nudges : []).forEach(function(n){ if (n && n.from === me && +n.ts > lastNudge) lastNudge = +n.ts; });
+  if (Date.now() - lastNudge < 6 * 3600000){
+    toast("النبضة وصلت خلاص، استنى شوية قبل ما تنبّه تاني");
+    return;
+  }
+  var n = { id: uid(), from: me, ts: Date.now(), seen: false };
+  state.nudges.push(n);
+  knownNudgeIds[n.id] = 1;
+  addActivity(me, "nudge", NAMES[me] + " " + gv(me, "بعت", "بعتت") + " تنبيه لـ" + NAMES[other] + ".");
+  scheduleSave();
+  toast("وصل التنبيه لـ" + NAMES[other] + "، هيظهر أول ما " + gv(other, "يفتح", "تفتح") + " الموقع.");
+  renderAll();
+}
+function onC03Click(ev){
+  var t;
+  function closest(sel){ return ev.target.closest ? ev.target.closest(sel) : null; }
+  if ((t = closest("[data-shelf-toggle]"))){
+    var key = t.getAttribute("data-shelf-toggle");
+    var parts = key.split("_");
+    var user = parts[0], cat = parts[1];
+    var cur = shelfExpanded[key];
+    if (typeof cur === "undefined") cur = shelfDefaultOpen(user) || shelfEntries(user, cat).length <= 5;
+    shelfExpanded[key] = !cur;
+    renderAll();
+    return;
+  }
+  if (closest("[data-welcome-see]") || closest("[data-welcome-start]")){
+    var see = !!closest("[data-welcome-see]");
+    var cont = continuityOf(me);
+    cont.welcomeSeen = true;
+    cont.lastSeenDate = todayKey();
+    if (see) CATS.forEach(function(c){ shelfExpanded[me + "_" + c.key] = true; });
+    scheduleSave();
+    renderAll();
+    return;
+  }
+  if (closest("[data-absence-ok]")){
+    continuityOf(me).absenceShownDate = todayKey();
+    continuityOf(me).lastSeenDate = todayKey();
+    scheduleSave();
+    renderAll();
+    return;
+  }
+  if (closest("[data-presence]")){
+    setPresenceToday(me);
+    addActivity(me, "presence", NAMES[me] + " هنا النهاردة.");
+    checkMilestones(me);
+    scheduleSave();
+    renderAll();
+    return;
+  }
+  if (closest("[data-bravo]")){ sendBravo(); return; }
+  if ((t = closest("[data-bravo-dismiss]"))){
+    try { localStorage.setItem("mhd_bravo_seen_" + me, t.getAttribute("data-bravo-dismiss")); } catch(e){}
+    renderAll();
+    return;
+  }
+  if ((t = closest("[data-enc-chip]"))){
+    var text = t.getAttribute("data-enc-chip");
+    state.messages.push({ id: uid(), from: me, text: text, ts: Date.now(), seenByOther: false });
+    if (state.messages.length > 300) state.messages = state.messages.slice(state.messages.length - 300);
+    knownMsgIds[state.messages[state.messages.length - 1].id] = 1;
+    addActivity(me, "message", NAMES[me] + " " + gv(me, "بعت", "بعتت") + " رسالة جديدة في المحادثة.");
+    toast("وصلت كلمتك لـ" + NAMES[other]);
+    scheduleSave();
+    renderAll();
+    return;
+  }
+  if ((t = closest("[data-dup-keep]"))){
+    var sig = t.getAttribute("data-dup-sig");
+    var keep = t.getAttribute("data-dup-keep");
+    var groups = dupGroups(me);
+    for (var i = 0; i < groups.length; i++){
+      if (groups[i].sig !== sig) continue;
+      var entries = groups[i].entries;
+      if (keep === "all"){
+        continuityOf(me).dupDismissed.push(sig);
+      } else {
+        var keepEntry = keep === "newest" ? entries[entries.length - 1] : entries[0];
+        entries.forEach(function(e){ if (e.task.id !== keepEntry.task.id) deleteEntry(e, { dup: true }); });
+        continuityOf(me).dupDismissed.push(sig);
+      }
+      break;
+    }
+    scheduleSave();
+    renderAll();
+    return;
+  }
+  if (closest("[data-undo-delete]")){
+    if (lastDeletedUndo && restoreDropped(me, lastDeletedUndo.id)){
+      lastDeletedUndo = null;
+      toast("رجعت المهمة مكانها");
+      scheduleSave();
+      renderAll();
+    }
+    return;
+  }
+  if ((t = closest("[data-restore]"))){
+    if (restoreDropped(me, t.getAttribute("data-restore"))){
+      toast("رجعت المهمة مكانها");
+      scheduleSave();
+      renderAll();
+    }
+    return;
+  }
+  if (closest("[data-day-close-ok]")){
+    continuityOf(me).dayCloseSeenDate = todayKey();
+    scheduleSave();
+    renderAll();
+    return;
+  }
+  if (closest("[data-open-history]")){ historyUser = me; showView("history"); return; }
+  if ((t = closest("[data-history-day]"))){
+    historyUser = historyUser || me;
+    showView("history");
+    var el = $("hist-" + t.getAttribute("data-history-day"));
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  if ((t = closest("[data-history-user]"))){
+    historyUser = t.getAttribute("data-history-user");
+    renderHistory();
+    return;
+  }
+  if (closest("[data-history-back]")){ showView("home"); return; }
+}
+function onC03Submit(ev){
+  var form = ev.target.closest ? ev.target.closest("[data-tomorrow-form]") : null;
+  if (!form) return;
+  ev.preventDefault();
+  if (tomorrowEntries(me).length >= 3){ toast("كتبت ٣ مهام لبكرة، كفاية كده الليلة"); return; }
+  var text = form.querySelector('[name="tmText"]').value.trim();
+  var cat = form.querySelector('[name="tmCat"]').value;
+  if (!text) return;
+  var task = addTaskCapped(cat, text, addDaysKey(todayKey(), 1), todayKey());
+  if (!task) return;
+  toast("اتكتبت لبكرة، وهتظهر عندك انت بس الليلة");
+  scheduleSave();
+  renderAll();
+}
+
+/* ============ C03 merge + normalize ============ */
+function normalizeState(s){
+  var d = defaultState();
+  if (!s || typeof s !== "object") return d;
+  if (s.users) { for (var u in d.users) { if (s.users[u]) {
+    if (typeof s.users[u].passHash !== "undefined") d.users[u].passHash = s.users[u].passHash;
+    if (typeof s.users[u].email === "string" && s.users[u].email.trim()) d.users[u].email = s.users[u].email.trim().toLowerCase();
+  } } }
+  if (s.days && typeof s.days === "object"){
+    for (var dk in s.days){
+      var dayObj = s.days[dk];
+      if (!dayObj || typeof dayObj !== "object") continue;
+      ["mohamed", "hager"].forEach(function(u){
+        var pd = dayObj[u];
+        if (!pd || typeof pd !== "object") return;
+        CATS.forEach(function(c){
+          if (!Array.isArray(pd[c.key])) return;
+          pd[c.key] = pd[c.key].filter(function(t){ return t && typeof t === "object" && typeof t.text === "string"; })
+            .map(function(t){ return { id: typeof t.id === "string" && t.id ? t.id : uid(), text: t.text, done: t.done === true, ts: isFinite(+t.ts) ? +t.ts : 0 }; });
+        });
+        if (pd.taskMeta && (typeof pd.taskMeta !== "object" || Array.isArray(pd.taskMeta))) pd.taskMeta = {};
+        if (pd.deletedIds && (typeof pd.deletedIds !== "object" || Array.isArray(pd.deletedIds))) pd.deletedIds = {};
+        if (pd.presence && typeof pd.presence !== "object") pd.presence = { chosenDate: null };
+        if (pd.continuity && typeof pd.continuity !== "object") delete pd.continuity;
+      });
+      d.days[dk] = dayObj;
+    }
+  }
+  if (Array.isArray(s.messages)) d.messages = s.messages.filter(function(m){
+    return m && typeof m === "object" && typeof m.id === "string" && !!NAMES[m.from] && typeof m.text === "string" && isFinite(+m.ts);
+  }).map(function(m){ return { id: m.id, from: m.from, text: m.text, ts: +m.ts, seenByOther: m.seenByOther === true }; }).slice(-300);
+  if (Array.isArray(s.activity)) d.activity = s.activity.filter(function(a){
+    return a && typeof a === "object" && typeof a.text === "string" && isFinite(+a.ts);
+  }).slice(-300);
+  if (Array.isArray(s.nudges)) d.nudges = s.nudges.filter(function(n){
+    return n && typeof n === "object" && typeof n.id === "string" && !!NAMES[n.from] && isFinite(+n.ts);
+  }).map(function(n){ return { id: n.id, from: n.from, ts: +n.ts, seen: n.seen === true }; }).slice(-50);
+  if (Array.isArray(s.encouragements)) d.encouragements = s.encouragements.filter(function(e){
+    return e && typeof e === "object" && typeof e.id === "string";
+  }).slice(-200);
+  if (s.achievements && typeof s.achievements === "object"){
+    ["mohamed", "hager"].forEach(function(u){
+      var a = s.achievements[u];
+      if (!a || typeof a !== "object") return;
+      if (a.perfectDays && typeof a.perfectDays === "object" && !Array.isArray(a.perfectDays)){
+        for (var k in a.perfectDays){
+          if (/^\d{4}-\d{2}-\d{2}$/.test(k) && a.perfectDays[k] === true) d.achievements[u].perfectDays[k] = true;
+        }
+      }
+      if (Array.isArray(a.congrats)){
+        a.congrats.forEach(function(c){
+          if (c && typeof c === "object" && typeof c.id === "string" && (c.from === "mohamed" || c.from === "hager") && typeof c.date === "string" && isFinite(+c.ts)){
+            var rec = { id: c.id, from: c.from, date: c.date, ts: +c.ts, seen: c.seen === true };
+            if (typeof c.kind === "string") rec.kind = c.kind;
+            d.achievements[u].congrats.push(rec);
+          }
+        });
+      }
+    });
+  }
+  return d;
+}
+function mergeContinuity(localC, remoteC){
+  if (!localC) return remoteC;
+  if (!remoteC) return localC;
+  var out = remoteC;
+  out.welcomeSeen = !!(localC.welcomeSeen || remoteC.welcomeSeen);
+  function unionArr(a, b){
+    var seen = {}, res = [];
+    (a || []).concat(b || []).forEach(function(x){ if (!seen[x]){ seen[x] = 1; res.push(x); } });
+    return res;
+  }
+  out.dupDismissed = unionArr(localC.dupDismissed, remoteC.dupDismissed);
+  out.milestonesSeen = unionArr(localC.milestonesSeen, remoteC.milestonesSeen);
+  ["lastSeenDate", "absenceShownDate", "dayCloseSeenDate"].forEach(function(k){
+    if (localC[k] && (!out[k] || localC[k] > out[k])) out[k] = localC[k];
+  });
+  out.deleteLog = out.deleteLog || {};
+  for (var dk in (localC.deleteLog || {})){
+    var l = localC.deleteLog[dk], r = out.deleteLog[dk] || { exemptUsed: false, nonExempt: 0 };
+    out.deleteLog[dk] = { exemptUsed: !!(l.exemptUsed || r.exemptUsed), nonExempt: Math.max(+l.nonExempt || 0, +r.nonExempt || 0) };
+  }
+  out.blocks = out.blocks || {};
+  for (var bk in (localC.blocks || {})) if (localC.blocks[bk]) out.blocks[bk] = true;
+  var lc = ensureCounters(localC), rc = ensureCounters(out);
+  for (var name in rc){
+    if (lc[name]){
+      rc[name].base = Math.max(+rc[name].base || 0, +lc[name].base || 0);
+      for (var id in lc[name].ids) rc[name].ids[id] = 1;
+    }
+  }
+  return out;
+}
+function mergePersonDay(localPd, remotePd, isToday){
+  if (!localPd) return remotePd;
+  if (!remotePd) return localPd;
+  var out = remotePd;
+  ensureSiblings(out); ensureSiblings(localPd);
+  /* tombstones union, newest wins */
+  for (var did in localPd.deletedIds){
+    if (!out.deletedIds[did] || +localPd.deletedIds[did] > +out.deletedIds[did]) out.deletedIds[did] = localPd.deletedIds[did];
+  }
+  /* meta merge by rev then updatedTs */
+  var allMetaIds = {};
+  for (var mid in out.taskMeta) allMetaIds[mid] = 1;
+  for (var mid2 in localPd.taskMeta) allMetaIds[mid2] = 1;
+  for (var id in allMetaIds){
+    var lm = localPd.taskMeta[id], rm = out.taskMeta[id];
+    if (lm && rm){
+      var lRev = +lm.rev || 1, rRev = +rm.rev || 1;
+      if (lRev > rRev || (lRev === rRev && (+lm.updatedTs || 0) > (+rm.updatedTs || 0))) out.taskMeta[id] = lm;
+    } else if (lm) out.taskMeta[id] = lm;
+  }
+  /* tasks merge by id; tombstone with dropped meta wins over live copy */
+  CATS.forEach(function(c){
+    var byId = {};
+    (Array.isArray(out[c.key]) ? out[c.key] : []).forEach(function(t){ byId[t.id] = t; });
+    (Array.isArray(localPd[c.key]) ? localPd[c.key] : []).forEach(function(t){
+      var existing = byId[t.id];
+      if (!existing){ byId[t.id] = t; return; }
+      var m = out.taskMeta[t.id];
+      /* done flag follows the winning meta revision: if meta says doneDate, done; local toggle bumps rev */
+      if (m && m.doneDate) existing.done = true;
+      else if (m && m.lastUndoneDate && !m.doneDate) existing.done = false;
+      else existing.done = existing.done || t.done;
+    });
+    out[c.key] = Object.keys(byId).map(function(id){ return byId[id]; }).filter(function(t){
+      var m = out.taskMeta[t.id];
+      if (m && m.droppedDate) return false;
+      if (out.deletedIds[t.id] && m && m.droppedDate) return false;
+      return true;
+    });
+    /* sync done flag from meta */
+    out[c.key].forEach(function(t){
+      var m = out.taskMeta[t.id];
+      if (m && m.doneDate) t.done = true;
+      else if (m && m.firstDoneDate && !m.doneDate && m.lastUndoneDate) t.done = false;
+    });
+  });
+  /* prayers/wirds/flags: today local authoritative, past OR-merge */
+  ["prayers", "wirds"].forEach(function(kind){
+    if (!out[kind] || typeof out[kind] !== "object") out[kind] = {};
+    if (localPd[kind] && typeof localPd[kind] === "object"){
+      for (var k in localPd[kind]){
+        if (isToday) out[kind][k] = localPd[kind][k] === true;
+        else out[kind][k] = !!(out[kind][k] || localPd[kind][k]);
+      }
+    }
+  });
+  if (!out.flags || typeof out.flags !== "object") out.flags = {};
+  if (localPd.flags && typeof localPd.flags === "object"){
+    for (var fk in localPd.flags){
+      if (fk === "catDone" && localPd.flags.catDone && typeof localPd.flags.catDone === "object"){
+        if (!out.flags.catDone || typeof out.flags.catDone !== "object") out.flags.catDone = {};
+        for (var ck in localPd.flags.catDone) if (localPd.flags.catDone[ck]) out.flags.catDone[ck] = true;
+      } else if (localPd.flags[fk] === true) out.flags[fk] = true;
+    }
+  }
+  /* presence: latest chosenDate wins */
+  var lp = localPd.presence && localPd.presence.chosenDate;
+  var rp = out.presence && out.presence.chosenDate;
+  if (lp && (!rp || lp > rp)) out.presence = { chosenDate: lp };
+  /* continuity merge */
+  if (localPd.continuity || out.continuity) out.continuity = mergeContinuity(localPd.continuity, out.continuity);
+  return out;
+}
+function mergeStates(local, remote, owner){
+  if (!owner) return local;
+  var otherU = owner === "mohamed" ? "hager" : "mohamed";
+  var out = remote;
+  out.users[owner] = local.users[owner];
+  var allKeys = {};
+  for (var k1 in local.days) allKeys[k1] = 1;
+  for (var k2 in out.days) allKeys[k2] = 1;
+  for (var key in allKeys){
+    if (!out.days[key]) out.days[key] = {};
+    var ld = local.days[key] || {}, rd = out.days[key];
+    if (ld[owner] || rd[owner]){
+      rd[owner] = mergePersonDay(ld[owner], rd[owner], key === todayKey());
+    }
+    var lc = ld.challenge, rc = rd.challenge;
+    if (lc && rc){
+      var base = (lc.setBy === owner) ? lc : rc;
+      var merged = { text: base.text, target: base.target, setBy: base.setBy,
+        counts: { mohamed: 0, hager: 0 }, status: { mohamed: null, hager: null } };
+      merged.counts[owner] = lc.counts ? lc.counts[owner] : 0;
+      merged.counts[otherU] = rc.counts ? rc.counts[otherU] : 0;
+      merged.status[owner] = lc.status ? lc.status[owner] : null;
+      merged.status[otherU] = rc.status ? rc.status[otherU] : null;
+      rd.challenge = merged;
+    } else if (lc){
+      rd.challenge = lc;
+    }
+  }
+  function unionById(lArr, rArr, seenKey){
+    var seen = {}, out2 = [];
+    (rArr || []).forEach(function(x){ if (x && x.id && !seen[x.id]){ seen[x.id] = 1; out2.push(x); } });
+    (lArr || []).forEach(function(x){
+      if (!x || !x.id) return;
+      if (!seen[x.id]){ seen[x.id] = 1; out2.push(x); }
+      else if (seenKey){
+        for (var i = 0; i < out2.length; i++) if (out2[i].id === x.id && x[seenKey]) out2[i][seenKey] = true;
+      }
+    });
+    return out2;
+  }
+  out.messages = unionById(local.messages, remote.messages, "seenByOther");
+  out.messages.sort(function(a, b){ return (+a.ts || 0) - (+b.ts || 0); });
+  if (out.messages.length > 300) out.messages = out.messages.slice(out.messages.length - 300);
+  out.nudges = unionById(local.nudges, remote.nudges, "seen");
+  if (out.nudges.length > 50) out.nudges = out.nudges.slice(out.nudges.length - 50);
+  out.activity = unionById(local.activity, remote.activity, null);
+  out.activity.sort(function(a, b){ return (+a.ts || 0) - (+b.ts || 0); });
+  if (out.activity.length > 300) out.activity = out.activity.slice(out.activity.length - 300);
+  if (local.encouragements || remote.encouragements){
+    out.encouragements = unionById(local.encouragements || [], remote.encouragements || [], "seen").slice(-200);
+  }
+  ["mohamed", "hager"].forEach(function(u){
+    var la = local.achievements && local.achievements[u], ra = out.achievements[u];
+    if (!la || !ra) return;
+    if (u === owner){
+      /* owner authoritative for own perfect days so provisional removal propagates */
+      ra.perfectDays = la.perfectDays || {};
+    } else {
+      for (var dk in la.perfectDays) if (la.perfectDays[dk] === true) ra.perfectDays[dk] = true;
+    }
+    ra.congrats = unionById(la.congrats, ra.congrats, "seen");
+  });
+  return out;
+}
+function detectNews(remote){
+  if (!me || firstLoad) return;
+  var i, m, n;
+  for (i = 0; i < remote.messages.length; i++){
+    m = remote.messages[i];
+    if (!m || !m.id) continue;
+    if (!knownMsgIds[m.id]){
+      knownMsgIds[m.id] = 1;
+      if (m.from !== me && currentView !== "chat") fireNotification("رسالة جديدة من " + NAMES[m.from], m.text.slice(0, 90));
+    }
+  }
+  for (i = 0; i < remote.nudges.length; i++){
+    n = remote.nudges[i];
+    if (!n || !n.id) continue;
+    if (!knownNudgeIds[n.id]){
+      knownNudgeIds[n.id] = 1;
+      if (n.from !== me && !n.seen) fireNotification("تنبيه من " + NAMES[n.from], NAMES[n.from] + " بينبّهك " + gv(me, "تفتح يومك وتشوف الجديد.", "تفتحي يومك وتشوفي الجديد."));
+    }
+  }
+  (Array.isArray(remote.activity) ? remote.activity : []).forEach(function(a){
+    if (!a || !a.id) return;
+    if (a.kind === "bravo" && !knownBravoIds[a.id]){
+      knownBravoIds[a.id] = 1;
+    }
+  });
+  var myCongrats = remote.achievements && remote.achievements[me] ? remote.achievements[me].congrats || [] : [];
+  myCongrats.forEach(function(c){
+    if (!c || !c.id || knownCongratsIds[c.id]) return;
+    knownCongratsIds[c.id] = 1;
+    if (c.from === other && !c.seen && String(c.id).indexOf("bravo_") !== 0){
+      fireNotification("مبروك من " + NAMES[other], NAMES[other] + " " + gv(other, "بارك", "باركت") + " لك على إنجاز يومك بالكامل.");
+    }
+  });
+  var today = todayKey();
+  var partnerPerfect = remote.achievements && remote.achievements[other] && remote.achievements[other].perfectDays[today] === true;
+  if (partnerPerfect && !knownPerfectKeys[other + today]){
+    knownPerfectKeys[other + today] = 1;
+    fireNotification(NAMES[other] + " " + PERFECT_PHRASE[other], "كلمة حلوة منك هتكمل " + JOY_POSS[other] + ".");
+  }
+  var ch = remote.days[today] && remote.days[today].challenge;
+  if (ch && ch.setBy === other && !knownChallengeKeys[today + ch.text]){
+    knownChallengeKeys[today + ch.text] = 1;
+    fireNotification("تحدي ذكر جديد", NAMES[other] + " " + gv(other, "حدد", "حددت") + " تحدي الذكر: " + ch.text);
+  }
+}
+function renderDeenPage(){
+  if (!me) return;
+  var box = $("deenSections");
+  if (!box) return;
+  var dateEl = $("deenDate");
+  if (dateEl){
+    try { dateEl.textContent = new Intl.DateTimeFormat("ar-EG", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date()); } catch(e){}
+  }
+  renderDeenTimes();
+  var key = todayKey();
+  var pr = prayersOf(key, me), wd = wirdsOf(key, me);
+  var h = "";
+  h += '<div class="fixcard"><h3 class="fixcard-title">صلواتي اليوم</h3>';
+  PRAYERS.forEach(function(p){
+    var t = prayerTimes ? fmtClock(prayerTimes[p.api]) : "";
+    h += '<button type="button" class="bigcheck' + (pr[p.key] ? " done" : "") + '" data-prayer="' + p.key + '"><span class="bc-name">' + p.name + '</span>'
+      + (t ? '<span class="bc-time">' + t + '</span>' : '')
+      + '<span class="check">' + ICONS.checkSm + '</span></button>';
+  });
+  h += '</div>';
+  h += '<div class="fixcard"><h3 class="fixcard-title">الورد اليومي</h3>';
+  WIRDS.forEach(function(w){
+    h += '<button type="button" class="bigcheck' + (wd[w.key] ? " done" : "") + '" data-wird="' + w.key + '"><span class="bc-name">' + w.name + '</span><span class="check">' + ICONS.checkSm + '</span></button>';
+  });
+  h += '</div>';
+  h += challengeHTML(me, true);
+  h += sectionHTML(me, CATS[0], true, { skipExtras: true });
+  var last7Prayers = 0, last7Wirds = 0;
+  for (var i = 0; i < 7; i++){
+    var k = addDaysKey(key, -i);
+    var pd = state.days[k] && state.days[k][me];
+    if (!pd) continue;
+    if (pd.prayers) PRAYERS.forEach(function(p){ if (pd.prayers[p.key]) last7Prayers++; });
+    if (pd.wirds) WIRDS.forEach(function(w){ if (pd.wirds[w.key]) last7Wirds++; });
+  }
+  h += '<p class="deen-summary">آخر ٧ أيام: صلوات ' + arNum(last7Prayers) + " من ٣٥ · ورد " + arNum(last7Wirds) + " من ٢١</p>";
+  box.innerHTML = h;
+}
+function showView(name){
+  currentView = name;
+  var map = { home: "viewHome", other: "viewOther", deen: "viewDeen", chat: "viewChat", activity: "viewActivity", settings: "viewSettings", history: "viewHistory" };
+  for (var k in map) $(map[k]).classList.toggle("hidden", k !== name);
+  document.querySelectorAll(".navbtn").forEach(function(b){
+    b.classList.toggle("active", b.getAttribute("data-nav") === name || ((name === "other" || name === "history") && b.getAttribute("data-nav") === "home"));
+  });
+  if (name === "deen"){ renderDeenPage(); }
+  if (name === "history"){ renderHistory(); }
+  if (name === "chat"){ markChatSeen(); renderChat(); updateBadges(); var box = $("chatList"); box.scrollTop = box.scrollHeight; }
+  if (name === "activity"){ try { renderActivity(); } catch(e){} try { markActivitySeen(); } catch(e){} setTimeout(function(){ try { renderActivity(); } catch(e){} }, 60); }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function enterApp(user){
+  me = user; other = (user === "mohamed") ? "hager" : "mohamed";
+  migrateState();
+  var cont = continuityOf(me);
+  if (cont.welcomeSeen && cont.lastSeenDate && diffDays(cont.lastSeenDate, todayKey()) < 3){
+    cont.lastSeenDate = todayKey();
+  }
+  pruneMine();
+  reconcileCounters(me);
+  applyPerfect(me, false);
+  $("loadingView").classList.add("hidden");
+  $("loginView").classList.add("hidden");
+  $("appView").classList.remove("hidden");
+  $("whoamiLine").textContent = gv(me, "مسجل", "مسجلة") + " دخول بحساب " + NAMES[me] + ". يومك انت اللي بيتعدل، ويوم " + NAMES[other] + " للاطلاع بس.";
+  $("otherSub").textContent = gv(me, "بتشوف", "بتشوفي") + " يوم " + NAMES[other] + " من بره للاطمئنان بس، والتعديل " + gv(other, "لصاحب", "لصاحبة") + " اليوم نفسه.";
+  $("myEmail").textContent = state.users[user].email || "لسه مش متربط بإيميل";
+  $("otherName").textContent = NAMES[other];
+  $("nudgeBtn").textContent = "نبّه " + NAMES[other];
+  $("otherTitle").textContent = "يوم " + NAMES[other];
+  $("otherCard").className = "other-card " + other;
+  renderHeader();
+  startDhikr();
+  renderAll();
+  loadWeather();
+  loadPrayerTimes();
+  startTimesTimer();
+}
+
 /* ============ Wiring ============ */
 $("retryBtn").addEventListener("click", boot);
 $("pickMohamed").addEventListener("click", function(){ picked = "mohamed"; refreshPick(); });
@@ -2338,6 +3576,8 @@ document.querySelectorAll(".navbtn").forEach(function(b){
 document.addEventListener("visibilitychange", function(){
   if (!document.hidden){ refreshNotifState(); renderDhikrToday(); pollOnce(); fetchVoiceList(); if (currentView === "chat") markChatSeen(); }
 });
+document.addEventListener("click", onC03Click);
+document.addEventListener("submit", onC03Submit);
 refreshNotifState();
 boot();
 </script>

@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
 :root{
@@ -59,7 +59,7 @@ input{font-family:inherit}
 
 /* ---------- Login ---------- */
 #loginView{min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:28px 20px; max-width:480px; margin:0 auto}
-.login-mark{width:76px;height:76px;margin:0 auto 18px;border-radius:24px;background:linear-gradient(145deg,var(--petrol),var(--petrol-deep));
+.login-mark{width:76px;height:76px;margin:0 auto 18px;border-radius:24px;background:transparent;
   display:flex;align-items:center;justify-content:center; box-shadow:var(--shadow)}
 .login-mark svg{width:42px;height:42px}
 #loginView h1{text-align:center; margin:0 0 6px; font-size:1.7rem; color:var(--petrol-deep); font-weight:700}
@@ -78,7 +78,7 @@ input{font-family:inherit}
 .login-error{background:#fbeae6; color:var(--danger); border:1px solid #f0c6bc; border-radius:12px; padding:11px 14px; font-size:.92rem; margin-bottom:14px; text-align:center; animation:fadeIn .3s ease both}
 
 /* ---------- Header ---------- */
-header.top{background:linear-gradient(160deg,var(--petrol) 0%,var(--petrol-deep) 78%); color:#fff; border-radius:0 0 28px 28px;
+header.top{background:transparent; color:#fff; border-radius:0 0 28px 28px;
   padding:26px 0 22px; box-shadow:0 14px 34px rgba(8,48,56,.25); position:relative; overflow:hidden}
 header.top::after{content:""; position:absolute; inset-inline-end:-70px; top:-70px; width:210px; height:210px; border-radius:50%;
   border:34px solid rgba(184,137,59,.20)}
@@ -97,7 +97,7 @@ header.top::after{content:""; position:absolute; inset-inline-end:-70px; top:-70
 /* ---------- Dhikr card ---------- */
 .dhikr{margin-top:18px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
   box-shadow:var(--shadow); padding:22px 20px 18px; text-align:center; position:relative; overflow:hidden}
-.dhikr::before{content:""; position:absolute; top:0; inset-inline:0; height:4px; background:linear-gradient(90deg,var(--green),var(--brass))}
+.dhikr::before{content:""; position:absolute; top:0; inset-inline:0; height:4px; background:transparent}
 .dhikr .label{font-size:.78rem; letter-spacing:.4px; color:var(--brass-deep); font-weight:700; margin:0 0 8px}
 .dhikr .text{font-family:"Amiri", serif; font-size:1.55rem; line-height:2; color:var(--green-deep); margin:0; transition:opacity .6s ease}
 .dhikr .src{font-size:.82rem; color:var(--muted); margin:6px 0 0; transition:opacity .6s ease}
@@ -133,16 +133,12 @@ header.top::after{content:""; position:absolute; inset-inline-end:-70px; top:-70
 .addbtn:active{transform:scale(.95)}
 
 /* deen special */
-.section.deen{background:linear-gradient(165deg,var(--green) 0%,var(--green-deep) 85%); color:#f2efe2; border:none}
+.section.deen{background:transparent; color:#f2efe2; border:none}
 .section.deen .count{color:#cfdcc9}
 .section.deen .verse{font-family:"Amiri",serif; font-size:1.28rem; line-height:2.05; text-align:center; padding:2px 26px 4px; color:#efe7c8; margin:0}
 .section.deen .verse-src{text-align:center; font-size:.78rem; color:#b9cdb4; margin:0 0 6px}
 .section.deen .pbar{background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.10)}
-.section.deen .pbar i{background:linear-gradient(90deg,#d9b96a,var(--brass))}
-.section.deen .task{border-bottom-color:rgba(255,255,255,.14)}
-.section.deen .task .txt{color:#f5f1de}
-.section.deen .task.done .txt{color:#a9bda2}
-.section.deen .check{border-color:rgba(255,255,255,.45); background:rgba(255,255,255,.08)}
+.section.deen .pbar i{background:transparent; background:rgba(255,255,255,.08)}
 .section.deen .check svg{stroke:#fff}
 .section.deen .check svg path{stroke:#fff}
 .section.deen .addrow input{background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.22); color:#fff}
@@ -171,11 +167,11 @@ header.top::after{content:""; position:absolute; inset-inline-end:-70px; top:-70
 .challenge .ch-count{font-size:.9rem; color:#e8e2c8; font-weight:600}
 .challenge .ch-count b{display:inline-block; animation:pop .3s ease}
 .challenge .ch-bar{height:8px; background:rgba(255,255,255,.14); border-radius:99px; overflow:hidden; margin:8px 0 2px}
-.challenge .ch-bar i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#d9b96a,var(--brass)); transition:width .45s cubic-bezier(.22,.8,.32,1)}
+.challenge .ch-bar i{display:block; height:100%; border-radius:99px; background:transparent; transition:width .45s cubic-bezier(.22,.8,.32,1)}
 .challenge .ch-chip{font-size:.75rem; font-weight:700; padding:4px 11px; border-radius:999px; background:rgba(255,255,255,.12); color:#dfe8d8; white-space:nowrap}
 .challenge .ch-chip.done{background:var(--brass); color:#fff}
 .challenge .ch-chip.missed{background:rgba(0,0,0,.28); color:#d8c9ae}
-.challenge .ch-tap{display:block; margin:13px auto 5px; width:104px; height:104px; border-radius:50%; border:2px solid rgba(217,185,106,.7); background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.20), rgba(255,255,255,.05)); color:#fff; font-family:"Amiri",serif; font-size:1.35rem; font-weight:700; transition:transform .12s ease}
+.challenge .ch-tap{display:block; margin:13px auto 5px; width:104px; height:104px; border-radius:50%; border:2px solid rgba(217,185,106,.7); background:transparent; color:#fff; font-family:"Amiri",serif; font-size:1.35rem; font-weight:700; transition:transform .12s ease}
 .challenge .ch-tap:active{transform:scale(.92)}
 .challenge .ch-declare{display:flex; gap:9px; margin-top:10px}
 .challenge .ch-declare button{flex:1; padding:10px 6px; border-radius:12px; border:1.5px solid rgba(255,255,255,.35); background:transparent; color:#f2efe2; font-weight:700; font-size:.9rem}
@@ -190,8 +186,8 @@ header.top::after{content:""; position:absolute; inset-inline-end:-70px; top:-70
 .other-card{margin-top:20px; width:100%; text-align:start; border:none; border-radius:var(--radius); padding:20px;
   color:#fff; box-shadow:var(--shadow); display:block; position:relative; overflow:hidden; transition:transform .18s ease}
 .other-card:active{transform:scale(.985)}
-.other-card.hager{background:linear-gradient(150deg,#c99a45,var(--brass-deep))}
-.other-card.mohamed{background:linear-gradient(150deg,#14616f,var(--petrol-deep))}
+.other-card.hager{background:transparent}
+.other-card.mohamed{background:transparent}
 .other-card .who{font-size:.82rem; opacity:.85; margin:0}
 .other-card .name{font-size:1.5rem; font-weight:700; margin:2px 0 12px}
 .other-card .pbar{background:rgba(255,255,255,.22); border:none; margin:0}
@@ -250,9 +246,9 @@ header.top::after{content:""; position:absolute; inset-inline-end:-70px; top:-70
 .ach-strip .ic svg{width:18px;height:18px}
 .ach-strip b{color:var(--brass-deep)}
 .ach-strip .sep{width:1px; height:20px; background:var(--line); flex:none}
-.ach-card{margin-top:18px; background:linear-gradient(160deg,#fffdf6,var(--brass-soft)); border:1.5px solid var(--brass); border-radius:var(--radius); padding:22px 20px 18px; text-align:center; animation:achGlow 2.8s ease-in-out infinite}
+.ach-card{margin-top:18px; background:transparent; border:1.5px solid var(--brass); border-radius:var(--radius); padding:22px 20px 18px; text-align:center; animation:achGlow 2.8s ease-in-out infinite}
 @keyframes achGlow{0%,100%{box-shadow:0 10px 30px rgba(8,48,56,.10)}50%{box-shadow:0 10px 38px rgba(184,137,59,.45)}}
-.ach-card .medal{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(145deg,#d9b96a,var(--brass)); display:flex;align-items:center;justify-content:center;color:#fff; box-shadow:0 8px 20px rgba(184,137,59,.35)}
+.ach-card .medal{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:transparent; display:flex;align-items:center;justify-content:center;color:#fff; box-shadow:0 8px 20px rgba(184,137,59,.35)}
 .ach-card .medal svg{width:36px;height:36px}
 .ach-card h3{margin:0 0 6px; font-size:1.25rem; color:var(--brass-deep)}
 .ach-card p{margin:0 0 14px; color:var(--muted); line-height:1.9; font-size:.95rem}
@@ -263,7 +259,7 @@ header.top::after{content:""; position:absolute; inset-inline-end:-70px; top:-70
 .ach-note .btn{flex:none; padding:10px 16px; font-size:.9rem}
 .ach-note.partner{background:var(--card); border:1px solid var(--brass)}
 .ach-note.partner .ic{background:var(--brass-soft); color:var(--brass-deep)}
-.ach-note.received{background:linear-gradient(150deg,#fdf6e0,var(--brass-soft)); border:1px solid var(--brass)}
+.ach-note.received{background:transparent; border:1px solid var(--brass)}
 .ach-note.received .ic{background:#fff; color:var(--brass-deep)}
 
 /* ---------- Fixed religion items: prayers + wirds ---------- */
@@ -301,17 +297,14 @@ button.fixchip:active{transform:scale(.95)}
 .bigcheck.done{border-color:var(--green); background:var(--green-soft)}
 .bigcheck.done .check{background:var(--green); border-color:var(--green); color:#fff}
 .bigcheck.done .check svg{opacity:1; transform:scale(1)}
-#viewDeen .challenge{margin:14px 0 0; background:linear-gradient(165deg,var(--green) 0%,var(--green-deep) 85%); box-shadow:var(--shadow)}
+#viewDeen .challenge{margin:14px 0 0; background:transparent; box-shadow:var(--shadow)}
 #viewDeen .tasks{padding:0}
 #viewDeen .empty{padding:4px 0 8px}
 #viewDeen .addrow{padding:10px 0 0}
 #viewDeen .addbtn{background:var(--green); color:#fff}
 .deen-summary{margin:18px 4px 8px; font-weight:700; color:var(--green-deep); text-align:center; font-size:1rem}
 #viewDeen .pbar{margin:0 4px 4px}
-#viewDeen .pbar i{background:linear-gradient(90deg,var(--green),var(--brass))}
-
-/* ---------- Settings ---------- */
-.set-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; margin-top:18px}
+#viewDeen .pbar i{background:transparent; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; margin-top:18px}
 .set-card h3{margin:0 0 6px; font-size:1.05rem}
 .set-card p{margin:0 0 14px; color:var(--muted); line-height:1.9; font-size:.92rem}
 .notif-help{background:rgba(14,85,97,.06); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-top:12px; font-size:.9rem; line-height:1.9; color:var(--muted)}
@@ -343,12 +336,12 @@ footer.note{text-align:center; color:var(--muted); font-size:.78rem; margin-top:
 .day-strip .sep{width:1px;height:20px;background:var(--line)}
 .day-strip .next-prayer{width:100%;color:var(--green-deep);font-weight:700;font-size:.9rem}
 .cont-line{margin:12px 4px 0;color:var(--muted);line-height:1.9;font-size:.93rem}
-.first-step{margin-top:14px;background:linear-gradient(150deg,#fdf6e0,var(--brass-soft));border:1px solid var(--brass);border-radius:16px;padding:13px 16px}
+.first-step{margin-top:14px;background:transparent;border:1px solid var(--brass);border-radius:16px;padding:13px 16px}
 .first-step .fs-label{font-size:.78rem;font-weight:700;color:var(--brass-deep)}
 .first-step p{margin:4px 0 0;font-size:1.02rem;line-height:1.8}
 .welcome-card{margin-top:18px;border-radius:var(--radius);padding:20px;color:#fff;box-shadow:var(--shadow)}
-.welcome-card.mohamed{background:linear-gradient(150deg,#14616f,var(--petrol-deep))}
-.welcome-card.hager{background:linear-gradient(150deg,#c99a45,var(--brass-deep))}
+.welcome-card.mohamed{background:transparent}
+.welcome-card.hager{background:transparent}
 .welcome-card h3{margin:0 0 8px;font-size:1.2rem}
 .welcome-card p{margin:0 0 14px;line-height:2}
 .btn-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
@@ -381,7 +374,7 @@ footer.note{text-align:center; color:var(--muted); font-size:.78rem; margin-top:
 .wdot{width:26px;height:26px;min-width:26px;border-radius:50%;border:2px solid var(--line);background:var(--ivory);padding:0}
 .wdot.active{border-color:var(--petrol);background:var(--petrol-soft)}
 .wdot.perfect{border-color:var(--brass);background:var(--brass)}
-.close-card{margin-top:16px;background:linear-gradient(160deg,#fffdf6,var(--petrol-soft));border:1.5px solid var(--petrol);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.close-card{margin-top:16px;background:transparent;border:1.5px solid var(--petrol);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
 .close-card h3{margin:0 0 8px;color:var(--petrol-deep)}
 .close-card p{margin:0 0 12px;line-height:2}
 .close-note{font-size:.88rem;color:var(--muted)}
@@ -404,12 +397,183 @@ footer.note{text-align:center; color:var(--muted); font-size:.78rem; margin-top:
 .task .check{min-width:27px;min-height:27px}
 .del{min-width:44px;min-height:44px;align-items:center;justify-content:center}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+
+/* ===== Arena winner A1 «الرفّان»: visual elevation layer (flat, tokens, two shelves) ===== */
+:root{--radius:12px; --shadow:0 2px 12px rgba(8,48,56,.08); --ease:cubic-bezier(0.22,1,0.36,1);
+  --petrol-wash:#e3ecea; --brass-wash:#f3e8d2; --hairline:#e4dccb; --muted2:#5c6b6a}
+body{font-weight:400}
+h1,h2,h3,.dayname,.section .title,.view-title{font-weight:600}
+.view{animation:fadeIn .32s var(--ease) both}
+.rise{animation:fadeUp .5s var(--ease) both}
+/* logo lockup */
+.login-mark{width:96px;height:96px;margin:0 auto 24px;border-radius:0;background:transparent;box-shadow:none}
+.login-mark svg{width:96px;height:96px}
+#loginView h1{font-size:30px;line-height:1.35;color:var(--petrol-deep)}
+.lockup-rule{display:flex;flex-direction:column;align-items:center;gap:4px;margin:12px 0 16px}
+.lockup-rule i{display:block;width:64px;height:2px;background:var(--brass)}
+.lockup-rule b{display:block;width:64px;height:1px;background:var(--petrol)}
+.login-sub{font-size:14px;color:var(--muted2);margin-bottom:32px}
+.loading-mark{width:72px;height:72px}
+.loading-mark svg{width:72px;height:72px}
+#loadingView h1{font-size:24px}
+.head-row{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.head-mark{flex:none;width:34px;height:34px;background:var(--ivory);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:4px}
+.head-mark svg{width:26px;height:26px}
+/* header: flat petrol-deep, no gradient, no decorative ring */
+header.top{background:var(--petrol-deep);border-radius:0 0 16px 16px;padding:24px 0;box-shadow:none}
+header.top::after{display:none}
+.greet{font-size:14px;opacity:.9}
+.dayname{font-size:24px;line-height:1.35}
+.fulldate{font-size:14px}
+.weather{background:rgba(247,243,234,.08);border:1px solid rgba(247,243,234,.22);border-radius:12px}
+.weather .temp{font-size:20px;font-weight:600}
+.weather .cond{font-size:12px}
+.conn{background:transparent;border:1px solid rgba(247,243,234,.28);font-size:12px}
+/* buttons and inputs: full states */
+.btn{border-radius:8px;padding:12px 24px;font-size:16px;font-weight:600;min-height:52px;transition:transform .3s var(--ease),background-color .3s var(--ease),opacity .3s var(--ease)}
+.btn-petrol{background:var(--petrol);box-shadow:none}
+.btn-petrol:hover{background:var(--petrol-deep)}
+.btn-brass{background:var(--brass);box-shadow:none}
+.btn-brass:hover{background:var(--brass-deep)}
+.btn-ghost{border:1px solid var(--petrol);color:var(--petrol)}
+.btn-ghost:hover{background:var(--petrol-wash)}
+.btn:active,.addbtn:active,.mini-btn:active,.enc-chip:active{transform:scale(.98)}
+.btn:disabled,.addbtn:disabled{opacity:.55;transform:none}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.field label{font-size:14px;font-weight:600}
+.field input,.addrow input,.chat-form input,.tomorrow-form input,.challenge .ch-form input{border:1px solid var(--hairline);border-radius:8px;min-height:52px;font-size:16px;background:var(--card)}
+.field input:focus,.addrow input:focus,.chat-form input:focus,.tomorrow-form input:focus{border:2px solid var(--petrol);padding-inline:15px}
+.pick{border:1px solid var(--hairline);border-radius:16px;padding:24px 16px;font-size:20px;font-weight:600;transition:transform .3s var(--ease),background-color .3s var(--ease),border-color .3s var(--ease)}
+.pick::before{content:"";display:block;width:40px;height:4px;margin:0 auto 12px}
+#pickMohamed::before{background:var(--petrol)}
+#pickHager::before{background:var(--brass)}
+.pick small{font-size:14px;margin-top:4px}
+.pick.sel-m{border:2px solid var(--petrol);background:var(--petrol-wash)}
+.pick.sel-h{border:2px solid var(--brass);background:var(--brass-wash)}
+.login-hint{font-size:14px;color:var(--muted2)}
+.login-error{border-radius:8px;font-size:14px}
+/* cards flat, hairline all around */
+.dhikr,.section,.times-card,.fixcard,.set-card,.week-card,.history-day,.counters-card,.dup-card{border:1px solid var(--hairline);border-radius:12px;box-shadow:none}
+.dhikr{padding:24px 16px 16px}
+.dhikr::before{height:4px;background:var(--brass)}
+.dhikr .label{font-size:12px;font-weight:600;color:var(--brass-deep);letter-spacing:0}
+.dhikr .text{font-size:20px;line-height:2}
+.dhikr .src{font-size:14px;color:var(--muted2)}
+.section{margin-top:32px}
+.section .head{padding:16px 16px 8px}
+.section .title{font-size:20px}
+.section .ic{width:40px;height:40px;border-radius:8px}
+.count{font-size:12px;font-weight:600;color:var(--muted2)}
+.pbar{height:6px;background:#e4dccb;border:none;margin:4px 16px 8px}
+.pbar i{transition:transform .48s var(--ease)}
+.sec-work .pbar i{background:var(--petrol)}
+.sec-study .pbar i{background:var(--brass)}
+/* shelves: today petrol board, waiting brass wash bed */
+.shelf-label{display:flex;align-items:center;gap:8px;margin:12px 16px 4px;font-size:16px;font-weight:600;color:var(--petrol)}
+.shelf-label::before{content:"";width:24px;height:4px;background:var(--petrol);flex:none}
+.section.deen .shelf-label{color:#efe7c8}
+.section.deen .shelf-label::before{background:#d9b96a}
+.shelf{margin:12px;border-top:none;background:var(--brass-wash);border-radius:12px;padding:12px}
+.shelf-head{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;color:var(--brass-deep);padding:0 4px}
+.shelf-head::before{content:"";width:24px;height:4px;background:var(--brass);flex:none}
+.section.deen .shelf{background:rgba(247,243,234,.08)}
+.section.deen .shelf-head{color:#efe7c8}
+.tomorrow-shelf{background:var(--petrol-wash)}
+.tasks{padding:4px 12px 12px}
+.shelf .tasks,.shelf-tasks{padding:4px 0}
+.task{gap:12px;padding:12px 8px;border-bottom:1px solid var(--hairline);animation:fadeUp .32s var(--ease) both}
+.task .txt{font-size:16px;line-height:1.6}
+.check{width:24px;height:24px;min-width:24px;min-height:24px;border-radius:6px;border:2px solid var(--petrol);transition:transform .3s var(--ease),background-color .3s var(--ease)}
+.task.done .check{animation:none}
+.agechip{background:var(--card);color:var(--brass-deep);border:1px solid var(--brass);padding:2px 12px;font-size:12px;font-weight:600}
+.agechip.gold{background:var(--brass-wash);border-color:transparent}
+.section.deen .agechip{background:rgba(247,243,234,.14);border-color:transparent;color:#efe7c8}
+.shelf-toggle{border:1px dashed var(--brass);color:var(--brass-deep);border-radius:8px;font-weight:600}
+.empty{font-size:14px;color:var(--muted2);padding:12px 16px 16px}
+.addrow{gap:8px;padding:4px 16px 16px}
+.addbtn{border-radius:8px;min-height:52px;padding:0 24px;font-weight:600;transition:transform .3s var(--ease),background-color .3s var(--ease)}
+/* religion: flat deep green dignity */
+.section.deen{background:var(--green-deep);border:none}
+.section.deen .pbar{background:rgba(247,243,234,.16)}
+.section.deen .pbar i{background:#d9b96a}
+.section.deen .verse{font-size:20px}
+.challenge{border:1px solid rgba(217,185,106,.55);border-radius:12px;background:rgba(247,243,234,.05);margin:4px 12px 12px}
+.challenge .ch-bar i{background:#d9b96a}
+.challenge .ch-tap{background:transparent;border:2px solid #d9b96a;transition:transform .3s var(--ease)}
+.challenge .ch-tap:active{transform:scale(.96)}
+.fixchip{font-weight:600;font-size:14px;min-height:44px}
+.fixchip.on{background:var(--brass);border-color:var(--brass)}
+#viewDeen .challenge{background:var(--green-deep);box-shadow:none}
+#viewDeen .pbar i{background:var(--green)}
+.time-item{border-radius:8px;background:var(--ivory);border:1px solid var(--hairline)}
+.time-item.next{background:var(--green-soft);border:1px solid var(--green)}
+.bigcheck{border:1px solid var(--hairline);border-radius:12px;font-weight:600;min-height:52px}
+.bigcheck.done{border-color:var(--green)}
+/* home cards */
+.day-strip,.ach-strip{border:1px solid var(--hairline);border-radius:12px;box-shadow:none;font-size:14px}
+.first-step{background:var(--brass-wash);border:1px solid var(--brass);border-radius:12px;padding:16px}
+.first-step .fs-label{font-size:12px;font-weight:600}
+.welcome-card{border-radius:16px;padding:24px;box-shadow:var(--shadow)}
+.welcome-card.mohamed{background:var(--petrol-deep)}
+.welcome-card.hager{background:var(--brass-deep)}
+.welcome-card h3{font-size:20px;font-weight:600}
+.welcome-card .btn-ghost{color:var(--ivory);border-color:rgba(247,243,234,.65)}
+.welcome-card .btn-ghost:hover{background:rgba(247,243,234,.12)}
+.close-card{background:var(--card);border:1px solid var(--petrol);border-radius:16px;padding:24px;box-shadow:var(--shadow);position:relative}
+.close-card h3{font-size:20px;font-weight:600}
+.other-card{border-radius:16px;padding:24px;box-shadow:none;transition:transform .3s var(--ease)}
+.other-card.hager{background:var(--brass-deep)}
+.other-card.mohamed{background:var(--petrol-deep)}
+.other-card .name{font-size:24px;font-weight:600}
+.other-card .pbar{background:rgba(247,243,234,.28)}
+.other-card .go{background:transparent;border:1px solid rgba(247,243,234,.55);font-weight:600}
+.nudge-btn{border:1px solid var(--brass);background:var(--brass-wash);border-radius:8px;min-height:52px;font-weight:600;transition:transform .3s var(--ease)}
+.ach-card{background:var(--brass-soft);border:1px solid var(--brass);border-radius:16px;animation:none}
+.ach-card .medal{background:var(--brass);box-shadow:none}
+.ach-note.received{background:var(--brass-soft)}
+.presence-on{font-weight:600}
+.mini-btn{border:1px solid var(--petrol);background:var(--card);border-radius:999px;font-weight:600;transition:transform .3s var(--ease),background-color .3s var(--ease)}
+.mini-btn:hover{background:var(--petrol-wash)}
+.enc-chip{border:1px solid var(--brass);font-weight:600;transition:transform .3s var(--ease)}
+.week-head,.history-head{font-weight:600}
+.wdot{width:24px;height:24px;min-width:24px;border:2px solid var(--hairline)}
+.wdot.active{border-color:var(--petrol);background:var(--petrol-wash)}
+.wdot.perfect{border-color:var(--brass);background:var(--brass)}
+.undo-card{border-radius:12px}
+/* chat */
+.msg{border-radius:16px;font-size:16px;line-height:1.6;padding:12px 16px;animation:fadeUp .32s var(--ease) both}
+.msg.mine{background:var(--petrol);border-bottom-right-radius:4px}
+.msg.theirs{background:var(--card);border:1px solid var(--hairline);border-bottom-left-radius:4px}
+.msg .meta{font-size:12px}
+.chat-form button{border-radius:8px;min-height:52px;font-weight:600}
+.chat-form .mic-btn{width:52px;height:52px;border:1px solid var(--brass);background:var(--card);color:var(--brass-deep);border-radius:8px}
+.rec-bar button{border-radius:8px;min-height:52px;font-weight:600}
+.rec-bar .rec-send{background:var(--petrol)}
+.vplay{background:var(--brass)}
+.act-item{border:1px solid var(--hairline);border-radius:12px;animation:fadeUp .32s var(--ease) both}
+.act-item.unread{border-color:var(--brass);background:#fffaf0}
+.view-title{font-size:24px;margin-top:24px}
+.view-sub{font-size:14px;color:var(--muted2)}
+.backbtn{border-radius:8px;font-weight:600;min-height:44px}
+.set-card h3{font-size:16px;font-weight:600}
+/* bottom nav: solid bar, brass peg current state */
+nav.bottom{background:var(--card);backdrop-filter:none;border-top:1px solid var(--hairline)}
+.navbtn{font-size:12px;font-weight:400;color:var(--muted2);border-radius:8px;transition:color .3s var(--ease),transform .3s var(--ease)}
+.navbtn.active{color:var(--petrol-deep);background:transparent;font-weight:600}
+.navbtn.active::before{content:"";position:absolute;top:0;inset-inline-start:50%;transform:translateX(50%);width:16px;height:3px;border-radius:2px;background:var(--brass)}
+.navbtn:active{transform:scale(.98)}
+.badge{background:var(--brass);border:2px solid var(--card);font-size:12px}
+.toast span{border-radius:8px;animation:fadeUp .32s var(--ease) both}
+footer.note{font-size:12px;color:var(--muted2)}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}html{scroll-behavior:auto}}
+
 </style>
 </head>
 <body>
 
 <!-- ===== Loading ===== -->
 <div id="loadingView">
+  <div class="loading-mark"><svg viewBox="0 0 64 64" fill="none" role="img" aria-label="يوم محمد وهاجر"><rect x="14" y="12" width="6" height="14" fill="#0e5561"/><rect x="22" y="10" width="6" height="16" fill="#b8893b"/><rect x="8" y="26" width="48" height="5" fill="#0e5561"/><rect x="36" y="32" width="6" height="14" fill="#b8893b"/><rect x="44" y="30" width="6" height="16" fill="#0e5561"/><rect x="8" y="46" width="48" height="5" fill="#b8893b"/><circle class="logo-peg" cx="11" cy="28.5" r="1.6" fill="#f7f3ea"/><circle class="logo-peg" cx="53" cy="48.5" r="1.6" fill="#f7f3ea"/></svg></div>
   <div class="spinner"></div>
   <h1>يوم محمد وهاجر</h1>
   <p id="loadingText">بنجهز يومكم وبنوصل بالسيرفر المشترك...</p>
@@ -419,10 +583,9 @@ footer.note{text-align:center; color:var(--muted); font-size:.78rem; margin-top:
 
 <!-- ===== Login ===== -->
 <div id="loginView" class="hidden">
-  <div class="login-mark rise">
-    <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="17" stroke="#d9b96a" stroke-width="2.5"/><circle cx="24" cy="24" r="6.5" fill="#d9b96a"/><path d="M24 4v7M24 37v7M4 24h7M37 24h7" stroke="#d9b96a" stroke-width="2.5" stroke-linecap="round"/></svg>
-  </div>
+  <div class="login-mark rise"><svg viewBox="0 0 64 64" fill="none" role="img" aria-label="يوم محمد وهاجر"><rect x="14" y="12" width="6" height="14" fill="#0e5561"/><rect x="22" y="10" width="6" height="16" fill="#b8893b"/><rect x="8" y="26" width="48" height="5" fill="#0e5561"/><rect x="36" y="32" width="6" height="14" fill="#b8893b"/><rect x="44" y="30" width="6" height="16" fill="#0e5561"/><rect x="8" y="46" width="48" height="5" fill="#b8893b"/><circle class="logo-peg" cx="11" cy="28.5" r="1.6" fill="#f7f3ea"/><circle class="logo-peg" cx="53" cy="48.5" r="1.6" fill="#f7f3ea"/></svg></div>
   <h1 class="rise rise-1">يوم محمد وهاجر</h1>
+  <div class="lockup-rule rise rise-1" aria-hidden="true"><i></i><b></b></div>
   <p class="login-sub rise rise-2">مساحتكم المشتركة لمتابعة اليوم، مهمة بمهمة.<br>الدخول باختيار الحساب وكتابة الإيميل وكلمة السر.</p>
   <div class="pick-row rise rise-2" role="radiogroup" aria-label="اختيار الحساب">
     <button type="button" class="pick" id="pickMohamed">محمد<small>حساب محمد</small></button>
@@ -447,7 +610,7 @@ footer.note{text-align:center; color:var(--muted); font-size:.78rem; margin-top:
 <div id="appView" class="hidden">
   <header class="top">
     <div class="wrap">
-      <p class="greet" id="greetText">أهلا بيك</p>
+      <div class="head-row"><span class="head-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" role="img" aria-label="يوم محمد وهاجر"><rect x="14" y="12" width="6" height="14" fill="#0e5561"/><rect x="22" y="10" width="6" height="16" fill="#b8893b"/><rect x="8" y="26" width="48" height="5" fill="#0e5561"/><rect x="36" y="32" width="6" height="14" fill="#b8893b"/><rect x="44" y="30" width="6" height="16" fill="#0e5561"/><rect x="8" y="46" width="48" height="5" fill="#b8893b"/></svg></span><p class="greet" id="greetText">أهلا بيك</p></div>
       <div class="dayline">
         <div>
           <h2 class="dayname" id="dayName">اليوم</h2>
